@@ -84,7 +84,8 @@ if(renderer&&window.LYCAN_LOGO){
     const len=16+vel*9+go*340,sp=(calm?0:70)+vel*46+go*1500;
     for(let i=0;i<N;i++){const s=st[i];s[2]+=sp*s[3]*dt;if(s[2]>1500)s[2]-=4600;pos.set([s[0],s[1],s[2],s[0],s[1],s[2]-len*s[3]],i*6)}
     sg.attributes.position.array.set(pos);sg.attributes.position.needsUpdate=true;
-    hero.style.setProperty('--fade',clamp(1-p*3.4).toFixed(3));hero.style.setProperty('--flash',clamp((p-.86)/.14).toFixed(3));
+    hero.style.setProperty('--fade',clamp(1-p*3.4).toFixed(3));hero.style.setProperty('--flash',(p<.9?clamp((p-.82)/.08)*.8:clamp((.985-p)/.085)*.8).toFixed(3));
+    renderer.toneMappingExposure=1-.68*Math.pow(go,5);
     comp?comp.render():renderer.render(scene,cam);
     if(!hero.classList.contains('gl'))hero.classList.add('gl');
     if(on&&!queued&&!(calm&&t>1)){queued=true;requestAnimationFrame(frame)}}
