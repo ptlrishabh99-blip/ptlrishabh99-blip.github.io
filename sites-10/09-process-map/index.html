@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loopline — process maps for how work really flows (concept sample)</title>
+<meta name="description" content="Concept sample: Loopline, a fictional process-documentation and workflow-automation studio. Includes a working simulated process-map builder.">
+<link rel="stylesheet" href="lib/fonts.css">
+<link rel="stylesheet" href="lib/core.css">
+<link rel="stylesheet" href="lib/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading" data-track="assets/music" data-vol=".5">
+<div class="launch" aria-hidden="true">
+  <div class="launch__sun"></div>
+  <div class="launch__stripes"><i></i><i></i><i></i><i></i></div>
+  <p class="launch__t" id="lt">LOOPLINE</p>
+  <p class="launch__s mono" id="ls">Boarding · line 09</p>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="prog" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a href="#top" class="logo" id="logo" aria-label="Loopline"><svg viewBox="0 0 40 40" width="34" height="34"><circle cx="20" cy="20" r="16" fill="none" stroke="#ff5a2c" stroke-width="5"/><circle cx="20" cy="20" r="8" fill="none" stroke="#f6b91d" stroke-width="5"/><circle cx="20" cy="20" r="2.5" fill="#1aa6a0"/></svg><b>Loopline</b></a>
+  <nav class="mono"><a href="#route">The route</a><a href="#demo">Map builder</a><a href="#film">Film</a><a href="#plans">Fares</a><a href="#services">Stations</a></nav>
+  <a href="#demo" class="nav__cta mono" data-magnetic="0.3"><span data-magnetic-in>Draw a map →</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas id="sun" class="gl" aria-hidden="true"></canvas>
+  <div class="hero__in">
+    <p class="mono kick" data-hero><i class="stripes"><b></b><b></b><b></b></i> Process documentation &amp; workflow automation</p>
+    <h1 class="mega" id="h1" aria-label="Every job is a journey. Map it.">
+      <span class="ln"><span>Every job</span></span>
+      <span class="ln"><span>is a <em>journey.</em></span></span>
+      <span class="ln"><span class="map">Map it.</span></span>
+    </h1>
+    <div class="hero__row" data-hero>
+      <p class="hero__p">We draw how work really moves through your company — every handoff, every wait — then automate the parts nobody should be doing by hand.</p>
+      <div class="hero__cta"><a class="btn" href="#demo" data-magnetic="0.3"><span data-magnetic-in>Build a map live</span></a><a class="btn btn--o" href="#film" data-magnetic="0.3"><span data-magnetic-in>Watch 40s</span></a></div>
+    </div>
+  </div>
+  <div class="hero__stats mono" data-hero>
+    <div><b data-count="3">0</b><span>ready-made routes</span></div>
+    <div><b data-count="6">0</b><span>step types</span></div>
+    <div><b data-count="1">0</b><span>click to automate</span></div>
+  </div>
+</section>
+
+<section class="belt" aria-hidden="true"><div class="marquee"><div class="marquee__in"><span>Intake</span><i></i><span>Handoff</span><i></i><span>Approval</span><i></i><span>Automation</span><i></i><span>Hand-over</span><i></i><span>Done</span><i></i></div></div></section>
+
+<section class="route" id="route">
+  <div class="route__pin">
+    <canvas id="rt" class="gl" aria-hidden="true"></canvas>
+    <div class="route__ui">
+      <p class="mono kick">The route · six stops</p>
+      <div class="rcards" id="rcards">
+        <article class="rc on"><span class="mono">STOP 1 / 6</span><h2>Intake.</h2><p>We sit with the people who do the work and watch it happen. No workshops, no jargon.</p></article>
+        <article class="rc"><span class="mono">STOP 2 / 6</span><h2>Map.</h2><p>Every step, owner and wait drawn as a transit line anyone can read in ten seconds.</p></article>
+        <article class="rc"><span class="mono">STOP 3 / 6</span><h2>Find the waste.</h2><p>Handoffs, rekeying, chasing. The slow stations glow so you can see where time goes.</p></article>
+        <article class="rc"><span class="mono">STOP 4 / 6</span><h2>Automate.</h2><p>The repetitive stops become automations. People keep the decisions and the judgement.</p></article>
+        <article class="rc"><span class="mono">STOP 5 / 6</span><h2>Document.</h2><p>A plain-English SOP for every route — generated from the map, always in sync with it.</p></article>
+        <article class="rc"><span class="mono">STOP 6 / 6</span><h2>Hand over.</h2><p>Your team gets the maps, the automations and a one-page guide. You are never locked in.</p></article>
+      </div>
+      <div class="rdots" id="rdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="route__labels" id="rl" aria-hidden="true"></div>
+    <p class="mono route__hint">Scroll to ride the line</p>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="demo__head">
+    <p class="mono kick">Live demo · simulated · fictional workflows</p>
+    <h2 class="h2" data-split="lines">Build a map.<br><em>Then run it.</em></h2>
+    <p class="demo__sub">Pick a route, drag stops around, add your own, then hit <b>Simulate</b> to watch a job travel it. Press <b>Automate</b> and see the hours come back. Export the map as an SVG and the SOP as Markdown.</p>
+  </div>
+  <div class="pb" id="pb">
+    <div class="pb__bar">
+      <label class="sel"><span class="mono">Route</span><select id="tpl"></select></label>
+      <div class="adds" id="adds"></div>
+      <div class="tools"><button class="tb" id="bconn" data-pop>↗ Connect</button><button class="tb" id="bdel">✕ Delete</button></div>
+    </div>
+    <div class="pb__main">
+      <div class="canvas" id="cv"><svg id="svg" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Process map canvas"></svg><p class="cvhint mono" id="cvhint">Drag stops · click to select</p></div>
+      <aside class="side">
+        <div class="insp" id="insp"><p class="mono dim">Select a stop to edit it.</p></div>
+        <div class="stats" id="stats"></div>
+        <label class="runs mono"><span>Runs per month <b id="runv">120</b></span><input id="runs" type="range" min="10" max="600" step="10" value="120"></label>
+        <div class="acts"><button class="go" id="bsim" data-magnetic="0.2"><span data-magnetic-in>▶ Simulate a job</span></button><button class="go go--t" id="bauto" data-magnetic="0.2"><span data-magnetic-in>⚡ Automate</span></button></div>
+        <div class="acts acts--s"><button class="tb" id="bsvg">Export SVG ↓</button><button class="tb" id="bsop">Export SOP .md ↓</button><button class="tb" id="bundo">Reset route</button></div>
+      </aside>
+    </div>
+    <div class="sim mono" id="sim" aria-live="polite">Simulation log appears here.</div>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <div class="film__head"><p class="mono kick">Film · 40 seconds</p><h2 class="h2" data-split="lines">Take the <em>ride.</em></h2></div>
+  <div class="vidwrap" id="vw" style="--vp-bg:#f6b91d;--vp-fg:#2a1233;--vp-font:'Space Mono',monospace">
+    <video id="vid" preload="none" playsinline poster="video/poster.jpg"><source src="video/loopline-explainer.mp4" type="video/mp4"></video>
+    <div class="vp"><span class="vp__pulse"></span><button class="vp__btn" aria-label="Play the explainer with sound"><i></i>Play with sound</button></div>
+  </div>
+</section>
+
+<section class="get" id="get">
+  <p class="mono kick" data-fade>What you get</p>
+  <div class="get__g">
+    <article class="gc gc1"><span class="mono">01</span><h3>The map</h3><p>A living diagram of every route, colour-coded by owner.</p></article>
+    <article class="gc gc2"><span class="mono">02</span><h3>The SOP</h3><p>Step-by-step instructions in plain English, auto-written from the map.</p></article>
+    <article class="gc gc3"><span class="mono">03</span><h3>The blueprint</h3><p>Which stops to automate first, and what each one gives back.</p></article>
+    <article class="gc gc4"><span class="mono">04</span><h3>The owner grid</h3><p>Who does what, who waits on whom, and where it all hands off.</p></article>
+  </div>
+</section>
+
+<section class="plans" id="plans">
+  <div class="plans__head"><p class="mono kick">Fares · concept pricing</p><h2 class="h2" data-split="lines">Choose your <em>ticket.</em></h2></div>
+  <div class="plans__g" data-stagger>
+    <article class="plan"><p class="mono">Single</p><h3>One route, mapped.</h3><p class="amt">$ —</p><ul><li>One process, start to finish</li><li>Map + SOP</li><li>Handover call</li></ul></article>
+    <article class="plan hot"><p class="mono">Day pass · popular</p><h3>The whole department.</h3><p class="amt">$ —</p><ul><li>Up to six routes</li><li>Automation blueprint</li><li>Two automations built</li></ul></article>
+    <article class="plan"><p class="mono">Season ticket</p><h3>We keep it running.</h3><p class="amt">$ —</p><ul><li>Quarterly map refresh</li><li>New automations monthly</li><li>A named process lead</li></ul></article>
+  </div>
+  <p class="fine mono">Placeholder pricing — concept sample, no real offer.</p>
+</section>
+
+<section class="svc" id="services">
+  <div class="svc__head"><p class="mono kick">All stations</p><h2 class="h2" data-split="lines">What we can build <em>for you.</em></h2><p class="svc__p">Process work is one stop on the studio's network. Here's every station on the line:</p></div>
+  <ol class="svcl" id="svc">
+<li class="svc__i" data-tick><span class="svc__n">01</span><p><b>Lead research and outreach:</b> <span>finding relevant prospects and drafting personalised messages for review</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">02</span><p><b>Inbox and calendar management:</b> <span>triaging email, drafting replies and handling scheduling</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">03</span><p><b>Reminders and follow-ups, so nothing slips</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">04</span><p><b>Recurring reports and monitoring:</b> <span>regular summaries of metrics, competitors or news</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">05</span><p><b>Research and content writing:</b> <span>briefs, blog posts, newsletters and social copy</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">06</span><p><b>Workflow automation:</b> <span>connecting the tools a company already uses to cut repetitive manual steps</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">07</span><p><b>Custom business dashboards and internal tools</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">08</span><p><b>Full websites and web apps, including booking systems, customer portals and e-commerce</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">09</span><p><b>Automated lead pipelines with scheduled follow-ups</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">10</span><p><b>Customer support automation:</b> <span>chatbots and inbox triage from the company's own knowledge base</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">11</span><p><b>Market and competitor intelligence reports</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">12</span><p><b>Content engines:</b> <span>monthly calendars of posts, blogs, newsletters, graphics and short videos</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">13</span><p><b>Data work:</b> <span>cleaning, organizing and analysing records, and bulk document or invoice processing</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">14</span><p><b>Brand packages:</b> <span>logo, identity, pitch decks and social templates</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">15</span><p><b>Process documentation and workflow setup</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">16</span><p><b>Software development:</b> <span>web apps, dashboards, internal tools, automation scripts, APIs and MVPs</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">17</span><p><b>Custom problem-solving software built around the specific problems your company is facing</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">18</span><p><b>Video production:</b> <span>brand films, event coverage and social video</span></p></li>
+  </ol>
+</section>
+
+<section class="cta">
+  <div class="cta__sun" aria-hidden="true"></div>
+  <h2 class="mega2" id="cta">Next stop:<br><em>less busywork.</em></h2>
+  <a class="btn big" href="#demo" data-magnetic="0.3"><span data-magnetic-in>Draw a map now</span></a>
+</section>
+</main>
+
+<footer class="foot"><div class="foot-line mono"><span>© Loopline — fictional brand · concept sample · placeholder content</span><span>Hidden stop: click the logo three times</span><a href="../../index.html">Made by the studio — back to all samples →</a></div></footer>
+
+<script src="lib/vendor/gsap.min.js"></script>
+<script src="lib/vendor/ScrollTrigger.min.js"></script>
+<script src="lib/vendor/SplitText.min.js"></script>
+<script src="lib/vendor/ScrambleTextPlugin.min.js"></script>
+<script src="lib/vendor/DrawSVGPlugin.min.js"></script>
+<script src="lib/vendor/CustomEase.min.js"></script>
+<script src="lib/vendor/Flip.min.js"></script>
+<script src="lib/vendor/MotionPathPlugin.min.js"></script>
+<script src="lib/vendor/lenis.min.js"></script>
+<script src="lib/vendor/three.min.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/gl.js"></script>
+<script src="lib/snd.js"></script>
+<script src="lib/kit.js"></script>
+<script src="demo.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

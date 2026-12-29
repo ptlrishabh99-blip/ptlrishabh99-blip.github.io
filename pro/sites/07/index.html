@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiln — deploy platform for developers (concept sample)</title>
+<meta name="description" content="Concept sample: Kiln, a fictional developer deployment platform. Placeholder content.">
+<link rel="stylesheet" href="../../shared/fonts.css">
+<link rel="stylesheet" href="../../shared/core.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+<div class="boot" aria-hidden="true"><pre id="bootlog"></pre><div class="boot__cells" id="cells"></div></div>
+
+<header class="nav">
+  <a href="#top" class="logo"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" fill="var(--uv)"/><path d="M5 5h4v12H5zM11 11l6-6v4l-3 3 3 3v4l-6-6z" fill="var(--bg)"/></svg>kiln</a>
+  <nav class="nav__links"><a href="#pipeline">Pipeline</a><a href="#features">Platform</a><a href="#config">Config</a><a href="#start">Start</a></nav>
+  <div class="nav__r"><button class="kbd-btn" id="openK" aria-label="Open command palette"><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button><a class="btn btn--lime" href="#start" data-magnetic="0.3"><span data-magnetic-in>Deploy now</span></a></div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="hero__grid">
+    <div class="hero__l">
+      <p class="tag" data-hero><i></i>concept · developer platform</p>
+      <h1 class="display" id="h1"><span class="hl">Push.</span><span class="hl">Build.</span><span class="hl acc">Ship.</span></h1>
+      <p class="lede" data-hero>Kiln is a fictional deploy platform: git in, globally running software out. Zero config until you want some.</p>
+      <div class="install" data-hero><code id="cmd">npm i -g kiln-cli</code><button id="copy" class="copy" data-magnetic="0.3" aria-label="Copy command"><span data-magnetic-in>copy</span></button></div>
+    </div>
+    <div class="term" data-hero data-spot>
+      <div class="term__bar"><i></i><i></i><i></i><span>~/app — kiln deploy</span></div>
+      <div class="term__body" id="term"></div>
+      <div class="term__foot"><div class="steps"><b class="sp on">install</b><b class="sp">build</b><b class="sp">test</b><b class="sp">deploy</b></div><span id="tt">0.0s</span></div>
+    </div>
+  </div>
+  <div class="hero__bot" data-hero><span>Fig. 01 — the dot grid ripples where you move. Click to deploy a pulse.</span><span>↓ scroll</span></div>
+</section>
+
+<section class="belt"><div class="marquee"><div class="marquee__in"><span>$ kiln init</span><i></i><span>$ kiln dev</span><i></i><span>$ kiln deploy</span><i></i><span>$ kiln logs -f</span><i></i><span>$ kiln rollback</span><i></i><span>$ kiln env pull</span><i></i></div></div></section>
+
+<section class="pipe" id="pipeline">
+  <div class="pipe__pin">
+    <div class="pipe__head"><p class="tag">/ the pipeline</p><h2 class="h2" data-split="lines">From commit<br>to planet.</h2></div>
+    <div class="flow">
+      <svg class="flow__line" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4H1000" stroke="var(--line2)" stroke-width="2" fill="none"/><path id="fl" d="M0 4H1000" stroke="var(--lime)" stroke-width="3" fill="none"/></svg>
+      <article class="stage" data-n="0"><span class="idx">01</span><h3>Commit</h3><p>A push triggers an isolated build.</p><pre>git push origin main</pre></article>
+      <article class="stage" data-n="1"><span class="idx">02</span><h3>Build</h3><p>Cached layers, parallel steps.</p><pre>✓ deps  ✓ compile</pre></article>
+      <article class="stage" data-n="2"><span class="idx">03</span><h3>Verify</h3><p>Checks gate every release.</p><pre>✓ lint  ✓ tests</pre></article>
+      <article class="stage" data-n="3"><span class="idx">04</span><h3>Preview</h3><p>A URL per branch, instantly.</p><pre>pr-42.preview.kiln.example</pre></article>
+      <article class="stage" data-n="4"><span class="idx">05</span><h3>Promote</h3><p>Atomic swap. Instant rollback.</p><pre>→ production</pre></article>
+    </div>
+  </div>
+</section>
+
+<section class="feat" id="features">
+  <div class="feat__head"><p class="tag" data-fade>/ platform</p><h2 class="h2" data-split="lines">Small surface.<br>Sharp tools.</h2></div>
+  <div class="bento" data-stagger>
+    <article class="c c-a" data-spot><header>Preview URLs</header><ul class="urls" id="urls"></ul></article>
+    <article class="c c-b" data-spot><header>Rollback timeline</header>
+      <div class="tl" id="tl"></div><input type="range" min="0" max="5" value="5" id="rng" aria-label="Pick a release to roll back to"><p class="tlnote mono" id="tlnote">release #6 · live</p></article>
+    <article class="c c-c" data-spot><header>Diff</header><pre class="diff" id="diff"><span class="d0">  export default {</span>
+<span class="dm">- regions: ["iad"],</span>
+<span class="dp">+ regions: ["iad","fra","hnd"],</span>
+<span class="d0">  runtime: "node22",</span>
+<span class="dp">+ cache: "aggressive",</span>
+<span class="d0">}</span></pre></article>
+    <article class="c c-d" data-spot><header>Live logs</header><div class="logs" id="logs"></div></article>
+    <article class="c c-e" data-spot><header>Edge map · toggle regions</header>
+      <canvas id="edge" width="640" height="300"></canvas>
+      <div class="regs"><label><input type="checkbox" data-r="0" checked><span>iad</span></label><label><input type="checkbox" data-r="1" checked><span>fra</span></label><label><input type="checkbox" data-r="2"><span>hnd</span></label><label><input type="checkbox" data-r="3"><span>syd</span></label></div></article>
+  </div>
+</section>
+
+<section class="config" id="config">
+  <div class="config__in">
+    <div><p class="tag" data-fade>/ config as code</p><h2 class="h2" data-split="lines">Zero config.<br>Until you<br>want some.</h2><p class="lede" data-fade>Everything below is illustrative placeholder syntax for a fictional tool.</p></div>
+    <pre class="code" data-spot id="code"><span class="cm">// kiln.config.ts</span>
+<span class="k">export default</span> {
+  name: <span class="s">"my-app"</span>,
+  build: <span class="s">"npm run build"</span>,
+  regions: [<span class="s">"iad"</span>, <span class="s">"fra"</span>],
+  env: { NODE_ENV: <span class="s">"production"</span> },
+  <span class="cm">// that's it. really.</span>
+}</pre>
+  </div>
+</section>
+
+<section class="start" id="start">
+  <h2 class="mega" data-split="chars">KILN.</h2>
+  <p class="lede c" data-fade>A concept for the least dramatic deploy of your life. Nothing here is a real product.</p>
+  <div class="row"><a class="btn btn--lime big" href="#top" data-magnetic="0.4" data-cursor="big"><span data-magnetic-in>Deploy something</span></a><button class="btn btn--line big" id="openK2" data-magnetic="0.4"><span data-magnetic-in>Open palette ⌘K</span></button></div>
+  <footer class="foot mono"><span>© Kiln concept · fictional · no product exists</span><span>Type: JetBrains Mono · Hubot Sans</span><span>Colour: black · ultraviolet · chartreuse</span></footer>
+</section>
+</main>
+
+<div class="pal" id="pal" hidden role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="pal__box"><input id="pq" type="text" placeholder="Type a command or search…" autocomplete="off" aria-label="Search commands"><ul id="pl" role="listbox"></ul><div class="pal__foot mono"><span>↑↓ navigate</span><span>↵ run</span><span>esc close</span></div></div>
+</div>
+
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/ScrollTrigger.min.js"></script>
+<script src="../../shared/vendor/SplitText.min.js"></script>
+<script src="../../shared/vendor/ScrambleTextPlugin.min.js"></script>
+<script src="../../shared/vendor/DrawSVGPlugin.min.js"></script>
+<script src="../../shared/vendor/lenis.min.js"></script>
+<script src="../../shared/core.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

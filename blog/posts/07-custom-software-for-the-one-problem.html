@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom software for the one problem that eats your week — LYCAN Journal</title><meta name="description" content="Off-the-shelf tools are right for most jobs. Custom software earns its place when one specific puzzle costs real hours every week. A small, well-aimed tool can solve it, and you can tell quickly whether it has.">
+<link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../blog/blog.css"></head>
+<body data-kind="blog" data-title="Journal"><div class="progress" id="prog"></div>
+<main>
+<article class="wrap post">
+  <header class="post-h">
+    <div class="row"><a class="chip" href="../index.html#Software">Software</a><span class="note">October 23, 2026 · 4 min read</span></div>
+    <h1 class="display">Custom software for the one problem that eats your week</h1>
+    <p class="lead">Off-the-shelf tools are right for most jobs. Custom software earns its place when one specific puzzle costs real hours every week. A small, well-aimed tool can solve it, and you can tell quickly whether it has.</p>
+  </header>
+  <div class="prose"><p>Most business problems do not need custom software. A good spreadsheet, a well-configured off-the-shelf tool or a clearer process will solve them for a fraction of the cost. It is worth being honest about this at the start, because the most expensive software is the kind built for a problem that could have been solved another way.</p>
+<p>There is, though, a category of problem where a small, purpose-built tool genuinely pays. It tends to have the same features. It recurs every week or month. It involves several constraints that have to be balanced. A capable person does it by hand, slowly, and dreads it. Typical examples are scheduling people to tasks, planning deliveries, allocating a budget, matching orders to stock and preparing a recurring report from several sources.</p>
+<h2>How to tell if you have such a problem</h2>
+<p>Ask four questions.</p>
+<ul><li><strong>Does it repeat?</strong> One-off puzzles are better solved by hand. A weekly one adds up.</li><li><strong>Is it constrained?</strong> Are there rules, such as skills, deadlines, capacity, cost limits, that make some answers impossible and others better?</li><li><strong>Is the current answer hard to defend?</strong> If the person doing it cannot easily explain why this plan and not another, there is room for improvement.</li><li><strong>Can you describe it in words?</strong> If you can state the rules clearly to a colleague, you can state them to a program.</li></ul>
+<p>If most answers are yes, it is worth a closer look.</p>
+<h2>Describe the problem before the solution</h2>
+<p>Good custom work begins with a plain description, not with technology. List the things being arranged, such as people and tasks. List the rules that cannot be broken and the preferences that can be traded. Decide what "better" means. Cheaper? Faster? Fairer? Usually it is a mixture, and the mixture is itself a business decision that deserves to be made on purpose.</p>
+<p>In our scheduling example, three goals pull against each other: finishing tasks by their deadlines, keeping the cost of hours low and spreading work evenly across the team. Giving each a weight, set by the person who owns the decision, is how the software knows what you want. Change the weights and the plan changes, which is exactly what you would expect.</p>
+<h2>Compare against a baseline</h2>
+<p>Software should prove itself against what you do today. Build a simple baseline, such as handing out work in rotation among the people who have the right skill, and show it beside the solver's plan with the same measures: late tasks, total cost, finish day. If the optimised plan is not clearly better, you have learned something valuable cheaply.</p>
+<p>When it is better, the comparison is the justification. It also keeps everyone honest about the claim. "This plan meets every deadline where the rotation missed three" is a concrete statement you can check. "Optimised scheduling saves time" is not.</p>
+<h2>Let it explain itself</h2>
+<p>A plan nobody trusts will not be used. The tool should say what it did and why: which tasks it moved, what that cost or saved, which constraint it could not satisfy. If some tasks still miss their deadline, it should say that plainly and say what would help, for example whether an extra hour of capacity for one person would change the outcome.</p>
+<p>Letting people edit the inputs and re-solve is just as important. The team knows things the model does not: that one person is unavailable on Thursday, or that a client changed the deadline. A tool that is easy to adjust becomes part of the weekly rhythm. A tool that is a black box becomes an ornament.</p>
+<h2>Keep the scope small</h2>
+<p>The temptation is to build a platform. Resist it. The right first version solves one problem for one set of users and is useful within weeks. It might be a single page that runs in a browser, with data entered or pasted in, producing a plan that can be exported. Prove the value there before adding accounts, integrations and dashboards.</p>
+<p>Small tools are also easier to maintain, easier to explain and easier to retire. If the problem changes, you have lost little. This approach suits small and medium teams and early products. Large systems with many users, strict security needs or heavy ongoing change need a proper engineering team and a maintenance budget, and it is better to be told so at the outset.</p>
+<h2>Be straightforward about limits</h2>
+<p>Software does not solve every problem, and we would be wary of anyone who says it will. It can solve problems that are well defined: where the rules can be written down and the data is available. It cannot resolve disagreements about priorities, and it cannot fix a process that nobody follows. Sometimes the right outcome of a conversation is not software at all, but a clearer decision, a better hand-off or a conversation with the person who owns the rule.</p>
+<h2>A short test</h2>
+<p>Pick the task that is hardest to explain and most painful to repeat. Write down the things, the rules and the goals. If it fits on a page, a small solver might help. If it does not, begin by simplifying the problem.</p>
+<p>The problem solver sample in this collection is a working example. Edit the team and tasks, set how much you care about speed, cost and balance, and solve. It searches thousands of possible plans, compares the best with a simple baseline and explains the difference. The people and tasks are fictional, but the method is general, and the same shape of tool applies to many weekly puzzles.</p></div>
+  <aside class="try card"><span class="eyebrow">See it working</span><h3 class="sub" style="margin:10px 0 8px">Problem solver</h3><p class="muted" style="font-size:14px;margin-bottom:16px">A working concept sample of the ideas in this article, with fictional demo data.</p><a class="btn solid sm" href="../../samples/10-problem-solver/index.html">Open the sample →</a></aside>
+  <p class="note disc">Concept sample · This article is original editorial for the LYCAN collection. It contains no client names, testimonials or invented statistics.</p>
+</article>
+</main>
+<footer class="pager"><a href="06-a-calendar-is-not-a-strategy.html"><small>← Previous</small><span class="t">A content calendar is not a strategy</span></a><a href="08-reading-the-competition.html" style="text-align:right"><small>Next →</small><span class="t">Reading the competition without becoming them</span></a></footer>
+<script src="../../assets/js/common.js"></script><script src="../blog.js"></script>
+</body></html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurelian — the problem atelier (concept sample)</title>
+<meta name="description" content="Concept sample: Aurelian, a fictional atelier that builds custom problem-solving software. Includes a working simulated diagnosis and solution designer.">
+<link rel="stylesheet" href="lib/fonts.css">
+<link rel="stylesheet" href="lib/core.css">
+<link rel="stylesheet" href="lib/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading" data-track="assets/music" data-vol=".55">
+<div class="veil" aria-hidden="true"><div class="veil__l"></div><div class="veil__r"></div><div class="veil__c"><svg viewBox="0 0 120 120" class="veil__m"><circle id="vc" cx="60" cy="60" r="46" fill="none" stroke="#b8864b" stroke-width="1"/><path id="vp" d="M60 20 L96 92 H24Z M40 70H80" fill="none" stroke="#efe6d6" stroke-width="1.2"/></svg><p class="veil__w" id="vw2">AURELIAN</p><p class="mono veil__s" id="vs">L'atelier des problèmes</p></div></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<header class="nav mono">
+  <a href="#top" class="wm" id="wm" aria-label="Aurelian">AURELIAN</a>
+  <nav><a href="#rooms">The method</a><a href="#atelier">Atelier</a><a href="#film">Film</a><a href="#plans">Commissions</a><a href="#services">Services</a></nav>
+  <a href="#atelier" class="nav__cta" data-magnetic="0.3"><span data-magnetic-in>Bring a problem</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas id="contours" class="gl" aria-hidden="true"></canvas>
+  <svg class="seal" id="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sp" d="M100 100 m-80 0 a80 80 0 1 1 160 0 a80 80 0 1 1 -160 0"/></defs><text><textPath href="#sp" startOffset="0">CUSTOM SOFTWARE · BUILT AROUND YOUR PROBLEM · CUSTOM SOFTWARE ·</textPath></text><circle cx="100" cy="100" r="34" fill="none" stroke="currentColor"/><path d="M100 78 L122 118 H78Z" fill="none" stroke="currentColor"/></svg>
+  <div class="hero__in">
+    <p class="mono kick" data-hero>Atelier · custom problem-solving software</p>
+    <h1 class="mega" id="h1" aria-label="Every problem has a shape.">
+      <span class="ln"><span>Every problem</span></span>
+      <span class="ln"><span>has a <em>shape.</em></span></span>
+    </h1>
+    <p class="hero__p" data-hero>We study the problem your company is actually facing — then make the one piece of software that fits it exactly. Tailored, not off the peg.</p>
+    <div class="hero__cta" data-hero><a class="btn" href="#atelier" data-magnetic="0.3"><span data-magnetic-in>Try the diagnosis</span></a><a class="btn btn--o" href="#film" data-magnetic="0.3"><span data-magnetic-in>The film · 40s</span></a></div>
+  </div>
+  <div class="hero__rail mono" data-hero><span>I. Listen</span><i></i><span>II. Diagnose</span><i></i><span>III. Design</span><i></i><span>IV. Build</span><i></i><span>V. Prove</span></div>
+</section>
+
+<section class="belt" aria-hidden="true"><div class="marquee"><div class="marquee__in"><span>Late orders</span><b>✦</b><span>Churn after month two</span><b>✦</b><span>Double-booked calendars</span><b>✦</b><span>Monday inbox floods</span><b>✦</b><span>Month-end cash dips</span><b>✦</b><span>Stock-outs on bestsellers</span><b>✦</b></div></div></section>
+
+<section class="rooms" id="rooms">
+  <div class="rooms__head"><p class="mono kick">The method · five rooms</p><h2 class="h2" data-split="lines">Made to measure,<br><em>never off the peg.</em></h2></div>
+  <div class="rooms__g">
+    <div class="rooms__sticky"><div class="rnum" id="rnum"><span>I</span></div><p class="mono">Room <b id="rcur">1</b> of 5</p></div>
+    <ol class="rlist" id="rlist">
+      <li class="rl on"><span class="mono">I</span><h3>Listen</h3><p>We spend a week with the people who feel the problem — not the people who describe it. Every question is written down.</p></li>
+      <li class="rl"><span class="mono">II</span><h3>Diagnose</h3><p>The problem is traced to its root. Five whys, honestly asked, until the cause is something you can change.</p></li>
+      <li class="rl"><span class="mono">III</span><h3>Design</h3><p>Options are scored on impact, effort and risk — with you, weights in hand. The smallest sufficient thing wins.</p></li>
+      <li class="rl"><span class="mono">IV</span><h3>Build</h3><p>One focused tool, shipped in weeks, wired into the systems you already use. No platform to adopt.</p></li>
+      <li class="rl"><span class="mono">V</span><h3>Prove</h3><p>We measure the same number we measured on day one. If it hasn't moved, we say so — and fix it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="atelier" id="atelier">
+  <div class="atelier__head">
+    <p class="mono kick">The atelier · live demo · simulated AI</p>
+    <h2 class="h2" data-split="lines">Bring us a problem.<br><em>Watch it taken apart.</em></h2>
+    <p class="atelier__sub">Describe a business problem in a sentence — or choose one — and the atelier will diagnose it, weigh the options and sketch the software it would build. All illustrative; nothing leaves your browser.</p>
+  </div>
+  <div class="at" id="at">
+    <div class="at__in">
+      <label class="mono" for="pt">Describe the problem</label>
+      <textarea id="pt" rows="3" maxlength="240" placeholder="e.g. Orders keep shipping late on Fridays…"></textarea>
+      <div class="chips" id="pch"></div>
+      <button class="go" id="go" data-magnetic="0.2"><span data-magnetic-in>Diagnose →</span></button>
+    </div>
+    <div class="at__prog mono" id="prog" aria-live="polite"><span>Reading</span><span>Classifying</span><span>Tracing causes</span><span>Weighing options</span><span>Drafting software</span></div>
+    <div class="res" id="res" hidden>
+      <article class="rc rc--a"><p class="mono rc__k">01 · The problem, restated</p><h3 id="rs"></h3><p class="rc__m mono" id="rm"></p></article>
+      <article class="rc rc--b"><p class="mono rc__k">02 · Root causes — click to inspect</p><ol class="why" id="why"></ol><p class="ev" id="ev"></p></article>
+      <article class="rc rc--c">
+        <p class="mono rc__k">03 · Options — you set the weights</p>
+        <div class="wts"><label><span class="mono">Impact</span><input type="range" min="0" max="10" value="7" data-w="0"><b>7</b></label><label><span class="mono">Ease</span><input type="range" min="0" max="10" value="5" data-w="1"><b>5</b></label><label><span class="mono">Safety</span><input type="range" min="0" max="10" value="4" data-w="2"><b>4</b></label></div>
+        <ol class="opts" id="opts"></ol>
+      </article>
+      <article class="rc rc--d">
+        <p class="mono rc__k">04 · The software we'd build</p>
+        <div class="spec" id="spec"></div>
+      </article>
+      <article class="rc rc--e">
+        <p class="mono rc__k">05 · What if people use it? <span class="sim">simulated</span></p>
+        <label class="ad"><span class="mono">Adoption <b id="adv">70%</b></span><input id="ad" type="range" min="0" max="100" value="70"></label>
+        <div class="chart" id="chart"></div>
+        <p class="mono chart__c" id="chartc"></p>
+        <div class="acts"><button class="tb" id="exp">Export the brief .md ↓</button><button class="tb" id="again">Another problem</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <div class="film__head"><p class="mono kick">Film · 40 seconds</p><h2 class="h2" data-split="lines">See the atelier <em>at work.</em></h2></div>
+  <div class="vidwrap" id="vw" style="--vp-bg:#efe6d6;--vp-fg:#0b0907;--vp-font:'DM Mono',monospace">
+    <video id="vid" preload="none" playsinline poster="video/poster.jpg"><source src="video/aurelian-explainer.mp4" type="video/mp4"></video>
+    <div class="vp"><span class="vp__pulse"></span><button class="vp__btn" aria-label="Play the explainer with sound"><i></i>Play with sound</button></div>
+  </div>
+</section>
+
+<section class="plans" id="plans">
+  <div class="plans__head"><p class="mono kick">Commissions · concept pricing</p><h2 class="h2" data-split="lines">Choose your <em>commission.</em></h2></div>
+  <div class="plans__g" data-stagger>
+    <article class="plan"><p class="mono">I · The consultation</p><h3>Diagnose it.</h3><p class="amt">—</p><ul><li>A week of listening</li><li>Root-cause report</li><li>Ranked options</li></ul></article>
+    <article class="plan hot"><p class="mono">II · The commission</p><h3>Build the fix.</h3><p class="amt">—</p><ul><li>Diagnosis included</li><li>One bespoke tool, shipped</li><li>Measured against day one</li></ul></article>
+    <article class="plan"><p class="mono">III · The retainer</p><h3>Keep solving.</h3><p class="amt">—</p><ul><li>A new problem each quarter</li><li>Maintenance &amp; support</li><li>A dedicated atelier lead</li></ul></article>
+  </div>
+  <p class="fine mono">Placeholder pricing — concept sample, no real offer.</p>
+</section>
+
+<section class="svc" id="services">
+  <div class="svc__head"><p class="mono kick">La carte</p><h2 class="h2" data-split="lines">What we can build <em>for you.</em></h2><p class="svc__p">Problem-solving software is the house speciality. The full menu:</p></div>
+  <ol class="svcl" id="svc">
+<li class="svc__i" data-tick><span class="svc__n">01</span><p><b>Lead research and outreach:</b> <span>finding relevant prospects and drafting personalised messages for review</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">02</span><p><b>Inbox and calendar management:</b> <span>triaging email, drafting replies and handling scheduling</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">03</span><p><b>Reminders and follow-ups, so nothing slips</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">04</span><p><b>Recurring reports and monitoring:</b> <span>regular summaries of metrics, competitors or news</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">05</span><p><b>Research and content writing:</b> <span>briefs, blog posts, newsletters and social copy</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">06</span><p><b>Workflow automation:</b> <span>connecting the tools a company already uses to cut repetitive manual steps</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">07</span><p><b>Custom business dashboards and internal tools</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">08</span><p><b>Full websites and web apps, including booking systems, customer portals and e-commerce</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">09</span><p><b>Automated lead pipelines with scheduled follow-ups</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">10</span><p><b>Customer support automation:</b> <span>chatbots and inbox triage from the company's own knowledge base</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">11</span><p><b>Market and competitor intelligence reports</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">12</span><p><b>Content engines:</b> <span>monthly calendars of posts, blogs, newsletters, graphics and short videos</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">13</span><p><b>Data work:</b> <span>cleaning, organizing and analysing records, and bulk document or invoice processing</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">14</span><p><b>Brand packages:</b> <span>logo, identity, pitch decks and social templates</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">15</span><p><b>Process documentation and workflow setup</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">16</span><p><b>Software development:</b> <span>web apps, dashboards, internal tools, automation scripts, APIs and MVPs</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">17</span><p><b>Custom problem-solving software built around the specific problems your company is facing</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">18</span><p><b>Video production:</b> <span>brand films, event coverage and social video</span></p></li>
+  </ol>
+</section>
+
+<section class="cta">
+  <svg class="cta__m" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="190" fill="none" stroke="#b8864b" stroke-width=".8" id="cm1"/><circle cx="200" cy="200" r="140" fill="none" stroke="#b8864b" stroke-width=".8" id="cm2"/><path d="M200 60 L322 280 H78Z" fill="none" stroke="#efe6d6" stroke-width="1" id="cm3"/></svg>
+  <h2 class="mega2" id="cta">What is your<br><em>problem?</em></h2>
+  <a class="btn big" href="#atelier" data-magnetic="0.3"><span data-magnetic-in>Bring it to the atelier</span></a>
+</section>
+</main>
+
+<footer class="foot"><div class="foot-line mono"><span>© Aurelian — fictional brand · concept sample · placeholder content</span><span>Hidden: click the wordmark three times</span><a href="../../index.html">Made by the studio — back to all samples →</a></div></footer>
+
+<script src="lib/vendor/gsap.min.js"></script>
+<script src="lib/vendor/ScrollTrigger.min.js"></script>
+<script src="lib/vendor/SplitText.min.js"></script>
+<script src="lib/vendor/ScrambleTextPlugin.min.js"></script>
+<script src="lib/vendor/DrawSVGPlugin.min.js"></script>
+<script src="lib/vendor/CustomEase.min.js"></script>
+<script src="lib/vendor/Flip.min.js"></script>
+<script src="lib/vendor/MotionPathPlugin.min.js"></script>
+<script src="lib/vendor/lenis.min.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/gl.js"></script>
+<script src="lib/snd.js"></script>
+<script src="lib/kit.js"></script>
+<script src="demo.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

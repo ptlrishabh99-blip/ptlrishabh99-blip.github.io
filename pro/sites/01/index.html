@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tessel — payments infrastructure (concept sample)</title>
+<meta name="description" content="Concept sample: Tessel, a fictional payments-infrastructure brand. Placeholder content.">
+<link rel="stylesheet" href="../../shared/fonts.css">
+<link rel="stylesheet" href="../../shared/core.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+<div class="loader" aria-hidden="true"><div class="loader__grid"></div><div class="loader__word">Tessel</div></div>
+
+<header class="nav">
+  <a href="#top" class="logo" aria-label="Tessel">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" rx="2.4" fill="var(--c1)"/><rect x="13" y="2" width="9" height="9" rx="2.4" fill="var(--c2)"/><rect x="2" y="13" width="9" height="9" rx="2.4" fill="var(--c3)"/><rect x="13" y="13" width="9" height="9" rx="2.4" fill="var(--ink)"/></svg>
+    <span>Tessel</span>
+  </a>
+  <nav class="nav__links"><a href="#flow">Platform</a><a href="#bento">Primitives</a><a href="#dev">Developers</a><a href="#contact">Early access</a></nav>
+  <a href="#contact" class="btn btn--ink" data-magnetic="0.3"><span data-magnetic-in>Request a walkthrough</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas class="gl" id="heroGL" aria-hidden="true"></canvas>
+  <div class="hero__copy">
+    <p class="eyebrow" data-hero>Concept · Payments infrastructure</p>
+    <h1 class="display" id="h1"><span class="h1l">Money movement,</span> <span class="h1l">composed<i class="dot">.</i></span></h1>
+    <p class="lede" data-hero>One calm layer for ledgers, routing and reconciliation — so your team ships financial products instead of plumbing.</p>
+    <div class="hero__cta" data-hero>
+      <a class="btn btn--grad" href="#flow" data-magnetic="0.35"><span data-magnetic-in>See how it flows</span><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <a class="btn btn--ghost" href="#dev" data-magnetic="0.35"><span data-magnetic-in>Read the API sketch</span></a>
+    </div>
+  </div>
+  <div class="hero__meta mono" data-hero><span>Fig. 01 — a field of tiles, one per transaction</span><span>Scroll ↓</span></div>
+</section>
+
+<section class="ticker" aria-label="Capabilities">
+  <div class="marquee"><div class="marquee__in mono">
+    <span>Ledgers</span><i></i><span>Payouts</span><i></i><span>Card issuing</span><i></i><span>FX routing</span><i></i><span>Reconciliation</span><i></i><span>Risk signals</span><i></i><span>Webhooks</span><i></i><span>Idempotency</span><i></i>
+  </div></div>
+</section>
+
+<section class="intro">
+  <p class="mono kicker" data-fade>/ Philosophy</p>
+  <p class="fill" id="fill">Tessel is a concept for payment infrastructure that treats every movement of money as a small, verifiable tile — and every product as a pattern you compose from them.</p>
+</section>
+
+<section class="flow" id="flow">
+  <div class="flow__pin">
+    <div class="flow__left">
+      <p class="mono kicker">/ One request, many rails</p>
+      <div class="steps">
+        <article class="step is-on" data-i="0"><span class="mono num">01</span><h2>Authorize</h2><p>A single call enters through an idempotent gateway. Retries are safe by design.</p></article>
+        <article class="step" data-i="1"><span class="mono num">02</span><h2>Route</h2><p>Rules pick the best rail by cost, speed and region — and keep a record of why.</p></article>
+        <article class="step" data-i="2"><span class="mono num">03</span><h2>Settle</h2><p>Funds move on the chosen rail while every state change is written as an event.</p></article>
+        <article class="step" data-i="3"><span class="mono num">04</span><h2>Reconcile</h2><p>The ledger closes the loop. Entries balance, or the system tells you exactly where.</p></article>
+      </div>
+      <div class="flow__bar"><i id="flowBar"></i></div>
+    </div>
+    <div class="flow__right">
+      <svg class="diagram" viewBox="0 0 600 520" role="img" aria-label="Diagram: a request flows through gateway and router to one of three rails, then back to the ledger">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="oklch(80% .18 135)"/><stop offset=".5" stop-color="oklch(72% .14 200)"/><stop offset="1" stop-color="oklch(55% .22 268)"/></linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <g fill="none" stroke="oklch(85% .01 260)" stroke-width="2">
+          <path d="M60 260H360"/><path d="M360 260C440 260 440 120 520 120"/><path d="M360 260H520"/><path d="M360 260C440 260 440 400 520 400"/><path d="M520 260C520 440 420 440 220 440"/>
+        </g>
+        <g fill="none" stroke="url(#g1)" stroke-width="3" stroke-linecap="round">
+          <path id="p1" d="M60 260H360"/><path id="p2" d="M360 260H520"/><path id="p3" d="M520 260C520 440 420 440 220 440"/>
+        </g>
+        <g class="nodes">
+          <g class="node" data-n="0"><rect x="20" y="236" width="80" height="48" rx="12"/><text x="60" y="265" text-anchor="middle">client</text></g>
+          <g class="node" data-n="1"><rect x="180" y="236" width="80" height="48" rx="12"/><text x="220" y="265" text-anchor="middle">gateway</text></g>
+          <g class="node" data-n="2"><rect x="320" y="236" width="80" height="48" rx="12"/><text x="360" y="265" text-anchor="middle">router</text></g>
+          <g class="node rail" data-n="3"><rect x="500" y="96" width="80" height="48" rx="12"/><text x="540" y="125" text-anchor="middle">rail A</text></g>
+          <g class="node rail" data-n="4"><rect x="500" y="236" width="80" height="48" rx="12"/><text x="540" y="265" text-anchor="middle">rail B</text></g>
+          <g class="node rail" data-n="5"><rect x="500" y="376" width="80" height="48" rx="12"/><text x="540" y="405" text-anchor="middle">rail C</text></g>
+          <g class="node" data-n="6"><rect x="180" y="416" width="80" height="48" rx="12"/><text x="220" y="445" text-anchor="middle">ledger</text></g>
+        </g>
+        <circle id="packet" r="9" fill="oklch(80% .18 135)"/><circle id="packetGlow" r="18" fill="oklch(80% .18 135)" opacity=".35" filter="url(#glow)"/>
+      </svg>
+      <div class="code mono" id="flowCode">
+<span class="ln" data-l="0">POST /v1/payments        <b>// gateway</b></span>
+<span class="ln" data-l="1">  idempotency_key: "k_7f2…"</span>
+<span class="ln" data-l="1">route = rules.pick(<b>cost, speed, region</b>)</span>
+<span class="ln" data-l="2">settle(route) → event: <b>payment.settled</b></span>
+<span class="ln" data-l="3">ledger.close(entry) → <b>balanced</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bento" id="bento">
+  <div class="bento__head">
+    <p class="mono kicker" data-fade>/ Primitives</p>
+    <h2 class="h2" data-split="lines">Small pieces.<br>Endless patterns.</h2>
+  </div>
+  <div class="grid" data-stagger>
+    <article class="tile t-ledger" data-spot><header class="mono">Double-entry ledger</header>
+      <ul class="rows" id="rows"><li><span>acct:ops</span><b class="dr">debit</b></li><li><span>acct:payouts</span><b class="cr">credit</b></li><li><span>acct:fees</span><b class="cr">credit</b></li><li><span>acct:reserve</span><b class="dr">debit</b></li></ul>
+      <p>Every entry has a counter-entry. Always.</p></article>
+    <article class="tile t-fx" data-spot><header class="mono">FX routing</header>
+      <div class="fx"><span id="fxA">USD</span><svg width="42" height="14" viewBox="0 0 42 14"><path d="M0 7h38M32 2l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="fxB">EUR</span></div>
+      <p>Pick the route, not the rate card.</p></article>
+    <article class="tile t-card" data-spot data-tilt><header class="mono">Card issuing</header>
+      <div class="card3d"><div class="plastic"><span class="chip"></span><span class="mono pan">0000 0000 0000 0000</span><span class="mono ex">VALID THRU 00/00</span></div></div></article>
+    <article class="tile t-hooks" data-spot><header class="mono">Event stream</header>
+      <div class="stream mono" id="stream"></div></article>
+    <article class="tile t-rules" data-spot><header class="mono">Policy switches</header>
+      <label class="sw"><input type="checkbox" checked><i></i><span>Require 3-D Secure</span></label>
+      <label class="sw"><input type="checkbox"><i></i><span>Hold high-risk payouts</span></label>
+      <label class="sw"><input type="checkbox" checked><i></i><span>Auto-reconcile nightly</span></label></article>
+    <article class="tile t-idem" data-spot><header class="mono">Idempotency</header>
+      <svg viewBox="0 0 220 80" class="idem"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="ck" d="M18 42l12 12 22-26"/><path class="ck" d="M78 42l12 12 22-26"/><path class="ck" d="M138 42l12 12 22-26"/></g></svg>
+      <p>Send it three times. It happens once.</p></article>
+  </div>
+</section>
+
+<section class="dev" id="dev">
+  <div class="dev__in">
+    <div>
+      <p class="mono kicker" data-fade>/ Developers</p>
+      <h2 class="h2" data-split="lines">An API you can<br>read in a minute.</h2>
+      <p class="lede" data-fade>Illustrative sketch only — the endpoint and keys below are placeholders and do not exist.</p>
+    </div>
+    <div class="editor" data-spot>
+      <div class="editor__tabs mono" role="tablist"><button class="on" data-t="0">curl</button><button data-t="1">node</button><button data-t="2">python</button><span class="pill">placeholder</span></div>
+      <pre class="mono" id="codeBlock"></pre>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="cta__word" id="word" aria-hidden="true">Tessel</div>
+  <div class="cta__in">
+    <h2 class="h2" data-split="lines">Build the pattern.<br>We'll hold the tiles.</h2>
+    <form class="form" onsubmit="return false">
+      <input type="email" placeholder="you@company.example" aria-label="Email (placeholder form, does not submit)">
+      <button class="btn btn--grad" data-magnetic="0.35" type="submit"><span data-magnetic-in>Request early access</span></button>
+    </form>
+    <p class="mono fine">This is a design concept. The form is inert and no company, product or customer is implied.</p>
+  </div>
+  <footer class="foot mono"><span>© Tessel concept — fictional brand</span><span>Type: Inter Tight · DM Mono</span><span>Colour: OKLCH lime → teal → cobalt</span></footer>
+</section>
+</main>
+
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/ScrollTrigger.min.js"></script>
+<script src="../../shared/vendor/SplitText.min.js"></script>
+<script src="../../shared/vendor/ScrambleTextPlugin.min.js"></script>
+<script src="../../shared/vendor/DrawSVGPlugin.min.js"></script>
+<script src="../../shared/vendor/MotionPathPlugin.min.js"></script>
+<script src="../../shared/vendor/lenis.min.js"></script>
+<script src="../../shared/core.js"></script>
+<script src="../../shared/gl.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

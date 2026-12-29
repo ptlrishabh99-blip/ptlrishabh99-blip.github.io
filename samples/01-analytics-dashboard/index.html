@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 · Business analytics dashboard — LYCAN</title><meta name="description" content="Concept sample: a luxury analytics dashboard with live filtering, charts and generated insights.">
+<link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="app.css"></head>
+<body data-num="01" data-title="Analytics dashboard">
+<main class="wrap">
+  <section class="s-hero">
+    <span class="eyebrow">Sample 01 · Business analytics</span>
+    <h1 class="display">The numbers, <span class="gold italic">composed.</span></h1>
+    <p class="lead">A working dashboard for a fictional maison, Atelier Verrane. Change the period or channel and every figure, chart and written insight recomputes from the underlying demo data.</p>
+  </section>
+
+  <section class="card rv" style="padding:16px 20px">
+    <div class="spread">
+      <div class="row" id="range" role="group" aria-label="Period"></div>
+      <div class="row">
+        <label class="f" style="margin:0" for="chan">Channel</label>
+        <select id="chan" style="width:auto;min-width:170px"></select>
+        <button class="btn sm" id="csv">Export CSV</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid kpis" id="kpis" style="margin-top:18px"></section>
+
+  <section class="grid main-grid" style="margin-top:18px">
+    <div class="card rv">
+      <div class="card-h"><span class="t">Revenue · daily</span><div class="legend"><span><i style="background:#f2d12e"></i>This period</span><span><i style="background:#8fa7b8"></i>Previous</span></div></div>
+      <div id="rev" style="height:290px"></div>
+    </div>
+    <div class="card rv" style="--d:.1s">
+      <div class="card-h"><span class="t">Written insights</span><span class="note">generated from the data</span></div>
+      <ul id="insights" class="insights"></ul>
+    </div>
+  </section>
+
+  <section class="grid tri" style="margin-top:18px">
+    <div class="card rv"><div class="card-h"><span class="t">Revenue by channel</span></div><div id="bych" style="height:210px"></div></div>
+    <div class="card rv" style="--d:.08s"><div class="card-h"><span class="t">Revenue by collection</span></div><div class="donut-row"><div id="donut"></div><ul class="legend-list" id="dleg"></ul></div></div>
+    <div class="card rv" style="--d:.16s"><div class="card-h"><span class="t">Orders by weekday</span></div><div id="wk" style="height:210px"></div></div>
+  </section>
+
+  <section class="card rv" style="margin-top:18px;padding:0">
+    <div class="card-h" style="padding:22px 22px 0"><span class="t">Top pieces</span><span class="note">click a column to sort</span></div>
+    <div class="tbl-wrap" style="border:0;border-top:1px solid var(--line);margin-top:6px"><table class="tbl" id="tbl"></table></div>
+  </section>
+  <p class="note" style="margin:22px 0 0">Concept sample · Fictional brand and generated demo data. Figures are illustrative and carry no real-world meaning.</p>
+</main>
+<script src="../../assets/js/common.js"></script><script src="../../assets/js/charts.js"></script><script src="app.js"></script>
+</body></html>

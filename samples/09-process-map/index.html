@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09 · Process documentation & automation map — LYCAN</title><meta name="description" content="Concept sample: an interactive workflow map with documentation, a simulated run and exportable SOP.">
+<link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="app.css"></head>
+<body data-num="09" data-title="Process map">
+<main class="wrap">
+  <section class="s-hero">
+    <span class="eyebrow">Sample 09 · Process documentation &amp; workflow automation</span>
+    <h1 class="display">Every step, <span class="gold italic">written down.</span></h1>
+    <p class="lead">A living map of how work moves, with the documentation attached to each step. Select a step to read its procedure, mark which steps are automated, simulate a run down either branch and export the whole thing as a written SOP.</p>
+  </section>
+  <section class="card rv" style="padding:0">
+    <div class="tabs" id="ptabs" role="tablist"></div>
+    <div class="map-bar spread">
+      <div class="row" id="legend"><span class="lg"><i class="a"></i>Automated</span><span class="lg"><i class="m"></i>Human step</span><span class="lg"><i class="d"></i>Decision</span></div>
+      <div class="row"><span class="row" id="decs"></span><button class="btn sm solid" id="sim">▶ Simulate run</button><button class="btn sm" id="exp">Export SOP (.md)</button></div>
+    </div>
+    <div class="flow-wrap"><div class="flow" id="flow"><svg id="edges" width="100%" height="100%"></svg></div></div>
+  </section>
+  <section class="grid lay" style="margin-top:18px">
+    <div class="card rv" id="detail" style="min-height:300px"></div>
+    <div class="stack" style="--gap:18px">
+      <div class="grid st" id="stats"></div>
+      <div class="card rv"><div class="card-h"><span class="t">Run log</span><span class="note" id="rl"></span></div><ol class="logl" id="log"><li class="empty">Press “Simulate run”.</li></ol></div>
+    </div>
+  </section>
+  <p class="note" style="margin:22px 0 0">Concept sample · Fictional processes. Minutes per step are editable assumptions, not measured results.</p>
+</main>
+<script src="../../assets/js/common.js"></script><script src="app.js"></script>
+</body></html>

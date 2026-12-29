@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BINWORKS — stock and customer tracker, built like a tool (concept sample)</title>
+<meta name="description" content="Concept sample: BINWORKS, a fictional inventory and customer tracker for workshops and shops. Includes a working simulated demo.">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="loader" aria-hidden="true"><pre id="boot"></pre><div class="loader__n"><b id="ldNum">000</b>%</div></div>
+<header class="nav">
+  <a href="#top" class="logo" data-logo aria-label="BINWORKS home"><span class="sq"></span>BINWORKS</a>
+  <nav class="mono" aria-label="Sections"><a href="#features">Features</a><a href="#demo">Live tool</a><a href="#film">Film</a><a href="#pricing">Price</a><a href="#faq">FAQ</a><a href="#services">Services</a></nav>
+  <a class="btn" href="#demo" data-magnetic="0.3"><span data-magnetic-in>OPEN THE BIN →</span></a>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="stripe" aria-hidden="true"></div>
+  <p class="mono tagline" data-hero>[ INTERNAL TOOL FOR PEOPLE WHO RUN THINGS ] v2.6 — CONCEPT</p>
+  <h1 class="mega"><span class="ln" data-hero>COUNT</span><span class="ln" data-hero>EVERY<em data-secret="Big letters" data-secret-msg="You poked the big letters. ">THING</em></span><span class="ln out" data-hero>TWICE.</span></h1>
+  <div class="hero__row">
+    <p class="lede" data-hero>BINWORKS is the stock and customer tracker your shop floor will actually use. Big buttons. Loud warnings. A reorder list that writes itself. <b>The tool is live below. Break it.</b></p>
+    <div class="sticker" data-hero data-tilt="14" data-secret="Sticker" data-secret-msg="You peeled the sticker."><b>0</b><span>spreadsheets harmed</span></div>
+  </div>
+  <div class="counter" data-hero><div><b data-count="12840">0</b><span class="mono">units on the shelf (demo)</span></div><div><b data-count="7" data-suffix=" low">0</b><span class="mono">items need ordering (demo)</span></div><div><b data-count="3">0</b><span class="mono">taps to receive stock</span></div></div>
+</section>
+<section class="tape" aria-hidden="true"><div class="marquee"><div class="marquee__in"><span>IN STOCK</span><span>★</span><span>LOW STOCK</span><span>★</span><span>REORDER NOW</span><span>★</span><span>OUT OF STOCK</span><span>★</span><span>FOLLOW UP</span><span>★</span><span>SHIPPED</span><span>★</span></div></div></section>
+
+<section class="feat wrap" id="features">
+  <h2 class="h2" data-split="lines">Built like a tool. <em>Not like software.</em></h2>
+  <div class="grid" data-stagger>
+    <article class="box b1" data-tilt="5"><span class="mono">01 / COUNT</span><h3>Plus, minus, done.</h3><p>Change a quantity with one tap or the arrow keys. Every change lands in the log with a time and a reason.</p></article>
+    <article class="box b2" data-tilt="5"><span class="mono">02 / WARN</span><h3>Shouts when low.</h3><p>Rows flash orange under their reorder level and red at zero. You cannot miss it, even from across the room.</p></article>
+    <article class="box b3" data-tilt="5"><span class="mono">03 / FORECAST</span><h3>Days left, not guesses.</h3><p>From recent sales speed, BINWORKS shows how many days each item will last and drafts the purchase order.</p></article>
+    <article class="box b4" data-tilt="5"><span class="mono">04 / PEOPLE</span><h3>Customers on the same bench.</h3><p>See who is overdue for a call, log the conversation, and set the next follow-up without leaving the page.</p></article>
+    <article class="box b5" data-tilt="5"><span class="mono">05 / SCAN</span><h3>Barcode or keyboard.</h3><p>Type or scan a SKU into the quick bar and the stock moves. A scan sound confirms it.</p></article>
+    <article class="box b6" data-tilt="5"><span class="mono">06 / LOG</span><h3>An audit trail you can read.</h3><p>Every edit by anyone, newest first, in plain sentences. Undo the last change in one key.</p></article>
+  </div>
+</section>
+
+<section class="steps" id="how">
+  <div class="wrap"><h2 class="h2 inv" data-split="lines">Day one to day done, <em>in four moves.</em></h2></div>
+  <div class="hstrip"><div class="track">
+    <div class="card"><b>01</b><h3>Dump your list</h3><p>Paste rows from any spreadsheet. BINWORKS maps the columns for you.</p></div>
+    <div class="card"><b>02</b><h3>Set the red lines</h3><p>Choose a reorder level per item, or accept the suggested one.</p></div>
+    <div class="card"><b>03</b><h3>Tap, scan, receive</h3><p>Stock moves as it happens. No end-of-week reconciliation.</p></div>
+    <div class="card"><b>04</b><h3>Let it nag</h3><p>Low items and overdue customers float to the top, loudly.</p></div>
+  </div></div>
+</section>
+
+<section class="demo" id="demo" data-reward="TOOL UNLOCKED" data-reward-sub="It remembers your changes in this browser. Try receiving a shipment.">
+  <div class="wrap">
+    <p class="mono eyebrow">LIVE TOOL · SIMULATED DATA · SAVED IN YOUR BROWSER</p>
+    <h2 class="h2" data-split="lines">The actual tool. <em>Go on, change something.</em></h2>
+  </div>
+  <div class="app wrap" id="app">
+    <div class="stats" id="stats"></div>
+    <div class="bar">
+      <div class="tabs" role="tablist"><button data-t="inv" class="on" role="tab">INVENTORY</button><button data-t="cus" role="tab">CUSTOMERS</button><button data-t="log" role="tab">ACTIVITY</button><button data-t="po" role="tab">REORDER <i id="poN">0</i></button></div>
+      <form id="quick" class="quick"><label class="mono">QUICK SCAN</label><input id="quickIn" placeholder="Type a SKU, e.g. BK-104, then Enter" autocomplete="off" aria-label="Quick scan SKU"><button class="btn sm" type="submit">+1</button></form>
+    </div>
+    <section class="pane on" id="p-inv">
+      <div class="tools"><input id="q" type="search" placeholder="Search name or SKU…" aria-label="Search inventory"><div class="seg" id="fil"><button class="on" data-f="all">ALL</button><button data-f="low">LOW</button><button data-f="out">OUT</button></div><button class="btn sm" id="recv">RECEIVE SHIPMENT</button><button class="btn sm inv" id="addBtn">+ ADD ITEM</button><button class="btn sm ghost" id="undo">UNDO ⌘Z</button></div>
+      <div class="tablewrap"><table id="tbl"><thead><tr><th data-k="sku">SKU</th><th data-k="name">ITEM</th><th data-k="loc">BIN</th><th data-k="qty" class="r">QTY</th><th data-k="min" class="r">MIN</th><th data-k="days" class="r">DAYS LEFT</th><th class="r">VALUE</th><th></th></tr></thead><tbody></tbody></table></div>
+      <form id="addForm" class="addf" hidden><b class="mono">NEW ITEM</b><input name="sku" placeholder="SKU" required><input name="name" placeholder="Item name" required><input name="qty" type="number" min="0" placeholder="Qty" required><input name="min" type="number" min="0" placeholder="Reorder at" required><input name="price" type="number" min="0" step="0.01" placeholder="Unit cost $" required><button class="btn sm" type="submit">SAVE</button><button class="btn sm ghost" type="button" id="addX">CANCEL</button></form>
+    </section>
+    <section class="pane" id="p-cus">
+      <div class="cus"><div class="cus__list"><div class="tools"><input id="cq" type="search" placeholder="Search customers…" aria-label="Search customers"><div class="seg" id="cfil"><button class="on" data-f="all">ALL</button><button data-f="risk">AT RISK</button><button data-f="due">FOLLOW-UP DUE</button></div></div><ul id="clist"></ul></div><aside class="cus__det" id="cdet"><p class="mono">SELECT A CUSTOMER →</p></aside></div>
+    </section>
+    <section class="pane" id="p-log"><ul id="log" class="log"></ul></section>
+    <section class="pane" id="p-po"><div id="po"></div></section>
+  </div>
+</section>
+
+<section class="filmsec wrap" id="film">
+  <p class="mono eyebrow">THE COMMERCIAL · 40 SECONDS</p>
+  <h2 class="h2" data-split="lines">Turn it up. <em>Watch it.</em></h2>
+  <div class="film" data-tilt="3" data-cursor="PLAY">
+    <video preload="metadata" playsinline poster="video/poster.jpg" aria-label="BINWORKS commercial"><source src="video/binworks-commercial.mp4" type="video/mp4"></video>
+    <button class="film__play" aria-label="Play film"><span class="pbtn">▶</span><span class="mono pcap">PLAY WITH SOUND</span></button>
+  </div>
+  <p class="mono fnote">Concept commercial built from this page's real tool and motion. Fictional product.</p>
+</section>
+
+<section class="pricing wrap" id="pricing">
+  <h2 class="h2" data-split="lines">Price. <em>Flat. Printed here.</em></h2>
+  <div class="plans" data-stagger>
+    <article class="plan" data-tilt="5"><span class="mono">BENCH</span><b>$0</b><p>One user, 200 items, the full log.</p><a class="btn" href="#demo">START</a></article>
+    <article class="plan hot" data-tilt="5"><span class="mono">SHOP FLOOR ★</span><b>$29<small>/MO</small></b><p>Five users, unlimited items, forecasting, reorder lists, customers.</p><a class="btn lime" href="#demo">GET IT</a></article>
+    <article class="plan" data-tilt="5"><span class="mono">WAREHOUSE</span><b>CALL</b><p>Many locations, handhelds, a person on the phone.</p><a class="btn" href="#cta">RING US</a></article>
+  </div>
+  <p class="mono fnote">Placeholder prices for a fictional product.</p>
+</section>
+
+<section class="faq wrap" id="faq">
+  <h2 class="h2" data-split="lines">Plain answers.</h2>
+  <div class="acc" data-stagger>
+    <details><summary>Does the demo save my changes?<i></i></summary><p>Yes, in this browser only (local storage). Use the reset button in the tool to restore the original sample data.</p></details>
+    <details><summary>How are "days left" calculated?<i></i></summary><p>Quantity divided by the item's recent daily sales speed. In this demo the speeds are generated, and shown plainly so you can check the sums.</p></details>
+    <details><summary>Can my team use it on a phone?<i></i></summary><p>It is designed for fat thumbs. Buttons are big, rows stack, the quick-scan bar sticks to the top.</p></details>
+    <details><summary>What is simulated here?<i></i></summary><p>All items, customers and sales speeds. The logic you click on, sorting, warnings, forecasts, purchase orders and the audit log, is real code running in your browser.</p></details>
+  </div>
+</section>
+
+<section class="svc" id="services" data-reward="All eighteen seen" data-reward-sub="That is the whole menu. Hover any line, they react.">
+  <div class="svc__head wrap"><p class="svc__kick" data-fade>Services</p><h2 class="h2 svc__h" data-split="lines">What else the studio<br><em>can build.</em></h2><p class="svc__sub" data-fade>BINWORKS is one example. Here are all eighteen things we build for real companies.</p></div>
+  <ol class="svc__l wrap" id="svc">
+<li class="svc__i" data-sfx><span class="svc__n">01</span><p><b>Lead research and outreach:</b> <span>finding relevant prospects and drafting personalised messages for review</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">02</span><p><b>Inbox and calendar management:</b> <span>triaging email, drafting replies and handling scheduling</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">03</span><p><b>Reminders and follow-ups, so nothing slips</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">04</span><p><b>Recurring reports and monitoring:</b> <span>regular summaries of metrics, competitors or news</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">05</span><p><b>Research and content writing:</b> <span>briefs, blog posts, newsletters and social copy</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">06</span><p><b>Workflow automation:</b> <span>connecting the tools a company already uses to cut repetitive manual steps</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">07</span><p><b>Custom business dashboards and internal tools</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">08</span><p><b>Full websites and web apps, including booking systems, customer portals and e-commerce</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">09</span><p><b>Automated lead pipelines with scheduled follow-ups</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">10</span><p><b>Customer support automation:</b> <span>chatbots and inbox triage from the company's own knowledge base</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">11</span><p><b>Market and competitor intelligence reports</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">12</span><p><b>Content engines:</b> <span>monthly calendars of posts, blogs, newsletters, graphics and short videos</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">13</span><p><b>Data work:</b> <span>cleaning, organizing and analysing records, and bulk document or invoice processing</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">14</span><p><b>Brand packages:</b> <span>logo, identity, pitch decks and social templates</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">15</span><p><b>Process documentation and workflow setup</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">16</span><p><b>Software development:</b> <span>web apps, dashboards, internal tools, automation scripts, APIs and MVPs</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">17</span><p><b>Custom problem-solving software built around the specific problems your company is facing</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">18</span><p><b>Video production:</b> <span>brand films, event coverage and social video</span></p></li>
+  </ol>
+</section>
+
+<section class="cta" id="cta" data-reward="YOU SCROLLED IT ALL" data-reward-sub="Hit the logo five times. Or up-up-down-down.">
+  <div class="stripe" aria-hidden="true"></div>
+  <h2 class="mega2"><span class="ln">STOP</span><span class="ln">GUESSING.</span><span class="ln out">START <i>COUNTING.</i></span></h2>
+  <a class="btn big" href="#demo" data-magnetic="0.4"><span data-magnetic-in>OPEN THE BIN →</span></a>
+</section>
+</main>
+<footer class="foot wrap"><div class="logo"><span class="sq"></span>BINWORKS</div><p class="mono">CONCEPT SAMPLE FOR A FICTIONAL COMPANY. ALL ITEMS AND PEOPLE ARE INVENTED. <span class="hide" data-secret="Footer bolt" data-secret-msg="Loose bolt.">◉</span></p><a class="mono" href="#top">↑ TOP</a></footer>
+<script src="assets/vendor/gsap.min.js"></script><script src="assets/vendor/ScrollTrigger.min.js"></script><script src="assets/vendor/SplitText.min.js"></script><script src="assets/vendor/ScrambleTextPlugin.min.js"></script><script src="assets/vendor/DrawSVGPlugin.min.js"></script><script src="assets/vendor/CustomEase.min.js"></script><script src="assets/vendor/Flip.min.js"></script><script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/common.js"></script><script src="demo.js"></script><script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alveo — cellular medicine (concept sample)</title>
+<meta name="description" content="Concept sample: Alveo, a fictional biotechnology company. Placeholder content.">
+<link rel="stylesheet" href="../../shared/fonts.css">
+<link rel="stylesheet" href="../../shared/core.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter></defs></svg>
+<div class="loader" aria-hidden="true"><div class="goo"><i class="cellA"></i><i class="cellB"></i></div><span class="loader__w">Alveo</span></div>
+
+<header class="nav">
+  <a href="#top" class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="lgx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="oklch(82% .12 300)"/><stop offset=".5" stop-color="oklch(88% .1 170)"/><stop offset="1" stop-color="oklch(88% .1 50)"/></linearGradient></defs><circle cx="10" cy="14" r="9" fill="url(#lgx)"/><circle cx="19" cy="14" r="7" fill="oklch(45% .18 295/.85)"/></svg><span>Alveo</span></a>
+  <nav class="nav__links"><a href="#science">Science</a><a href="#platform">Platform</a><a href="#principles">Principles</a></nav>
+  <a class="btn" href="#join" data-magnetic="0.3"><span data-magnetic-in>Talk to us</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas class="gl" id="cells" aria-hidden="true"></canvas>
+  <div class="hero__in">
+    <p class="chip" data-hero><i></i>Concept · Cellular medicine</p>
+    <h1 class="display" id="h1"><span class="hl">Medicine at the</span> <span class="hl">scale of a <em>cell.</em></span></h1>
+    <p class="lede" data-hero>Alveo is a fictional biotechnology company designing therapies that work with the body's own machinery — gently, precisely, and with the patient in view.</p>
+    <div class="row" data-hero><a href="#science" class="btn btn--dark" data-magnetic="0.35"><span data-magnetic-in>Explore the science</span></a><a href="#platform" class="btn btn--glass" data-magnetic="0.35"><span data-magnetic-in>See the platform</span></a></div>
+  </div>
+  <p class="hero__note mono" data-hero>Fig. 01 — living cells respond to your cursor</p>
+</section>
+
+<section class="belt"><div class="marquee"><div class="marquee__in"><span>Understand</span><em>·</em><span>Design</span><em>·</em><span>Deliver</span><em>·</em><span>Learn</span><em>·</em></div></div></section>
+
+<section class="sci" id="science">
+  <div class="sci__pin">
+    <div class="sci__txt">
+      <p class="mono kicker">/ How we think</p>
+      <div class="swap">
+        <article class="st is-on"><span class="mono">01</span><h2>Understand</h2><p>Start with the biology. Read the cell's own instructions before proposing a single change.</p></article>
+        <article class="st"><span class="mono">02</span><h2>Design</h2><p>Placeholder: computational design of molecules that fit the problem like a key fits a lock.</p></article>
+        <article class="st"><span class="mono">03</span><h2>Deliver</h2><p>Placeholder: getting the right payload to the right cell — and nowhere else.</p></article>
+        <article class="st"><span class="mono">04</span><h2>Learn</h2><p>Every observation returns to the model. The loop is the product.</p></article>
+      </div>
+      <div class="dots4" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="sci__vis"><canvas id="helix" width="900" height="900" aria-label="Rotating double helix illustration" role="img"></canvas><div class="halo" aria-hidden="true"></div></div>
+  </div>
+</section>
+
+<section class="plat" id="platform">
+  <div class="plat__head"><p class="mono kicker" data-fade>/ Platform — illustrative</p><h2 class="h2" data-split="lines">One loop,<br>many <em>cells.</em></h2></div>
+  <div class="bento" data-stagger>
+    <article class="g g-a" data-spot><header class="mono">Pipeline (placeholder)</header>
+      <div class="rings"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" data-v=".86"/></svg><span>Discover</span></div><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" data-v=".62"/></svg><span>Design</span></div><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" data-v=".38"/></svg><span>Test</span></div></div>
+      <p class="note">Rings illustrate a pipeline shape only. They are not progress claims.</p></article>
+    <article class="g g-b" data-spot><header class="mono">Molecule · drag me</header><canvas id="mol" width="520" height="360"></canvas></article>
+    <article class="g g-c" data-spot><header class="mono">Cell culture</header><canvas id="cult" width="520" height="360"></canvas></article>
+    <article class="g g-d" data-spot><header class="mono">Signal</header><svg viewBox="0 0 300 90" class="ecg"><path id="ecg" d="M0 45H60L72 45L80 20L92 72L102 8L112 60L120 45H190L202 45L210 24L220 64L228 45H300"/></svg><p class="note">A decorative heartbeat line.</p></article>
+    <article class="g g-e" data-spot><header class="mono">Protocol</header><ul class="chk"><li><i></i>Define the question</li><li><i></i>Model it in silico</li><li><i></i>Verify in the lab</li><li><i></i>Review with clinicians</li></ul></article>
+  </div>
+</section>
+
+<section class="prin" id="principles">
+  <p class="mono kicker" data-fade>/ Principles</p>
+  <ul class="plist">
+    <li data-cursor="big"><span class="mono">01</span><b>Patients first</b><span class="sm">Every decision starts and ends with a person.</span></li>
+    <li data-cursor="big"><span class="mono">02</span><b>Evidence before ego</b><span class="sm">If it isn't measured, we don't say it.</span></li>
+    <li data-cursor="big"><span class="mono">03</span><b>Gentle by design</b><span class="sm">The best intervention is the lightest one that works.</span></li>
+    <li data-cursor="big"><span class="mono">04</span><b>Open about limits</b><span class="sm">We publish what failed, too.</span></li>
+  </ul>
+</section>
+
+<section class="join" id="join">
+  <div class="orb" aria-hidden="true"></div>
+  <h2 class="mega" data-split="lines">Let's grow<br>something <em>kind.</em></h2>
+  <a class="btn btn--dark big" href="#top" data-magnetic="0.4" data-cursor="big"><span data-magnetic-in>Start a conversation</span></a>
+  <p class="fine mono">Concept sample. Alveo is fictional. No therapies, trials, data, partners or medical claims are made. This site is not medical advice.</p>
+  <footer class="foot mono"><span>© Alveo concept</span><span>Type: Funnel Display · Manrope</span><span>Colour: OKLCH pearl · lilac · mint · peach, thin-film iridescence</span></footer>
+</section>
+</main>
+
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/ScrollTrigger.min.js"></script>
+<script src="../../shared/vendor/SplitText.min.js"></script>
+<script src="../../shared/vendor/DrawSVGPlugin.min.js"></script>
+<script src="../../shared/vendor/lenis.min.js"></script>
+<script src="../../shared/core.js"></script>
+<script src="../../shared/gl.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hush — a support assistant that answers from your own docs (concept sample)</title>
+<meta name="description" content="Concept sample: Hush, a fictional service that builds support chatbots grounded in a company's own knowledge base. Includes a working simulated chatbot you can teach.">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+<div class="loader" aria-hidden="true"><div class="loader__in"><div class="lb"><i></i><i></i><i></i></div><b id="ldNum">000</b><em>Warming up the assistant</em></div></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="nav"><div class="nav__in glass">
+  <a href="#top" class="logo" data-logo aria-label="Hush home"><span class="orb"></span><span>hush</span></a>
+  <nav aria-label="Sections"><a href="#reasons">Why Hush</a><a href="#beats">How it answers</a><a href="#demo">Try it</a><a href="#film">Film</a><a href="#plans">Plans</a><a href="#services">Services</a></nav>
+  <a class="btn" href="#demo" data-magnetic="0.3"><span data-magnetic-in>Chat with it</span></a>
+</div></header>
+<main id="top">
+<section class="hero">
+  <div class="hero__copy">
+    <p class="pill" data-hero><i></i> Concept · Support assistants, built for you</p>
+    <h1 class="mega" data-fit="210" data-fit-min="40"><span class="hl" data-hero><span class="fl">Support that</span></span><span class="hl" data-hero><span class="fl">sounds like <em>you.</em></span></span></h1>
+    <p class="lede" data-hero>We build a support assistant that answers only from your own help pages, shows where every answer came from, and hands over to a person the moment it isn't sure. Quiet for customers. Calm for your team.</p>
+    <div class="row" data-hero><a class="btn btn--solid" href="#demo" data-magnetic="0.35"><span data-magnetic-in>Try the assistant ↓</span></a><a class="btn btn--glass" href="#film" data-magnetic="0.35"><span data-magnetic-in>Hear how it works</span></a></div>
+  </div>
+  <div class="hero__chat" data-hero aria-hidden="true"><div class="phone glass" data-tilt="8"><div class="phone__h"><span class="orb sm"></span><b>Fernwick Plants</b><small>replies from the help pages</small></div><div class="phone__b" id="heroChat"></div><div class="phone__f"><span>Ask anything…</span><i></i></div></div><div class="float f1 glass">answers with sources</div><div class="float f2 glass">hands over when unsure</div><div class="float f3 glass" data-secret="Floating note" data-secret-msg="You tapped a floating note." role="button">learns from your docs</div></div>
+  <p class="cue" data-hero>Scroll, the bubbles drift <i></i></p>
+</section>
+<section class="marq" aria-hidden="true"><div class="marquee"><div class="marquee__in"><span>Shipping</span><b>●</b><span>Returns</span><b>●</b><span>Warranty</span><b>●</b><span>Sizing</span><b>●</b><span>Billing</span><b>●</b><span>Passwords</span><b>●</b><span>Opening hours</span><b>●</b></div></div></section>
+
+<section class="why wrap" id="reasons">
+  <p class="eyebrow">Why Hush</p>
+  <h2 class="h2" data-split="lines">A chatbot that <em>knows when to stay quiet.</em></h2>
+  <div class="trio" data-stagger>
+    <article class="gcard glass" data-tilt="6"><span class="ico a">◔</span><h3>Grounded in your docs</h3><p>Hush reads your help pages, policies and product notes. If the answer isn't in there, it says so, rather than inventing a policy.</p></article>
+    <article class="gcard glass" data-tilt="6"><span class="ico b">❝</span><h3>Shows its sources</h3><p>Every reply names the article it came from and how sure it is. Your team can check any answer in two seconds.</p></article>
+    <article class="gcard glass" data-tilt="6"><span class="ico c">↺</span><h3>Learns from the gaps</h3><p>Questions it couldn't answer collect in a list. One tap turns each into a new article, and tomorrow it knows.</p></article>
+  </div>
+</section>
+
+<section class="beats" id="beats">
+  <div class="beats__pin">
+    <div class="wrap bgrid">
+      <div class="bleft"><p class="eyebrow">How it answers</p><h2 class="h2">Four beats, <em>about a second.</em></h2>
+        <ol class="blist"><li class="on"><b>1</b><div><h3>A customer asks</h3><p>In their own words, on a phone, half-typed. “do u ship to cork”.</p></div></li><li><b>2</b><div><h3>Hush finds the pages</h3><p>It scores every article against the question and keeps the best three.</p></div></li><li><b>3</b><div><h3>It answers, or admits</h3><p>Above the confidence line it replies with a source. Below it, it says it isn't sure.</p></div></li><li><b>4</b><div><h3>A person takes over</h3><p>Handover includes a summary, so nobody asks the customer to repeat themselves.</p></div></li></ol></div>
+      <div class="bright" aria-hidden="true"><div class="stack" id="stack">
+        <div class="sc1 glass"><small>Customer</small><p>do u ship to cork?</p></div>
+        <div class="sc2 glass"><small>Best matches</small><div class="mb"><span>International delivery <i style="--w:82%"></i></span><span>Delivery times <i style="--w:44%"></i></span><span>Winter shipping <i style="--w:21%"></i></span></div></div>
+        <div class="sc3 glass"><small>Hush · 82% sure</small><p>We deliver within the UK and Ireland, usually in 2–4 working days.</p><em>Source: International delivery</em></div>
+        <div class="sc4 glass"><small>Handover</small><p>“Customer asks about a damaged parcel. Order FW-1042. Photo attached.”</p><em>Sent to a person, with context</em></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo" data-reward="The assistant is awake" data-reward-sub="Ask it something, then teach it something new in the knowledge panel.">
+  <div class="wrap"><p class="eyebrow">Live demo · fictional shop · simulated assistant</p>
+  <h2 class="h2" data-split="lines">Ask Fernwick's assistant, <em>then teach it.</em></h2>
+  <p class="lede sm" data-fade>Fernwick Plants is invented. The assistant is a real, small matching engine running in your browser: it scores the articles on the right, answers only above your confidence line, and logs what it couldn't answer so you can turn it into a new article.</p></div>
+  <div class="hush wrap" id="hush">
+    <section class="chat glass" aria-label="Chat">
+      <header class="chat__h"><span class="orb sm"></span><div><b>Fernwick Plants</b><small id="status">Assistant · online</small></div><div class="tone" id="tone" role="group" aria-label="Tone"><button class="on" data-t="friendly">Friendly</button><button data-t="concise">Concise</button><button data-t="formal">Formal</button></div></header>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="chat__f" id="form"><input id="inp" placeholder="Ask about plants, orders, delivery…" autocomplete="off" aria-label="Your message"><button class="send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z" fill="currentColor"/></svg></button></form>
+    </section>
+    <aside class="kb">
+      <div class="glass panel"><h3>Why this answer</h3><div id="why"><p class="muted">Ask something. The three best-matching articles and their scores appear here.</p></div>
+        <label class="thr"><span>Confidence line <b id="thrV">35%</b></span><input type="range" id="thr" min="10" max="80" value="35" aria-label="Confidence threshold"><small>Raise it: the assistant hands over more often. Lower it: it answers more, and risks being wrong.</small></label></div>
+      <div class="glass panel"><h3>Knowledge base <b id="kbn"></b><button class="mini" id="kbAdd">+ Teach it</button></h3><form id="kbForm" class="kbform" hidden><input name="t" placeholder="Article title, e.g. Gift wrapping" required><textarea name="b" rows="3" placeholder="The answer, in your words" required></textarea><input name="k" placeholder="Words people might use, e.g. wrap present box ribbon"><div class="acts"><button class="btn sm btn--solid" type="submit">Add to knowledge</button><button type="button" class="btn sm btn--glass" id="kbX">Cancel</button></div></form><ul id="kb"></ul></div>
+      <div class="glass panel"><h3>Couldn't answer <b id="unN">0</b></h3><ul id="un"><li class="muted">Nothing yet. Ask something odd, like “do you sell tractors”.</li></ul></div>
+    </aside>
+  </div>
+</section>
+
+<section class="filmsec wrap" id="film">
+  <p class="eyebrow">The walkthrough · about 40 seconds</p>
+  <h2 class="h2" data-split="lines">Listen to <em>how it works.</em></h2>
+  <div class="film glass-frame" data-tilt="3" data-cursor="Play">
+    <video preload="metadata" playsinline poster="video/poster.jpg" aria-label="Hush walkthrough"><source src="video/hush-explainer.mp4" type="video/mp4"></video>
+    <button class="film__play" aria-label="Play film"><span class="pbtn"><svg width="26" height="26" viewBox="0 0 28 28"><path d="M8 4l16 10L8 24z" fill="currentColor"/></svg></span><span class="pcap">Play with sound</span></button>
+  </div>
+  <p class="fnote">A narrated walkthrough recorded from this page's real chatbot demo. Fictional service, concept sample.</p>
+</section>
+
+<section class="facts wrap">
+  <h2 class="h2" data-split="lines">Small, <em>checkable promises.</em></h2>
+  <div class="fgrid" data-stagger>
+    <div class="glass"><b data-count="3">0</b><span>sources considered per answer</span></div>
+    <div class="glass"><b data-count="18">0</b><span>articles in the demo knowledge base</span></div>
+    <div class="glass"><b data-count="1">0</b><span>tap to hand over to a person</span></div>
+    <div class="glass" data-secret="Zero invented" data-secret-msg="Zero invented policies. " role="button"><b data-count="0">0</b><span>invented policies, by design</span></div>
+  </div>
+  <p class="fnote">Properties of this concept demo, not performance claims.</p>
+</section>
+
+<section class="plans wrap" id="plans">
+  <h2 class="h2" data-split="lines">Three ways <em>to start.</em></h2>
+  <div class="pgrid" data-stagger>
+    <article class="glass plan" data-tilt="5"><span>Pilot</span><b>Hush Start</b><p>We read your help pages, set up the assistant on one channel, and tune the confidence line with you.</p><a class="btn btn--glass" href="#demo">See it work</a></article>
+    <article class="glass plan hot" data-tilt="5"><span>Most chosen</span><b>Hush Care</b><p>Everything in Start, plus weekly gap reports, new articles drafted from unanswered questions, and handover rules.</p><a class="btn btn--solid" href="#cta">Start the conversation</a></article>
+    <article class="glass plan" data-tilt="5"><span>For teams</span><b>Hush House</b><p>Several brands or languages, shared analytics, review workflows for policy changes.</p><a class="btn btn--glass" href="#cta">Talk it through</a></article>
+  </div>
+  <p class="fnote">No prices on this concept page.</p>
+</section>
+
+<section class="faq wrap" id="faq">
+  <h2 class="h2" data-split="lines">Soft <em>questions.</em></h2>
+  <div class="acc" data-stagger>
+    <details class="glass"><summary>Is the assistant in the demo a real AI model?<i></i></summary><p>It's a small, honest matching engine in your browser: it scores articles by weighted words and answers only above your confidence line. A live build can use a language model, still restricted to your documents.</p></details>
+    <details class="glass"><summary>Does anything leave this page?<i></i></summary><p>No. Questions, articles you add and the unanswered list stay in your browser.</p></details>
+    <details class="glass"><summary>What if it gets something wrong?<i></i></summary><p>Every answer shows its source and a thumbs-down button. Thumbs-down adds the question to the gap list, so the article can be fixed.</p></details>
+    <details class="glass"><summary>Can it take actions like refunds?<i></i></summary><p>Not in this concept. It looks up an order status (try FW-1042) and hands over for anything involving money.</p></details>
+  </div>
+</section>
+
+<section class="svc" id="services" data-reward="All eighteen seen" data-reward-sub="That is the whole menu. Hover any line, they react.">
+  <div class="svc__head wrap"><p class="svc__kick" data-fade>Services</p><h2 class="h2 svc__h" data-split="lines">Everything we can<br><em>build for you.</em></h2><p class="svc__sub" data-fade>Hush is one idea from the studio behind this concept sample. Here is the full list.</p></div>
+  <ol class="svc__l wrap" id="svc">
+<li class="svc__i" data-sfx><span class="svc__n">01</span><p><b>Lead research and outreach:</b> <span>finding relevant prospects and drafting personalised messages for review</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">02</span><p><b>Inbox and calendar management:</b> <span>triaging email, drafting replies and handling scheduling</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">03</span><p><b>Reminders and follow-ups, so nothing slips</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">04</span><p><b>Recurring reports and monitoring:</b> <span>regular summaries of metrics, competitors or news</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">05</span><p><b>Research and content writing:</b> <span>briefs, blog posts, newsletters and social copy</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">06</span><p><b>Workflow automation:</b> <span>connecting the tools a company already uses to cut repetitive manual steps</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">07</span><p><b>Custom business dashboards and internal tools</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">08</span><p><b>Full websites and web apps, including booking systems, customer portals and e-commerce</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">09</span><p><b>Automated lead pipelines with scheduled follow-ups</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">10</span><p><b>Customer support automation:</b> <span>chatbots and inbox triage from the company's own knowledge base</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">11</span><p><b>Market and competitor intelligence reports</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">12</span><p><b>Content engines:</b> <span>monthly calendars of posts, blogs, newsletters, graphics and short videos</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">13</span><p><b>Data work:</b> <span>cleaning, organizing and analysing records, and bulk document or invoice processing</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">14</span><p><b>Brand packages:</b> <span>logo, identity, pitch decks and social templates</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">15</span><p><b>Process documentation and workflow setup</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">16</span><p><b>Software development:</b> <span>web apps, dashboards, internal tools, automation scripts, APIs and MVPs</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">17</span><p><b>Custom problem-solving software built around the specific problems your company is facing</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">18</span><p><b>Video production:</b> <span>brand films, event coverage and social video</span></p></li>
+  </ol>
+</section>
+
+<section class="cta" id="cta" data-reward="You listened all the way" data-reward-sub="Pop the floating bubbles, or tap the logo five times.">
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+  <p class="eyebrow">Whenever you're ready</p>
+  <h2 class="mega2" data-fit="190" data-fit-min="34"><span class="hl"><span class="fl">Let your docs</span></span><span class="hl"><span class="fl"><em>do the talking.</em></span></span></h2>
+  <a class="btn btn--solid big" href="#demo" data-magnetic="0.4"><span data-magnetic-in>Chat with the demo again</span></a>
+</section>
+</main>
+<footer class="foot wrap"><div class="logo"><span class="orb sm"></span><span>hush</span></div><p>A concept sample for a fictional service. Every shop, order and answer is invented. <span class="hid" data-secret="Footer bubble" data-secret-msg="A bubble in the footer." role="button">○</span></p><a href="#top">Back up ↑</a></footer>
+<script src="assets/vendor/gsap.min.js"></script><script src="assets/vendor/ScrollTrigger.min.js"></script><script src="assets/vendor/SplitText.min.js"></script><script src="assets/vendor/ScrambleTextPlugin.min.js"></script><script src="assets/vendor/DrawSVGPlugin.min.js"></script><script src="assets/vendor/CustomEase.min.js"></script><script src="assets/vendor/Flip.min.js"></script><script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/common.js"></script><script src="demo.js"></script><script src="main.js"></script>
+</body>
+</html>

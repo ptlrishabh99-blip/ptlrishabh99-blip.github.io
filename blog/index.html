@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journal — LYCAN</title><meta name="description" content="Eight original articles on process, sales, support, data, content, software and strategy.">
+<link rel="stylesheet" href="../assets/css/base.css"><link rel="stylesheet" href="blog.css"></head>
+<body data-kind="blog" data-title="Journal">
+<main class="wrap">
+  <section class="jhero">
+    <span class="eyebrow">The Journal · 8 articles</span>
+    <h1 class="display" style="margin:18px 0">Considered writing on <span class="gold italic">work, well done.</span></h1>
+    <p class="lead">Plain, honest essays on the services in this collection: process, pipelines, support, data, content, software and strategy.</p>
+  </section>
+  <div id="feat"></div>
+  <div class="ctrl">
+    <div class="row" id="cats" role="group" aria-label="Filter by category"></div>
+    <div class="search"><input id="q" type="search" placeholder="Search the journal…" aria-label="Search articles"></div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <p class="note" id="none" hidden style="text-align:center;padding:50px 0">No articles match that search.</p>
+  <p class="note" style="margin:46px 0 0">Concept sample · Original editorial for this collection. No client names, testimonials or invented statistics.</p>
+</main>
+<script src="posts-data.js"></script><script src="../assets/js/common.js"></script>
+<script>
+(function(){
+  const P=window.POSTS;let cat=decodeURIComponent(location.hash.slice(1))||'All',q='';
+  const cats=['All',...[...new Set(P.map(p=>p.category))]];if(!cats.includes(cat))cat='All';
+  const fmtD=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const num=p=>String(p.n).padStart(2,'0');
+  const f=P[P.length-1];
+  $('#feat').append(h('a',{href:f.file,class:'card feat hoverable rv'},h('div',{class:'art'},h('span',{class:'big'},num(f))),
+    h('div',{class:'txt'},h('div',{class:'row'},h('span',{class:'chip on'},f.category),h('span',{class:'note'},'Latest · '+fmtD(f.date))),h('h2',{},f.title),h('p',{class:'muted'},f.excerpt),h('span',{class:'eyebrow'},'Read the article · '+f.read+' min →'))));
+  const ce=$('#cats');cats.forEach(c=>ce.append(h('button',{class:'chip'+(c===cat?' on':''),'data-c':c,onclick:()=>{cat=c;history.replaceState(null,'','#'+(c==='All'?'':encodeURIComponent(c)));render()}},c)));
+  $('#q').oninput=e=>{q=e.target.value.toLowerCase().trim();render()};
+  function render(){
+    $$('#cats .chip').forEach(x=>x.classList.toggle('on',x.dataset.c===cat));
+    const list=P.filter(p=>(cat==='All'||p.category===cat)&&(!q||(p.title+' '+p.excerpt+' '+p.text+' '+p.category).toLowerCase().includes(q)));
+    const el=$('#cards');el.innerHTML='';
+    list.forEach((p,i)=>el.append(h('a',{href:p.file,class:'card pc hoverable rv in',style:{'--d':i*.05+'s'}},h('div',{class:'art'},h('span',{class:'big'},num(p))),
+      h('div',{class:'b'},h('div',{class:'m'},h('span',{},p.category),h('span',{},p.read+' min')),h('h3',{},p.title),h('p',{},p.excerpt),h('span',{class:'note'},fmtD(p.date))))));
+    $('#none').hidden=list.length>0;
+  }
+  render();
+})();
+</script>
+</body></html>

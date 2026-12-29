@@ -1,0 +1,84 @@
+/* BINWORKS demo — simulated stock + customers. Saved in localStorage (demo key). */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var KEY = 'binworks-demo-v1', esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var NOW = Date.now(), DAY = 864e5;
+  function seed() {
+    var it = [['BK-101', 'Brake pad set, disc', 'A1', 42, 20, 3.1, 6.4], ['BK-104', 'Brake cable, steel', 'A1', 9, 15, 1.2, 2.8], ['BK-110', 'Hydraulic brake fluid 100ml', 'A2', 24, 10, 4.6, 1.1], ['TY-201', 'Inner tube 700x28', 'B1', 118, 60, 2.1, 9.5], ['TY-205', 'Tyre 700x32 gravel', 'B1', 17, 12, 22, 1.9], ['TY-210', 'Tubeless sealant 250ml', 'B2', 0, 8, 7.8, 1.4], ['CH-301', 'Chain 11-speed', 'C1', 31, 14, 12.5, 1.6], ['CH-305', 'Chain lube, wet 120ml', 'C1', 66, 25, 3.2, 3.3], ['CH-312', 'Cassette 11-34t', 'C2', 6, 6, 38, .7], ['LT-401', 'Front light, USB-C', 'D1', 22, 10, 14, 1.3], ['LT-402', 'Rear light, USB-C', 'D1', 4, 10, 11, 1.5], ['LK-501', 'D-lock, 14mm', 'D2', 13, 8, 19, .9], ['HL-601', 'Helmet, size M', 'E1', 8, 6, 31, .8], ['HL-602', 'Helmet, size L', 'E1', 2, 6, 31, .6], ['BT-701', 'Bottle cage, alloy', 'E2', 54, 20, 2.4, 2.2], ['BT-702', 'Bottle, 750ml', 'E2', 70, 24, 1.9, 2.5], ['TL-801', 'Multi-tool, 16 fn', 'F1', 19, 8, 9.2, 1.0], ['TL-805', 'Pump, floor, gauge', 'F1', 5, 4, 24, .3]];
+    var cu = [['Marlowe & Daughters', 'Courier co-op', 4, 12400, 'active', 'Prefers invoices by email on Fridays.'], ['Hana Okafor', 'Commuter', 31, 640, 'risk', 'Asked about e-bike conversion kits.'], ['Tidewater Cycles', 'Reseller', 9, 18250, 'active', 'Net-30 terms. Orders in bulk each month.'], ['Pip Calloway', 'Hobbyist', 52, 210, 'risk', 'Bought a helmet, size M, never returned for a fit check.'], ['Brightwell School', 'Institution', 16, 5300, 'active', 'Fleet of 12 bikes to service in spring.'], ['Dev Ranganathan', 'Commuter', 2, 880, 'new', 'First order was tyres and lights.'], ['Juniper Row Hostel', 'Rental fleet', 22, 7400, 'active', 'Wants a quote for 20 locks.'], ['Ines Ferreira', 'Racer', 11, 2150, 'active', 'Cassette wear every ~4 months.'], ['Oak & Spoke Café', 'Local business', 74, 960, 'risk', 'Delivery bike, haven\'t heard since summer.'], ['Tomas Wilde', 'Touring', 6, 1480, 'active', 'Planning a long trip, needs spares kit.'], ['Rowan Pike', 'Student', 1, 95, 'new', 'Bought an inner-tube bundle.'], ['Lantern Delivery', 'Courier co-op', 38, 9200, 'risk', 'Switched to monthly orders last quarter.']];
+    return { items: it.map(function (a) { return { sku: a[0], name: a[1], loc: a[2], qty: a[3], min: a[4], price: a[5], v: a[6] }; }), cust: cu.map(function (a, i) { return { id: i, name: a[0], kind: a[1], last: NOW - a[2] * DAY, ltv: a[3], note: a[5], due: a[4] === 'risk' ? NOW - 2 * DAY : (i % 5 === 0 ? NOW - DAY : NOW + (i + 3) * DAY), log: [{ t: NOW - a[2] * DAY, s: 'Last order placed.' }] }; }), log: [{ t: NOW - 3600e3, s: 'Demo data loaded.' }], hist: [] };
+  }
+  var S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { } if (!S || !S.items) S = seed();
+  var st = { tab: 'inv', f: 'all', q: '', sort: 'sku', dir: 1, cf: 'all', cq: '', sel: null };
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+  function logit(s) { S.log.unshift({ t: Date.now(), s: s }); S.log = S.log.slice(0, 80); }
+  function snap() { S.hist.push(JSON.stringify({ items: S.items, cust: S.cust })); if (S.hist.length > 20) S.hist.shift(); }
+  function days(i) { return i.v > 0 ? Math.floor(i.qty / i.v) : 999; }
+  function status(i) { return i.qty <= 0 ? 'out' : i.qty < i.min ? 'low' : 'ok'; }
+  function money(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+  function ago(t) { var d = Math.floor((Date.now() - t) / DAY); if (d <= 0) { var h = Math.floor((Date.now() - t) / 36e5); return h <= 0 ? 'just now' : h + 'h ago'; } return d + 'd ago'; }
+  /* stats */
+  var prev = {};
+  function renderStats() {
+    var tot = S.items.reduce(function (a, i) { return a + i.qty; }, 0), val = S.items.reduce(function (a, i) { return a + i.qty * i.price; }, 0), low = S.items.filter(function (i) { return status(i) !== 'ok'; }).length, due = S.cust.filter(function (c) { return c.due < Date.now(); }).length;
+    var box = $('#stats'); var cells = [['UNITS ON SHELF', tot, function (v) { return Math.round(v).toLocaleString('en-US'); }], ['STOCK VALUE', val, money], ['NEED ORDERING', low, function (v) { return Math.round(v); }, low ? 'warn' : ''], ['CALLS DUE', due, function (v) { return Math.round(v); }, due ? 'warn' : '']];
+    if (!box.children.length) cells.forEach(function (c) { box.insertAdjacentHTML('beforeend', '<div class="stat"><span class="mono">' + c[0] + '</span><b>0</b></div>'); });
+    cells.forEach(function (c, i) { var el = $('b', box.children[i]), o = { v: prev[i] || 0 }; prev[i] = c[1]; box.children[i].className = 'stat ' + (c[3] || ''); if (window.gsap && !Core.RM) gsap.to(o, { v: c[1], duration: .7, ease: 'expo.out', overwrite: true, onUpdate: function () { el.textContent = c[2](o.v); } }); else el.textContent = c[2](c[1]); });
+    $('#poN').textContent = S.items.filter(function (i) { return status(i) !== 'ok' || days(i) < 7; }).length;
+  }
+  /* inventory */
+  function renderInv() {
+    var rows = S.items.filter(function (i) { return (st.f === 'all' || (st.f === 'low' ? status(i) !== 'ok' : status(i) === 'out')) && (!st.q || (i.name + i.sku).toLowerCase().indexOf(st.q) > -1); });
+    rows.sort(function (a, b) { var k = st.sort, x = k === 'days' ? days(a) : a[k], y = k === 'days' ? days(b) : b[k]; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * st.dir; });
+    $('#tbl tbody').innerHTML = rows.map(function (i) {
+      var s = status(i), d = days(i);
+      return '<tr class="' + s + '" data-sku="' + esc(i.sku) + '"><td class="mono">' + esc(i.sku) + '</td><td><b>' + esc(i.name) + '</b></td><td class="mono">' + esc(i.loc) + '</td><td class="r qty"><button class="q" data-d="-1" aria-label="Remove one ' + esc(i.name) + '">−</button><b>' + i.qty + '</b><button class="q" data-d="1" aria-label="Add one ' + esc(i.name) + '">+</button></td><td class="r">' + i.min + '</td><td class="r"><span class="dl ' + (d < 7 ? 'bad' : d < 14 ? 'mid' : '') + '">' + (d >= 999 ? '—' : d + 'd') + '</span></td><td class="r">' + money(i.qty * i.price) + '</td><td class="r"><button class="x" data-del aria-label="Delete ' + esc(i.name) + '">✕</button></td></tr>';
+    }).join('') || '<tr><td colspan="8" class="empty">NOTHING MATCHES. THE BIN IS EMPTY OF OPINIONS.</td></tr>';
+  }
+  function flash(sku, cls) { var tr = $('tr[data-sku="' + sku + '"]'); if (tr) { tr.classList.add(cls); setTimeout(function () { tr.classList.remove(cls); }, 600); } }
+  function adj(sku, d, why) { var it = S.items.filter(function (i) { return i.sku === sku; })[0]; if (!it) return false; snap(); var before = status(it); it.qty = Math.max(0, it.qty + d); logit((d > 0 ? 'Added ' : 'Removed ') + Math.abs(d) + ' × ' + it.name + ' (' + it.sku + ')' + (why ? ' — ' + why : '') + '. Now ' + it.qty + '.'); save(); renderAll(); flash(sku, d > 0 ? 'up' : 'dn'); if (status(it) !== 'ok' && before === 'ok') { Core.sfx.err(); Core.toast('LOW STOCK', it.name + ' is under its reorder level.'); } return it; }
+  $('#tbl tbody').addEventListener('click', function (e) {
+    var tr = e.target.closest('tr'); if (!tr) return; var sku = tr.getAttribute('data-sku');
+    var q = e.target.closest('.q'); if (q) { adj(sku, +q.getAttribute('data-d')); return; }
+    if (e.target.closest('[data-del]')) { var it = S.items.filter(function (i) { return i.sku === sku; })[0]; snap(); S.items = S.items.filter(function (i) { return i.sku !== sku; }); logit('Deleted ' + it.name + ' (' + sku + ').'); save(); renderAll(); Core.toast('DELETED', 'Press UNDO to bring it back.'); }
+  });
+  $$('#tbl th[data-k]').forEach(function (th) { th.addEventListener('click', function () { var k = th.getAttribute('data-k'); st.dir = st.sort === k ? -st.dir : 1; st.sort = k; renderInv(); }); });
+  $('#q').addEventListener('input', function (e) { st.q = e.target.value.toLowerCase(); renderInv(); });
+  $$('#fil button').forEach(function (b) { b.addEventListener('click', function () { $$('#fil button').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); st.f = b.getAttribute('data-f'); renderInv(); }); });
+  $('#recv').addEventListener('click', function () {
+    var need = S.items.filter(function (i) { return status(i) !== 'ok'; }); if (!need.length) { Core.toast('NOTHING TO RECEIVE', 'Everything is above its reorder level.'); return; }
+    snap(); need.forEach(function (i) { var add = Math.max(i.min * 2 - i.qty, 1); i.qty += add; logit('Received ' + add + ' × ' + i.name + ' (' + i.sku + ') from shipment.'); }); save(); renderAll(); Core.sfx.win(); var r = $('#recv').getBoundingClientRect(); Core.burst(r.left + r.width / 2, r.top, 28, { spread: 200 }); Core.toast('SHIPMENT RECEIVED', need.length + ' items topped up.'); need.forEach(function (i) { flash(i.sku, 'up'); });
+  });
+  $('#addBtn').addEventListener('click', function () { $('#addForm').hidden = !$('#addForm').hidden; if (!$('#addForm').hidden) $('#addForm input').focus(); });
+  $('#addX').addEventListener('click', function () { $('#addForm').hidden = true; });
+  $('#addForm').addEventListener('submit', function (e) { e.preventDefault(); var f = e.target, sku = f.sku.value.trim().toUpperCase(); if (S.items.some(function (i) { return i.sku === sku; })) { Core.sfx.err(); Core.toast('SKU EXISTS', 'Pick another code.'); return; } snap(); S.items.push({ sku: sku, name: f.name.value.trim(), loc: 'N/A', qty: +f.qty.value, min: +f.min.value, price: +f.price.value, v: 1 + Math.round(Math.random() * 20) / 10 }); logit('Added new item ' + f.name.value.trim() + ' (' + sku + ').'); save(); f.reset(); f.hidden = true; renderAll(); flash(sku, 'up'); Core.sfx.win(); });
+  function undo() { if (!S.hist.length) { Core.toast('NOTHING TO UNDO', ''); return; } var p = JSON.parse(S.hist.pop()); S.items = p.items; S.cust = p.cust; logit('Undid the last change.'); save(); renderAll(); Core.toast('UNDONE', 'Back one step.'); }
+  $('#undo').addEventListener('click', undo);
+  addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && $('#app').contains(document.activeElement)) { e.preventDefault(); undo(); } });
+  $('#quick').addEventListener('submit', function (e) { e.preventDefault(); var v = $('#quickIn').value.trim().toUpperCase(); if (!v) return; var it = adj(v, 1, 'quick scan'); if (it) { Core.sfx.pop(); Core.toast('SCANNED ' + v, it.name + ' → ' + it.qty); } else { Core.sfx.err(); Core.toast('UNKNOWN SKU', v + ' is not in the bin.'); } $('#quickIn').value = ''; });
+  /* customers */
+  function renderCus() {
+    var rows = S.cust.filter(function (c) { var d = (Date.now() - c.last) / DAY; return (st.cf === 'all' || (st.cf === 'risk' ? d > 28 : c.due < Date.now())) && (!st.cq || c.name.toLowerCase().indexOf(st.cq) > -1); }).sort(function (a, b) { return a.due - b.due; });
+    $('#clist').innerHTML = rows.map(function (c) { var d = Math.floor((Date.now() - c.last) / DAY), due = c.due < Date.now(); return '<li><button class="crow ' + (st.sel === c.id ? 'on' : '') + '" data-id="' + c.id + '"><span><b>' + esc(c.name) + '</b><small class="mono">' + esc(c.kind) + ' · last order ' + d + 'd ago</small></span><span class="tags">' + (d > 28 ? '<i class="tg red">AT RISK</i>' : '') + (due ? '<i class="tg">CALL DUE</i>' : '') + '<em>' + money(c.ltv) + '</em></span></button></li>'; }).join('') || '<li class="empty">NO ONE HERE.</li>';
+    var c = S.cust.filter(function (x) { return x.id === st.sel; })[0], det = $('#cdet');
+    if (!c) { det.innerHTML = '<p class="mono">SELECT A CUSTOMER →</p>'; return; }
+    det.innerHTML = '<h3>' + esc(c.name) + '</h3><p class="mono">' + esc(c.kind) + ' · LIFETIME ' + money(c.ltv) + '</p><p class="note">' + esc(c.note) + '</p><div class="due"><span class="mono">NEXT FOLLOW-UP</span><b>' + new Date(c.due).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</b><div><button class="btn sm" data-snooze="3">+3 DAYS</button><button class="btn sm" data-snooze="7">+1 WEEK</button></div></div><form id="noteF"><input name="n" placeholder="Log a call or note…" required><button class="btn sm" type="submit">LOG IT</button></form><ul class="tl">' + c.log.slice().reverse().map(function (l) { return '<li><span class="mono">' + ago(l.t) + '</span>' + esc(l.s) + '</li>'; }).join('') + '</ul>';
+    $('#noteF').addEventListener('submit', function (e) { e.preventDefault(); snap(); var t = e.target.n.value.trim(); c.log.push({ t: Date.now(), s: t }); c.due = Date.now() + 14 * DAY; logit('Logged a note for ' + c.name + ': “' + t + '”. Next follow-up set in 14 days.'); save(); renderAll(); Core.sfx.win(); });
+    $$('[data-snooze]', det).forEach(function (b) { b.addEventListener('click', function () { snap(); c.due = Math.max(c.due, Date.now()) + +b.getAttribute('data-snooze') * DAY; logit('Snoozed follow-up for ' + c.name + '.'); save(); renderAll(); }); });
+  }
+  $('#clist').addEventListener('click', function (e) { var b = e.target.closest('.crow'); if (!b) return; st.sel = +b.getAttribute('data-id'); renderCus(); if (innerWidth < 900) $('#cdet').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+  $('#cq').addEventListener('input', function (e) { st.cq = e.target.value.toLowerCase(); renderCus(); });
+  $$('#cfil button').forEach(function (b) { b.addEventListener('click', function () { $$('#cfil button').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); st.cf = b.getAttribute('data-f'); renderCus(); }); });
+  /* log + PO */
+  function renderLog() { $('#log').innerHTML = S.log.map(function (l) { return '<li><span class="mono">' + ago(l.t) + '</span>' + esc(l.s) + '</li>'; }).join(''); }
+  function renderPO() {
+    var need = S.items.filter(function (i) { return status(i) !== 'ok' || days(i) < 7; }).map(function (i) { var target = Math.ceil(i.v * 21), qty = Math.max(i.min * 2 - i.qty, Math.ceil(target - i.qty), 1); return { i: i, qty: qty, cost: qty * i.price }; }), tot = need.reduce(function (a, n) { return a + n.cost; }, 0);
+    $('#po').innerHTML = need.length ? '<p class="mono">DRAFT PURCHASE ORDER · COVERS ~3 WEEKS OF SALES AT CURRENT SPEED · SIMULATED</p><table class="potbl"><thead><tr><th>ITEM</th><th class="r">ON HAND</th><th class="r">ORDER</th><th class="r">COST</th></tr></thead><tbody>' + need.map(function (n) { return '<tr><td><b>' + esc(n.i.name) + '</b> <small class="mono">' + n.i.sku + '</small></td><td class="r">' + n.i.qty + '</td><td class="r"><b>' + n.qty + '</b></td><td class="r">' + money(n.cost) + '</td></tr>'; }).join('') + '</tbody><tfoot><tr><td colspan="3">TOTAL</td><td class="r">' + money(tot) + '</td></tr></tfoot></table><div class="tools"><button class="btn sm" id="poCopy">COPY AS TEXT</button><button class="btn sm inv" id="poRecv">MARK AS RECEIVED</button></div>' : '<p class="empty">NOTHING TO ORDER. THE SHELVES ARE HAPPY.</p>';
+    var cp = $('#poCopy'); if (cp) cp.addEventListener('click', function () { var t = 'PURCHASE ORDER (demo)\n' + need.map(function (n) { return n.qty + ' x ' + n.i.name + ' (' + n.i.sku + ') = ' + money(n.cost); }).join('\n') + '\nTOTAL ' + money(tot); try { navigator.clipboard.writeText(t); } catch (e) { } Core.toast('COPIED', 'PO text on your clipboard.'); });
+    var rv = $('#poRecv'); if (rv) rv.addEventListener('click', function () { snap(); need.forEach(function (n) { n.i.qty += n.qty; logit('Received ' + n.qty + ' × ' + n.i.name + ' against the PO.'); }); save(); renderAll(); Core.sfx.win(); Core.burst(innerWidth / 2, innerHeight / 2, 34, { spread: 280 }); Core.toast('PO RECEIVED', need.length + ' lines booked in.'); });
+  }
+  $$('.tabs button').forEach(function (b) { b.addEventListener('click', function () { st.tab = b.getAttribute('data-t'); $$('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); }); $$('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + st.tab); }); if (window.gsap && !Core.RM) gsap.from('#p-' + st.tab, { opacity: 0, y: 18, duration: .5, ease: 'expo.out' }); renderAll(); }); });
+  function renderAll() { renderStats(); renderInv(); renderCus(); renderLog(); renderPO(); }
+  var rs = document.createElement('button'); rs.className = 'btn sm ghost rst'; rs.textContent = 'RESET DEMO DATA'; rs.type = 'button'; rs.addEventListener('click', function () { S = seed(); save(); renderAll(); Core.toast('RESET', 'Sample data restored.'); }); $('#app').appendChild(rs);
+  renderAll();
+})();

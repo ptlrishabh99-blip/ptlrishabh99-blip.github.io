@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 · Internal inventory tool — LYCAN</title><meta name="description" content="Concept sample: an internal inventory tool with search, sort, edit and local persistence.">
+<link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="app.css"></head>
+<body data-num="02" data-title="Internal tool">
+<main class="wrap">
+  <section class="s-hero">
+    <span class="eyebrow">Sample 02 · Internal tool</span>
+    <h1 class="display">A stockroom that <span class="gold italic">answers back.</span></h1>
+    <p class="lead">A bespoke inventory ledger for a fictional furniture atelier, Hollis &amp; Ward. Search, sort, edit, adjust stock and add pieces; everything is saved in your browser, nothing leaves this page.</p>
+  </section>
+
+  <section class="grid sums" id="sums"></section>
+
+  <section class="card rv" style="margin-top:18px;padding:0">
+    <div class="toolbar">
+      <div class="search"><input id="q" type="search" placeholder="Search by name, SKU or location…" aria-label="Search inventory"><span class="kbd">/</span></div>
+      <div class="row" id="cats" role="group" aria-label="Category"></div>
+      <div class="row" style="margin-left:auto">
+        <label class="row" style="gap:8px;font-size:12px;color:var(--muted)"><input type="checkbox" id="lowonly"> Low stock only</label>
+        <button class="btn sm" id="export">Export CSV</button>
+        <button class="btn sm solid" id="add">+ Add piece</button>
+      </div>
+    </div>
+    <div class="tbl-wrap" style="border:0;border-top:1px solid var(--line)"><table class="tbl" id="tbl"></table></div>
+    <div class="foot spread"><span class="note" id="count"></span><button class="btn sm ghost" id="reset">Reset demo data</button></div>
+  </section>
+  <p class="note" style="margin:22px 0 0">Concept sample · Fictional business and demo records. Edits persist in this browser only (localStorage).</p>
+</main>
+
+<dialog id="dlg"><form method="dialog" id="form" class="stack" style="--gap:16px">
+  <div><span class="eyebrow" id="dlgEyebrow">Edit piece</span><h3 class="sub" id="dlgTitle" style="margin-top:10px">Piece</h3></div>
+  <div class="two"><div><label class="f" for="f_name">Name</label><input id="f_name" required maxlength="60"></div><div><label class="f" for="f_sku">SKU</label><input id="f_sku" required maxlength="14"></div></div>
+  <div class="two"><div><label class="f" for="f_cat">Category</label><select id="f_cat"></select></div><div><label class="f" for="f_loc">Location</label><input id="f_loc" maxlength="20" placeholder="e.g. A-04"></div></div>
+  <div class="two"><div><label class="f" for="f_qty">On hand</label><input id="f_qty" type="number" min="0" step="1" required></div><div><label class="f" for="f_re">Reorder at</label><input id="f_re" type="number" min="0" step="1" required></div></div>
+  <div class="two"><div><label class="f" for="f_cost">Unit cost ($)</label><input id="f_cost" type="number" min="0" step="1" required></div><div><label class="f" for="f_price">Price ($)</label><input id="f_price" type="number" min="0" step="1" required></div></div>
+  <div class="row" style="justify-content:space-between;margin-top:8px"><button type="button" class="btn sm ghost" id="del" style="color:var(--bad)">Delete</button><div class="row"><button type="button" class="btn sm" id="cancel">Cancel</button><button class="btn sm solid" id="save" value="save">Save</button></div></div>
+</form></dialog>
+<script src="../../assets/js/common.js"></script><script src="app.js"></script>
+</body></html>

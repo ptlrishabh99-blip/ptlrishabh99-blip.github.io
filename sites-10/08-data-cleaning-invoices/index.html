@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gridwright — messy data, drafted to spec (concept sample)</title>
+<meta name="description" content="Concept sample: Gridwright, a fictional data-cleaning and invoice-processing service. Includes a working simulated data cleaner and invoice extractor.">
+<link rel="stylesheet" href="lib/fonts.css">
+<link rel="stylesheet" href="lib/core.css">
+<link rel="stylesheet" href="lib/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading" data-track="assets/music" data-vol=".5">
+<div class="boot" aria-hidden="true"><svg viewBox="0 0 400 260" class="boot__svg"><rect id="bx" x="40" y="30" width="320" height="200" fill="none" stroke="#7fe3ff" stroke-width="1.5"/><path id="bl" d="M40 130 H360 M200 30 V230" stroke="#7fe3ff" stroke-width="1" stroke-dasharray="4 6" fill="none"/><circle id="bc" cx="200" cy="130" r="56" fill="none" stroke="#fff" stroke-width="1.5"/><path id="bd" d="M40 252 H360 M40 246 V258 M360 246 V258" stroke="#ffd166" fill="none"/></svg><p class="mono" id="bt">DRAFTING SHEET 08 · REV C</p><p class="mono boot__s" id="bs">0%</p></div>
+<div class="gridbg" aria-hidden="true"></div>
+<div class="scanline" id="scan" aria-hidden="true"></div>
+
+<header class="nav mono">
+  <a href="#top" class="mark" id="mark" aria-label="Gridwright"><svg viewBox="0 0 28 28" width="26" height="26"><path d="M3 3H25V25H3Z M3 14H25 M14 3V25" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="4" fill="none" stroke="#ffd166" stroke-width="1.6"/></svg><b>Gridwright</b></a>
+  <nav><a href="#spec">Spec</a><a href="#demo">Workbench</a><a href="#film">Film</a><a href="#plans">Tiers</a><a href="#services">Services</a></nav>
+  <a href="#demo" class="nav__cta" data-magnetic="0.3"><span data-magnetic-in>Open the workbench →</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero__l">
+    <p class="mono kick" data-hero><i class="dot"></i> Data cleaning · invoice processing</p>
+    <h1 class="mega" id="h1" aria-label="Messy in. To spec.">
+      <span class="ln"><span>Messy&nbsp;in.</span></span>
+      <span class="ln"><span class="o">To&nbsp;<em>spec.</em></span></span>
+    </h1>
+    <p class="hero__p" data-hero>We take the spreadsheets, scans and exports nobody wants to open — and hand them back clean, checked and ready for the books.</p>
+    <div class="hero__cta" data-hero><a class="btn" href="#demo" data-magnetic="0.3"><span data-magnetic-in>Clean a file now</span></a><a class="btn btn--o" href="#film" data-magnetic="0.3"><span data-magnetic-in>Watch 40s</span></a></div>
+  </div>
+  <div class="hero__r" data-hero>
+    <div class="sheet" id="hsheet">
+      <div class="sheet__h mono"><span>customers_export.csv</span><span id="hfix" class="hfix">0 / 0 fixed</span></div>
+      <table class="mini" id="htab"></table>
+      <div class="sheet__f mono"><span class="legend"><i class="l1"></i>fixed</span><span class="legend"><i class="l2"></i>flagged</span><span class="legend"><i class="l3"></i>duplicate</span></div>
+    </div>
+    <svg class="dim" viewBox="0 0 400 20" aria-hidden="true"><path id="dimp" d="M2 10H398 M2 2V18 M398 2V18" stroke="#ffd166" stroke-width="1.2" fill="none"/></svg>
+    <p class="dimt mono">One export · six rules · zero hand-edits</p>
+  </div>
+  <div class="tblock mono" data-hero><span>DWG NO.</span><b>GW-08</b><span>SCALE</span><b>1:1</b><span>REV</span><b>C</b></div>
+</section>
+
+<section class="belt"><div class="marquee"><div class="marquee__in"><span>Trim</span><i>+</i><span>Normalise</span><i>+</i><span>De-duplicate</span><i>+</i><span>Validate</span><i>+</i><span>Reconcile</span><i>+</i><span>Extract</span><i>+</i><span>Approve</span><i>+</i></div></div></section>
+
+<section class="spec" id="spec">
+  <div class="spec__head"><p class="mono kick">The specification</p><h2 class="h2" data-split="lines">Every record gets<br>drawn to <em>tolerance.</em></h2></div>
+  <div class="spec__g">
+    <figure class="drawing" id="dwg">
+      <svg viewBox="0 0 520 640" role="img" aria-label="Blueprint-style drawing of an invoice with extracted fields called out">
+        <g fill="none" stroke="#fff" stroke-width="1.5" id="dw">
+          <rect x="60" y="30" width="400" height="580" id="d_page"/>
+          <path d="M90 70H230 M90 86H180" id="d_l1"/><rect x="340" y="62" width="90" height="34" id="d_logo"/>
+          <path d="M90 150H210 M90 166H190 M90 182H230" id="d_l2"/><path d="M300 150H430 M300 166H400" id="d_l3"/>
+          <path d="M90 230H430" id="d_h"/><path d="M90 262H300 M340 262H430 M90 292H280 M340 292H430 M90 322H320 M340 322H430" id="d_rows"/>
+          <path d="M90 360H430" id="d_h2"/><path d="M300 400H430 M300 430H430" id="d_t"/><rect x="296" y="454" width="138" height="36" id="d_tot"/>
+          <path d="M90 540H260 M90 556H220" id="d_foot"/>
+        </g>
+        <g class="callouts mono" fill="#7fe3ff" stroke="#7fe3ff" stroke-width="1.2" font-size="11">
+          <g class="co"><path d="M430 80 H495 M495 80 V120" fill="none"/><circle cx="430" cy="80" r="4"/><text x="440" y="116" stroke="none">VENDOR</text></g>
+          <g class="co"><path d="M300 158 H270 V198 H495" fill="none"/><circle cx="300" cy="158" r="4"/><text x="440" y="212" stroke="none">INV NO.</text></g>
+          <g class="co"><path d="M215 158 H130 V120 H20" fill="none"/><circle cx="215" cy="158" r="4"/><text x="20" y="114" stroke="none">DATE</text></g>
+          <g class="co"><path d="M320 322 H495 V360" fill="none"/><circle cx="320" cy="322" r="4"/><text x="425" y="378" stroke="none">LINE ITEMS</text></g>
+          <g class="co"><path d="M300 415 H260 V520 H20" fill="none"/><circle cx="300" cy="415" r="4"/><text x="20" y="514" stroke="none">TAX</text></g>
+          <g class="co"><path d="M434 472 H495 V560" fill="none"/><circle cx="434" cy="472" r="4"/><text x="440" y="578" stroke="none">TOTAL ✓</text></g>
+        </g>
+      </svg>
+      <figcaption class="mono">FIG. 1 — one invoice, six fields, every figure checked against its neighbours.</figcaption>
+    </figure>
+    <ol class="spec__steps">
+      <li><span class="mono">01</span><h3>Intake</h3><p>CSVs, exports, PDFs, photos of receipts. Drop them in a folder; we take it from there.</p></li>
+      <li><span class="mono">02</span><h3>Clean &amp; extract</h3><p>Whitespace, casing, dates, phones, duplicates — and for documents, vendor, number, dates, lines and totals.</p></li>
+      <li><span class="mono">03</span><h3>Check</h3><p>Line items must add up. Duplicate invoice numbers get flagged. Anything odd goes to a human, not into the ledger.</p></li>
+      <li><span class="mono">04</span><h3>Hand back</h3><p>A clean file, a change log and a short exceptions list. Every edit is traceable.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="demo__head"><p class="mono kick">Workbench · simulated · fictional data</p><h2 class="h2" data-split="lines">Try both.<br><em>Live.</em></h2>
+    <p class="demo__sub">Clean a messy customer file — or paste your own CSV, it stays in your browser — then run three sample invoices through extraction and approve them into a ledger.</p></div>
+  <div class="wb" id="wb">
+    <div class="wb__tabs mono" role="tablist"><button class="on" data-tab="clean" role="tab" data-pop>01 · Data cleaner</button><button data-tab="inv" role="tab" data-pop>02 · Invoice processor</button></div>
+
+    <div class="pane on" id="p-clean">
+      <div class="rules" id="rules"></div>
+      <div class="cbar">
+        <button class="act act--go" id="cgo" data-magnetic="0.2"><span data-magnetic-in>▶ Clean the file</span></button>
+        <button class="act" id="creset">Reset sample</button>
+        <button class="act" id="cpaste">Paste your own CSV</button>
+        <button class="act" id="cdl" disabled>Download cleaned CSV ↓</button>
+        <span class="cstat mono" id="cstat">Ready · 0 issues fixed</span>
+      </div>
+      <div class="paste" id="paste"><textarea id="ptxt" rows="6" spellcheck="false" aria-label="Paste CSV"></textarea><div class="paste__a"><button class="act act--go" id="pgo">Use this CSV</button><span class="mono">Needs a header row. Columns named like name, email, phone, date, country, amount get the smart rules.</span></div></div>
+      <div class="twrap"><table class="tbl" id="ctab"></table></div>
+      <div class="log" id="clog" aria-live="polite"><p class="mono">Change log appears here.</p></div>
+    </div>
+
+    <div class="pane" id="p-inv">
+      <div class="inv">
+        <div class="inv__list" id="ilist"></div>
+        <div class="inv__doc"><div class="doc" id="idoc"></div><div class="inv__act"><button class="act act--go" id="iext" data-magnetic="0.2"><span data-magnetic-in>▶ Extract fields</span></button><button class="act" id="iall">Process all</button></div></div>
+        <div class="inv__out">
+          <div class="out" id="iout"><p class="mono">Pick an invoice, press Extract. Bounding boxes appear on the document, the fields land here.</p></div>
+          <div class="chk" id="ichk"></div>
+          <div class="inv__act"><button class="act act--go" id="iok" disabled>Approve → ledger</button></div>
+        </div>
+      </div>
+      <div class="ledger"><div class="ledger__h mono"><span>Ledger</span><span id="ltot">0 approved · $0.00</span><button class="act" id="lcsv">Export CSV ↓</button></div><div class="lrows" id="lrows"><p class="mono dim">Nothing approved yet.</p></div><div class="lbars" id="lbars"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <div class="film__head"><p class="mono kick">Film · 40 seconds</p><h2 class="h2" data-split="lines">Watch it <em>work.</em></h2></div>
+  <div class="vidwrap frame" id="vw" style="--vp-bg:#7fe3ff;--vp-fg:#06204f;--vp-font:'JetBrains Mono',monospace">
+    <video id="vid" preload="none" playsinline poster="video/poster.jpg"><source src="video/gridwright-explainer.mp4" type="video/mp4"></video>
+    <div class="vp"><span class="vp__pulse"></span><button class="vp__btn" aria-label="Play the explainer with sound"><i></i>Play with sound</button></div>
+  </div>
+</section>
+
+<section class="plans" id="plans">
+  <div class="plans__head"><p class="mono kick">Service tiers · concept pricing</p><h2 class="h2" data-split="lines">Pick a <em>tolerance.</em></h2></div>
+  <div class="plans__g" data-stagger>
+    <article class="plan"><p class="mono">One-off clean</p><h3>One file. Fixed.</h3><p class="amt mono">$ ———</p><ul><li>Up to 50k rows</li><li>Change log included</li><li>48-hour turnaround</li></ul></article>
+    <article class="plan hot"><p class="mono">Standing order</p><h3>Every week, tidy.</h3><p class="amt mono">$ ———</p><ul><li>Folder watch &amp; auto-clean</li><li>Invoice extraction + checks</li><li>Exceptions list to a human</li></ul></article>
+    <article class="plan"><p class="mono">Full back-office</p><h3>Straight into the books.</h3><p class="amt mono">$ ———</p><ul><li>Approvals &amp; ledger sync</li><li>Custom validation rules</li><li>Monthly audit pack</li></ul></article>
+  </div>
+  <p class="fine mono">Placeholder pricing — concept sample, no real offer.</p>
+</section>
+
+<section class="svc" id="services">
+  <div class="svc__head"><p class="mono kick">Bill of services</p><h2 class="h2" data-split="lines">What we can build<br><em>for you.</em></h2><p class="svc__p">Data work is one line on the studio's drawing board. This is the full schedule:</p></div>
+  <div class="bom mono"><span>ITEM</span><span>DESCRIPTION</span><span>QTY</span></div>
+  <ol class="svcl" id="svc">
+<li class="svc__i" data-tick><span class="svc__n">01</span><p><b>Lead research and outreach:</b> <span>finding relevant prospects and drafting personalised messages for review</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">02</span><p><b>Inbox and calendar management:</b> <span>triaging email, drafting replies and handling scheduling</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">03</span><p><b>Reminders and follow-ups, so nothing slips</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">04</span><p><b>Recurring reports and monitoring:</b> <span>regular summaries of metrics, competitors or news</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">05</span><p><b>Research and content writing:</b> <span>briefs, blog posts, newsletters and social copy</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">06</span><p><b>Workflow automation:</b> <span>connecting the tools a company already uses to cut repetitive manual steps</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">07</span><p><b>Custom business dashboards and internal tools</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">08</span><p><b>Full websites and web apps, including booking systems, customer portals and e-commerce</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">09</span><p><b>Automated lead pipelines with scheduled follow-ups</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">10</span><p><b>Customer support automation:</b> <span>chatbots and inbox triage from the company's own knowledge base</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">11</span><p><b>Market and competitor intelligence reports</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">12</span><p><b>Content engines:</b> <span>monthly calendars of posts, blogs, newsletters, graphics and short videos</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">13</span><p><b>Data work:</b> <span>cleaning, organizing and analysing records, and bulk document or invoice processing</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">14</span><p><b>Brand packages:</b> <span>logo, identity, pitch decks and social templates</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">15</span><p><b>Process documentation and workflow setup</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">16</span><p><b>Software development:</b> <span>web apps, dashboards, internal tools, automation scripts, APIs and MVPs</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">17</span><p><b>Custom problem-solving software built around the specific problems your company is facing</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">18</span><p><b>Video production:</b> <span>brand films, event coverage and social video</span></p></li>
+  </ol>
+</section>
+
+<section class="cta">
+  <svg class="cta__s" viewBox="0 0 800 300" aria-hidden="true"><circle cx="400" cy="150" r="120" fill="none" stroke="#fff" stroke-width="1.5" id="cc1"/><circle cx="400" cy="150" r="80" fill="none" stroke="#7fe3ff" stroke-width="1.5" stroke-dasharray="6 8" id="cc2"/><path d="M200 150H600 M400 10V290" stroke="#ffd166" stroke-width="1" id="cc3"/></svg>
+  <h2 class="mega2" id="cta">Draw the line<br>under <em>messy.</em></h2>
+  <a class="btn big" href="#demo" data-magnetic="0.3"><span data-magnetic-in>Clean a file now</span></a>
+</section>
+</main>
+
+<footer class="foot"><div class="foot-line mono"><span>© Gridwright — fictional brand · concept sample · placeholder content</span><span>Hint: press <kbd>G</kbd> to toggle the grid</span><a href="../../index.html">Made by the studio — back to all samples →</a></div></footer>
+
+<script src="lib/vendor/gsap.min.js"></script>
+<script src="lib/vendor/ScrollTrigger.min.js"></script>
+<script src="lib/vendor/SplitText.min.js"></script>
+<script src="lib/vendor/ScrambleTextPlugin.min.js"></script>
+<script src="lib/vendor/DrawSVGPlugin.min.js"></script>
+<script src="lib/vendor/CustomEase.min.js"></script>
+<script src="lib/vendor/Flip.min.js"></script>
+<script src="lib/vendor/MotionPathPlugin.min.js"></script>
+<script src="lib/vendor/lenis.min.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/snd.js"></script>
+<script src="lib/kit.js"></script>
+<script src="demo.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

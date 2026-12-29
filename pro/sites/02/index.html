@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oneiric Labs — AI research (concept sample)</title>
+<meta name="description" content="Concept sample: Oneiric Labs, a fictional AI research lab. Placeholder content.">
+<link rel="stylesheet" href="../../shared/fonts.css">
+<link rel="stylesheet" href="../../shared/core.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+<div class="loader" aria-hidden="true"><div class="loader__in"><span class="mono" id="ldTxt">allocating latent space</span><b id="ldNum">000</b></div><i class="loader__bar"></i></div>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="#top" class="logo" aria-label="Oneiric Labs"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="url(#lg)" stroke-width="1.6"/><circle cx="13" cy="13" r="5" fill="none" stroke="url(#lg)" stroke-width="1.6"/><circle cx="20" cy="9" r="2" fill="#fff"/><defs><linearGradient id="lg"><stop offset="0" stop-color="oklch(86% .16 175)"/><stop offset="1" stop-color="oklch(68% .22 305)"/></linearGradient></defs></svg><span>Oneiric</span></a>
+  <nav class="nav__links mono"><a href="#research">Research</a><a href="#method">Method</a><a href="#lab">Playground</a><a href="#principles">Principles</a></nav>
+  <a class="btn" href="#join" data-magnetic="0.3"><span data-magnetic-in>Join the waitlist</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero__copy">
+    <p class="mono tag" data-hero><i></i> Concept · Frontier research lab</p>
+    <h1 class="display"><span class="hl">Intelligence,</span> <span class="hl">grown <em>slowly</em></span> <span class="hl">and on purpose.</span></h1>
+    <p class="lede" data-hero>Oneiric is a fictional lab for models that reason carefully, explain themselves, and know what they don't know.</p>
+    <div class="row" data-hero><a class="btn btn--solid" href="#research" data-magnetic="0.35"><span data-magnetic-in>Explore the research</span></a><a class="btn btn--line" href="#lab" data-magnetic="0.35"><span data-magnetic-in>Try the playground</span></a></div>
+  </div>
+  <div class="hero__foot mono" data-hero><span>Fig. 01 — a latent space, one point per idea</span><span class="scrollcue">scroll<i></i></span></div>
+</section>
+
+<section class="marq"><div class="marquee"><div class="marquee__in"><span>Reasoning</span><span class="o">Reasoning</span><span>Interpretability</span><span class="o">Interpretability</span><span>Alignment</span><span class="o">Alignment</span><span>Agents</span><span class="o">Agents</span></div></div></section>
+
+<section class="research" id="research">
+  <div class="research__pin">
+    <div class="research__head"><p class="mono kicker">/ Research directions</p><h2 class="h2" data-split="lines">Four questions<br>we keep asking.</h2></div>
+    <div class="track">
+      <article class="card" data-spot><span class="mono n">01</span><h3>Reasoning<br>that shows its work</h3><p>Placeholder: models that expose intermediate steps in a form a person can audit.</p><svg viewBox="0 0 200 60" class="spark"><path d="M0 50 C30 50 30 10 60 10 S100 50 130 30 S170 5 200 12" /></svg></article>
+      <article class="card" data-spot><span class="mono n">02</span><h3>Reading the<br>inside of a model</h3><p>Placeholder: interpretability tools that map features, circuits and failure modes.</p><div class="heat" aria-hidden="true"></div></article>
+      <article class="card" data-spot><span class="mono n">03</span><h3>Agents that<br>stay on task</h3><p>Placeholder: long-horizon planning with checkpoints, rollbacks and human sign-off.</p><svg viewBox="0 0 200 60" class="nodes"><g><circle cx="20" cy="30" r="5"/><circle cx="80" cy="12" r="5"/><circle cx="80" cy="48" r="5"/><circle cx="140" cy="30" r="5"/><circle cx="188" cy="30" r="5"/></g><path d="M20 30L80 12L140 30L188 30M20 30L80 48L140 30"/></svg></article>
+      <article class="card" data-spot><span class="mono n">04</span><h3>Calibrated<br>uncertainty</h3><p>Placeholder: confidence that matches reality, and honest "I'm not sure".</p><div class="bars" aria-hidden="true"></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="method" id="method">
+  <p class="mono kicker" data-fade>/ Method</p>
+  <p class="big" id="big">We train small, evaluate hard, and publish what failed. A model is only ready when we can explain why it works — and where it won't.</p>
+</section>
+
+<section class="lab" id="lab">
+  <div class="lab__in">
+    <div><p class="mono kicker">/ Playground</p><h2 class="h2" data-split="lines">Ask the<br>placeholder.</h2><p class="lede" data-fade>A simulated interface. No model is running — responses are canned text to demonstrate the interaction.</p></div>
+    <div class="console" data-spot>
+      <div class="console__bar mono"><i></i><i></i><i></i><span>oneiric://sandbox · simulated</span></div>
+      <div class="console__out" id="out" aria-live="polite"><p class="ph">Choose a prompt, or type your own.</p></div>
+      <div class="chips mono"><button data-q="0">Explain attention</button><button data-q="1">Plan a research week</button><button data-q="2">What are you unsure about?</button></div>
+      <form class="console__in" id="qf"><input id="qi" type="text" placeholder="Message the sandbox…" aria-label="Prompt (simulated)"><button class="send" type="submit" aria-label="Send"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
+    </div>
+  </div>
+</section>
+
+<section class="principles" id="principles">
+  <div class="p__head"><p class="mono kicker" data-fade>/ Principles</p><h2 class="h2" data-split="lines">Built to be<br>understood.</h2></div>
+  <div class="bento" data-stagger>
+    <article class="b b1" data-spot><span class="mono">Legible by default</span><svg viewBox="0 0 240 140" class="orbit"><g fill="none" stroke="currentColor" stroke-opacity=".3"><circle cx="120" cy="70" r="26"/><circle cx="120" cy="70" r="48"/><circle cx="120" cy="70" r="68"/></g><g class="orb o1"><circle cx="120" cy="2" r="4"/></g><g class="orb o2"><circle cx="120" cy="22" r="3.5"/></g><g class="orb o3"><circle cx="120" cy="44" r="3"/></g></svg></article>
+    <article class="b b2" data-spot><span class="mono">Attention, visualised</span><div class="attn" id="attn" aria-hidden="true"></div></article>
+    <article class="b b3" data-spot><span class="mono">Honest uncertainty</span><p class="scr" id="scr">I might be wrong.</p></article>
+    <article class="b b4" data-spot><span class="mono">Human in the loop</span><svg viewBox="0 0 240 90" class="wave"><path id="wv" d="M0 45 Q20 5 40 45T80 45T120 45T160 45T200 45T240 45"/></svg></article>
+    <article class="b b5" data-spot><span class="mono">Open about limits</span><p class="stat">00<small>%</small></p><p class="note">Placeholder figure — no real measurement.</p></article>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <h2 class="mega" data-split="chars">Dream carefully.</h2>
+  <form class="signup" onsubmit="return false"><input type="email" placeholder="you@lab.example" aria-label="Email (inert placeholder)"><button class="btn btn--solid" type="submit" data-magnetic="0.35"><span data-magnetic-in>Join the waitlist</span></button></form>
+  <p class="mono fine">Concept only — Oneiric Labs is fictional; the form does nothing and no research, models or results are claimed.</p>
+  <footer class="foot mono"><span>© Oneiric concept</span><span>Type: Geist · Geist Mono</span><span>Colour: OKLCH mint → violet → rose on void</span></footer>
+</section>
+</main>
+
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/ScrollTrigger.min.js"></script>
+<script src="../../shared/vendor/SplitText.min.js"></script>
+<script src="../../shared/vendor/ScrambleTextPlugin.min.js"></script>
+<script src="../../shared/vendor/DrawSVGPlugin.min.js"></script>
+<script src="../../shared/vendor/lenis.min.js"></script>
+<script src="../../shared/vendor/three.min.js"></script>
+<script src="../../shared/core.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

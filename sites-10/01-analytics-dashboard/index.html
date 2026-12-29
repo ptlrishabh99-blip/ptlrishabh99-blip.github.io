@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plinth — analytics for people who hate dashboards (concept sample)</title>
+<meta name="description" content="Concept sample: Plinth, a fictional analytics product. One calm page for every number your business makes. Includes a working simulated demo.">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="loader" aria-hidden="true"><div class="loader__in"><b id="ldNum">000</b><span>Plinth — loading the numbers</span></div><i class="loader__bar"></i></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a href="#top" class="logo" data-logo aria-label="Plinth home"><i class="dotmark"></i><span>Plinth</span></a>
+  <nav class="nav__links mono" aria-label="Sections"><a href="#how">How it works</a><a href="#demo">Live demo</a><a href="#film">Film</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#services">Services</a></nav>
+  <a class="btn btn--red" href="#demo" data-magnetic="0.3"><span data-magnetic-in>Try it now</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <p class="mono eyebrow" data-fade>Fig. 00 — Analytics for people who hate dashboards</p>
+  <h1 class="mega"><span class="hl" data-hero>Know</span> <span class="hl" data-hero>your</span><br><span class="hl red" data-hero>numbers.</span></h1>
+  <div class="hero__grid">
+    <p class="lede" data-hero>Plinth puts every figure your business makes on one calm page, then answers questions about them in plain English. No forty tabs. No Monday-morning spreadsheet. <b>Below is a working demo. Scroll, or just poke it.</b></p>
+    <div class="hero__kpis" data-hero>
+      <div class="kpi"><span class="mono">Revenue · 30d</span><b data-count="482310" data-prefix="$">0</b></div>
+      <div class="kpi"><span class="mono">Orders</span><b data-count="6204">0</b></div>
+      <div class="kpi"><span class="mono">Conversion</span><b data-count="3.84" data-dec="2" data-suffix="%">0</b></div>
+    </div>
+  </div>
+  <div class="hero__chart" data-hero aria-hidden="true"><svg id="heroSvg" viewBox="0 0 1200 220" preserveAspectRatio="none"><path id="hLine" fill="none"/><path id="hArea"/><circle id="hDot" r="7"/></svg><span class="mono hero__cap">Illustrative demo data · not a real business</span></div>
+  <span class="hidden-dot" data-secret="Hero dot" data-secret-msg="A red dot, as promised." role="button" aria-label="Hidden detail"></span>
+  <a class="hero__cue mono" href="#how" data-burst>Scroll <i></i></a>
+</section>
+
+<section class="marq" aria-hidden="true"><div class="marquee"><div class="marquee__in"><span>Revenue</span><i>●</i><span>Retention</span><i>●</i><span>Margin</span><i>●</i><span>Cohorts</span><i>●</i><span>Forecast</span><i>●</i><span>Funnels</span><i>●</i><span>Anomalies</span><i>●</i><span>Plain English</span><i>●</i></div></div></section>
+
+<section class="why wrap" id="why">
+  <h2 class="h2" data-split="lines">Most dashboards are built to be looked at. <em>Plinth is built to be understood.</em></h2>
+  <div class="rows" data-stagger>
+    <article class="row" data-spot><span class="mono n">01</span><h3>One page, not forty</h3><p>Revenue, orders, conversion and average order value sit together, in one grid, always in the same place. You learn where to look once.</p><i class="arrow">↗</i></article>
+    <article class="row" data-spot><span class="mono n">02</span><h3>Ask, don't hunt</h3><p>Type “why did revenue dip in week three?” and get an answer that points at the day, the channel and the size of the change.</p><i class="arrow">↗</i></article>
+    <article class="row" data-spot><span class="mono n">03</span><h3>Quiet alerts</h3><p>Plinth flags only the days that are statistically odd for you, with a red dot on the chart. Everything else stays out of your way.</p><i class="arrow">↗</i></article>
+    <article class="row" data-spot><span class="mono n">04</span><h3>Compare without ceremony</h3><p>Flip on the previous period with one key press. The dashed line is last time. The gap is the story.</p><i class="arrow">↗</i></article>
+    <article class="row" data-spot><span class="mono n">05</span><h3>Take the data with you</h3><p>Every view exports to a clean CSV in one click. No “contact sales to download your own numbers”.</p><i class="arrow">↗</i></article>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="how__pin">
+    <div class="how__left wrap">
+      <p class="mono eyebrow">How it works</p>
+      <h2 class="h2">Three steps. <em>Zero consultants.</em></h2>
+      <ol class="steps">
+        <li class="step is-on" data-step="0"><span class="mono">Step 01</span><h3>Connect what you already use</h3><p>Point Plinth at your store, ad accounts and email tool. Read-only, scoped, revocable.</p></li>
+        <li class="step" data-step="1"><span class="mono">Step 02</span><h3>Plinth lays it out</h3><p>Metrics are matched, deduplicated and drawn in the same four-by-two grid, every time.</p></li>
+        <li class="step" data-step="2"><span class="mono">Step 03</span><h3>You ask, it explains</h3><p>Plain-English answers cite the exact days and channels behind every claim.</p></li>
+      </ol>
+    </div>
+    <div class="how__right" aria-hidden="true">
+      <svg id="howSvg" viewBox="0 0 600 600">
+        <g id="gConnect"><circle cx="300" cy="300" r="46"/><g class="orbit"><circle cx="300" cy="90" r="22"/><circle cx="500" cy="380" r="22"/><circle cx="130" cy="430" r="22"/></g><path d="M300 112V254M485 368L340 322M148 420L262 326"/></g>
+        <g id="gGrid"><rect x="60" y="120" width="230" height="160"/><rect x="310" y="120" width="230" height="160"/><rect x="60" y="300" width="230" height="160"/><rect x="310" y="300" width="230" height="160"/><path class="mini" d="M80 250 L120 220 L160 235 L210 170 L270 150"/><path class="mini" d="M330 250 L380 240 L430 200 L480 210 L520 150"/><rect class="bar" x="90" y="400" width="26" height="40"/><rect class="bar" x="130" y="380" width="26" height="60"/><rect class="bar" x="170" y="350" width="26" height="90"/><rect class="bar" x="210" y="330" width="26" height="110"/><circle class="redot" cx="430" cy="380" r="9"/></g>
+        <g id="gAsk"><rect x="70" y="170" width="460" height="64" rx="32"/><text x="110" y="210">why did revenue dip on the 14th?</text><rect x="70" y="270" width="380" height="14" rx="7"/><rect x="70" y="302" width="440" height="14" rx="7"/><rect x="70" y="334" width="300" height="14" rx="7"/><circle class="redot" cx="496" cy="204" r="9"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo" data-reward="Demo unlocked" data-reward-sub="Everything below is live. Change a range, click a KPI, ask a question.">
+  <div class="wrap">
+    <p class="mono eyebrow">Live demo · simulated data</p>
+    <h2 class="h2" data-split="lines">Ours is the only demo that <em>lets you break it.</em></h2>
+    <p class="lede sm" data-fade>Fictional shop, generated numbers, real logic. Everything responds: ranges, channels, compare, anomalies, the question box and CSV export.</p>
+  </div>
+  <div class="dash wrap" id="dash">
+    <div class="dash__bar">
+      <div class="seg" role="group" aria-label="Range" id="rangeSeg"><button data-r="7">7D</button><button data-r="30" class="on">30D</button><button data-r="90">90D</button><button data-r="365">12M</button></div>
+      <label class="sel mono"><span>Channel</span><select id="chanSel"><option value="all">All channels</option><option>Direct</option><option>Search</option><option>Social</option><option>Email</option><option>Partners</option></select></label>
+      <button class="tog mono" id="cmpBtn" aria-pressed="true"><i></i>Compare previous</button>
+      <button class="tog mono" id="anoBtn" aria-pressed="true"><i></i>Anomalies</button>
+      <button class="tog mono ghost" id="csvBtn" data-burst>Export CSV ↓</button>
+    </div>
+    <div class="kpis" id="kpis" role="tablist" aria-label="Metric"></div>
+    <div class="chartbox">
+      <div class="chartbox__head"><div><span class="mono" id="chTitle">Revenue</span><b id="chBig">$0</b></div><div class="mono" id="chSub"></div></div>
+      <div class="chart" id="chart"><svg id="svg" role="img" aria-label="Main chart"></svg><div class="tip" id="tip" hidden></div></div>
+    </div>
+    <div class="dash__lower">
+      <div class="card"><h3 class="mono">Channels</h3><div id="chans"></div></div>
+      <div class="card"><h3 class="mono">Top products <span class="muted">· click a header to sort</span></h3><table id="prod"><thead><tr><th data-k="name">Product</th><th data-k="rev" class="r">Revenue</th><th data-k="units" class="r">Units</th><th data-k="d" class="r">Δ</th></tr></thead><tbody></tbody></table></div>
+      <div class="card ask"><h3 class="mono">Ask Plinth <span class="muted">· simulated</span></h3>
+        <div class="chips" id="askChips"></div>
+        <form id="askForm"><input id="askIn" type="text" placeholder="Ask about this period…" autocomplete="off" aria-label="Ask a question"><button class="btn btn--red sm" type="submit">Ask</button></form>
+        <div class="answer" id="answer" aria-live="polite"><p class="muted">Try “why did revenue change?”, “best channel”, “forecast”, or “anything odd?”. Answers are generated by simple rules over the demo data.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="filmsec wrap" id="film">
+  <p class="mono eyebrow">The film · 40 seconds</p>
+  <h2 class="h2" data-split="lines">Watch it. <em>With sound.</em></h2>
+  <div class="film" data-tilt="3" data-cursor="Play">
+    <video preload="metadata" playsinline poster="video/poster.jpg" aria-label="Plinth commercial"><source src="video/plinth-commercial.mp4" type="video/mp4"></video>
+    <button class="film__play" aria-label="Play film"><span class="pbtn"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M8 4l16 10L8 24z" fill="currentColor"/></svg></span><span class="mono pcap">Play with sound</span></button>
+  </div>
+  <p class="mono fnote">Concept commercial built from this page's real demo and motion. Fictional product.</p>
+</section>
+
+<section class="specs wrap">
+  <h2 class="h2" data-split="lines">Built for speed, <em>measured in fractions.</em></h2>
+  <div class="specgrid" data-stagger>
+    <div><b data-count="4">0</b><span class="mono">metrics on one screen</span></div>
+    <div><b data-count="5">0</b><span class="mono">channels, always comparable</span></div>
+    <div data-secret="Press C" data-secret-msg="Press C in the demo to toggle compare." role="button"><b data-count="1">0</b><span class="mono">key press to compare</span></div>
+    <div><b data-count="365">0</b><span class="mono">days of demo history</span></div>
+  </div>
+  <p class="mono fnote">Specs of this concept demo, not performance claims.</p>
+</section>
+
+<section class="pricing wrap" id="pricing">
+  <h2 class="h2" data-split="lines">Pricing, <em>on one line each.</em></h2>
+  <div class="plans" data-stagger>
+    <article class="plan" data-tilt="4"><span class="mono">Solo</span><b>$0</b><p>One store, 30 days of history, plain-English answers.</p><a class="btn" href="#demo">Start free</a></article>
+    <article class="plan hot" data-tilt="4"><span class="mono">Studio · most chosen</span><b>$39<small>/mo</small></b><p>Five channels, 12 months of history, quiet alerts, CSV export.</p><a class="btn btn--red" href="#demo">Try Studio</a></article>
+    <article class="plan" data-tilt="4"><span class="mono">Company</span><b>Let's talk</b><p>Unlimited sources, shared views, SSO, a human who picks up.</p><a class="btn" href="#cta">Get in touch</a></article>
+  </div>
+  <p class="mono fnote">Placeholder prices for a fictional product.</p>
+</section>
+
+<section class="faq wrap" id="faq">
+  <h2 class="h2" data-split="lines">Questions, <em>answered briefly.</em></h2>
+  <div class="acc" data-stagger>
+    <details><summary>Is the demo using real data?<i></i></summary><p>No. It is generated in your browser from a seeded random model, including a few planted anomalies you can find. Nothing leaves the page.</p></details>
+    <details><summary>Does Plinth replace my BI tool?<i></i></summary><p>It replaces the part you open every morning. Deep modelling can stay wherever it lives today.</p></details>
+    <details><summary>How are anomalies decided?<i></i></summary><p>Each day is compared against a rolling baseline for the same weekday. Days beyond roughly three and a half standard deviations get a red dot.</p></details>
+    <details><summary>What do the answers rely on?<i></i></summary><p>In this demo, simple rules over the visible numbers, so every sentence can be checked against the chart. A live product would use your own connected data.</p></details>
+  </div>
+</section>
+
+<section class="svc" id="services" data-reward="All eighteen seen" data-reward-sub="That is the whole menu. Hover any line, they react.">
+  <div class="svc__head wrap"><p class="svc__kick" data-fade>Services</p><h2 class="h2 svc__h" data-split="lines">Also built by the studio<br><em>behind this sample.</em></h2><p class="svc__sub" data-fade>Plinth is one thing we make. These are the eighteen things we can build for your company.</p></div>
+  <ol class="svc__l wrap" id="svc">
+<li class="svc__i" data-sfx><span class="svc__n">01</span><p><b>Lead research and outreach:</b> <span>finding relevant prospects and drafting personalised messages for review</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">02</span><p><b>Inbox and calendar management:</b> <span>triaging email, drafting replies and handling scheduling</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">03</span><p><b>Reminders and follow-ups, so nothing slips</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">04</span><p><b>Recurring reports and monitoring:</b> <span>regular summaries of metrics, competitors or news</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">05</span><p><b>Research and content writing:</b> <span>briefs, blog posts, newsletters and social copy</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">06</span><p><b>Workflow automation:</b> <span>connecting the tools a company already uses to cut repetitive manual steps</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">07</span><p><b>Custom business dashboards and internal tools</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">08</span><p><b>Full websites and web apps, including booking systems, customer portals and e-commerce</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">09</span><p><b>Automated lead pipelines with scheduled follow-ups</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">10</span><p><b>Customer support automation:</b> <span>chatbots and inbox triage from the company's own knowledge base</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">11</span><p><b>Market and competitor intelligence reports</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">12</span><p><b>Content engines:</b> <span>monthly calendars of posts, blogs, newsletters, graphics and short videos</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">13</span><p><b>Data work:</b> <span>cleaning, organizing and analysing records, and bulk document or invoice processing</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">14</span><p><b>Brand packages:</b> <span>logo, identity, pitch decks and social templates</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">15</span><p><b>Process documentation and workflow setup</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">16</span><p><b>Software development:</b> <span>web apps, dashboards, internal tools, automation scripts, APIs and MVPs</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">17</span><p><b>Custom problem-solving software built around the specific problems your company is facing</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">18</span><p><b>Video production:</b> <span>brand films, event coverage and social video</span></p></li>
+  </ol>
+</section>
+
+<section class="cta" id="cta" data-reward="You scrolled the whole thing" data-reward-sub="That deserves a red dot. Press 5× on the logo for a surprise.">
+  <p class="mono eyebrow">Ready when you are</p>
+  <h2 class="mega2"><span class="hl">Put a plinth</span><br><span class="hl red">under your numbers.</span></h2>
+  <a class="btn btn--red big" href="#demo" data-magnetic="0.4"><span data-magnetic-in>Open the demo again</span></a>
+</section>
+</main>
+<footer class="foot wrap"><div><i class="dotmark"></i> Plinth</div><p class="mono">Concept sample for a fictional company. All data is generated. <span data-secret="Hidden in the footer" data-secret-msg="Footer finder.">●</span></p><a class="mono" href="#top">Back to top ↑</a></footer>
+
+<script src="assets/vendor/gsap.min.js"></script><script src="assets/vendor/ScrollTrigger.min.js"></script><script src="assets/vendor/SplitText.min.js"></script><script src="assets/vendor/ScrambleTextPlugin.min.js"></script><script src="assets/vendor/DrawSVGPlugin.min.js"></script><script src="assets/vendor/CustomEase.min.js"></script><script src="assets/vendor/Flip.min.js"></script><script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/common.js"></script>
+<script src="demo.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

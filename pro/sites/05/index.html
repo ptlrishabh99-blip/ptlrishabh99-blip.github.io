@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terrane — land &amp; carbon (concept sample)</title>
+<meta name="description" content="Concept sample: Terrane, a fictional climate-technology company. Placeholder content.">
+<link rel="stylesheet" href="../../shared/fonts.css">
+<link rel="stylesheet" href="../../shared/core.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+<div class="loader" aria-hidden="true"><svg viewBox="0 0 200 200" class="loader__rings"><circle cx="100" cy="100" r="14"/><circle cx="100" cy="100" r="34"/><circle cx="100" cy="100" r="54"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="94"/></svg><span class="loader__w">Terrane</span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="#top" class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="var(--moss)"/><path d="M14 22V12M14 16C9 16 8 11 8 8c4 0 6 2 6 6M14 14c0-3 2-5 6-5 0 3-1 5-6 5" fill="none" stroke="var(--paper)" stroke-width="1.6" stroke-linecap="round"/></svg><span>Terrane</span></a>
+  <nav class="nav__links"><a href="#story">Our approach</a><a href="#methods">Methods</a><a href="#measure">Measurement</a></nav>
+  <a class="btn" href="#join" data-magnetic="0.3"><span data-magnetic-in>Partner with us</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas class="gl" id="topo" aria-hidden="true"></canvas>
+  <div class="hero__in">
+    <p class="eyebrow" data-hero><i></i>Concept · Climate technology</p>
+    <h1 class="display" id="h1" aria-label="Put the carbon back.">Put the carbon <em>back.</em></h1>
+    <p class="lede" data-hero>Terrane is a fictional company that restores land and locks carbon into it — slowly, measurably, for good.</p>
+    <div class="row" data-hero><a href="#story" class="btn btn--solid" data-magnetic="0.35"><span data-magnetic-in>See how it works</span></a><a href="#measure" class="btn btn--ghost" data-magnetic="0.35"><span data-magnetic-in>How we measure</span></a></div>
+  </div>
+  <p class="hero__note mono" data-hero>Fig. 01 — a living contour map. Move your cursor to raise the land.</p>
+</section>
+
+<section class="marq"><div class="marquee"><div class="marquee__in"><span>grow</span><i></i><em>capture</em><i></i><span>return</span><i></i><em>regrow</em><i></i></div></div></section>
+
+<section class="story" id="story">
+  <div class="story__pin">
+    <div class="story__txt">
+      <p class="mono kicker">/ From depleted to thriving</p>
+      <div class="swap">
+        <article class="st is-on"><span class="mono">01 · Today</span><h2>Tired land,<br>loud air.</h2><p>Soil stripped of carbon, skies carrying the surplus. The problem is simple to draw and hard to undo.</p></article>
+        <article class="st"><span class="mono">02 · Capture</span><h2>Take it<br>out of the sky.</h2><p>Placeholder: capture methods that pull carbon from the air and the atmosphere's surface.</p></article>
+        <article class="st"><span class="mono">03 · Store</span><h2>Lock it<br>in the ground.</h2><p>Placeholder: durable storage in soil, stone and biomass — with records that outlast us.</p></article>
+        <article class="st"><span class="mono">04 · Regrow</span><h2>Let the<br>land answer.</h2><p>Healthy land does the rest: roots, water, wings. Life is the best long-term storage there is.</p></article>
+      </div>
+      <div class="prog"><i id="prog"></i></div>
+    </div>
+    <div class="story__vis">
+      <svg viewBox="0 0 800 640" id="scene" role="img" aria-label="Illustration of land recovering from barren to green as carbon is captured">
+        <defs>
+          <radialGradient id="sunG"><stop offset="0" stop-color="oklch(95% .14 90)"/><stop offset="1" stop-color="oklch(90% .12 80/0)"/></radialGradient>
+          <linearGradient id="smog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="oklch(70% .02 70/.95)"/><stop offset="1" stop-color="oklch(70% .02 70/0)"/></linearGradient>
+        </defs>
+        <circle id="sunHalo" cx="600" cy="420" r="170" fill="url(#sunG)"/><circle id="sun" cx="600" cy="420" r="44" fill="oklch(92% .15 85)"/>
+        <path id="h1p" d="M0 360C120 320 220 340 330 320S560 300 800 340V640H0Z" fill="#bdb6a6"/>
+        <path id="h2p" d="M0 440C140 390 260 430 400 400S660 380 800 420V640H0Z" fill="#a89f8c"/>
+        <g id="trees"></g>
+        <path id="h3p" d="M0 520C160 480 300 520 460 490S700 470 800 500V640H0Z" fill="#8f8570"/>
+        <g id="co2"></g>
+        <rect id="smogR" x="0" y="0" width="800" height="420" fill="url(#smog)"/>
+        <g id="birds" fill="none" stroke="oklch(30% .05 150)" stroke-width="2" stroke-linecap="round" opacity="0"><path d="M120 120q10-12 20 0q10-12 20 0"/><path d="M190 90q8-10 16 0q8-10 16 0"/><path d="M260 140q7-9 14 0q7-9 14 0"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="methods" id="methods">
+  <div class="methods__head"><p class="mono kicker" data-fade>/ Methods — placeholder descriptions</p><h2 class="h2" data-split="lines">Many roots,<br>one tree.</h2></div>
+  <div class="grid" data-stagger>
+    <article class="m m1" data-spot><span class="blob" aria-hidden="true"></span><span class="mono">01</span><h3>Soil carbon</h3><p>Regenerative practices that rebuild what the land lost.</p></article>
+    <article class="m m2" data-spot><span class="blob" aria-hidden="true"></span><span class="mono">02</span><h3>Biochar</h3><p>Turn residue into stable carbon instead of smoke.</p></article>
+    <article class="m m3" data-spot><span class="blob" aria-hidden="true"></span><span class="mono">03</span><h3>Rock weathering</h3><p>Let stone do slowly what engines do loudly.</p></article>
+    <article class="m m4" data-spot><span class="blob" aria-hidden="true"></span><span class="mono">04</span><h3>Reforestation</h3><p>Native species, long timelines, local stewardship.</p></article>
+    <article class="m m5" data-spot><span class="blob" aria-hidden="true"></span><span class="mono">05</span><h3>Capture tech</h3><p>Machines that take carbon straight out of the air.</p></article>
+  </div>
+</section>
+
+<section class="measure" id="measure">
+  <div class="measure__in">
+    <div><p class="mono kicker" data-fade>/ Measurement</p><h2 class="h2" data-split="lines">If it isn't<br>measured, it<br>isn't real.</h2><p class="lede" data-fade>Satellites, soil samples and open records. The chart is an illustration — no real data is shown.</p></div>
+    <div class="chart" data-spot>
+      <div class="chart__top mono"><span>Illustrative carbon ledger</span><span class="pill">placeholder</span></div>
+      <svg viewBox="0 0 520 300" class="plot" aria-hidden="true">
+        <g stroke="oklch(30% .04 150/.12)"><path d="M0 60H520M0 120H520M0 180H520M0 240H520"/></g>
+        <path id="area" d="M0 250C80 240 120 230 180 200S300 150 360 110S470 50 520 40V300H0Z" fill="url(#ag)"/>
+        <path id="ln" d="M0 250C80 240 120 230 180 200S300 150 360 110S470 50 520 40" fill="none" stroke="var(--moss)" stroke-width="3" stroke-linecap="round"/>
+        <path id="ln2" d="M0 262C90 258 160 250 230 236S380 205 520 190" fill="none" stroke="var(--clay)" stroke-width="2" stroke-dasharray="4 6"/>
+        <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="oklch(75% .17 140/.5)"/><stop offset="1" stop-color="oklch(75% .17 140/0)"/></linearGradient></defs>
+        <circle id="dotc" r="7" fill="var(--moss)" stroke="var(--paper)" stroke-width="3"/>
+      </svg>
+      <div class="legend mono"><span><i style="background:var(--moss)"></i>Stored</span><span><i style="background:var(--clay)"></i>Baseline</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <h2 class="mega" data-split="lines">Grow something<br><em>lasting.</em></h2>
+  <a class="btn btn--sun" href="#top" data-magnetic="0.4" data-cursor="big"><span data-magnetic-in>Start a conversation</span></a>
+  <p class="fine mono">Concept sample. Terrane is a fictional company — no projects, credits, partners or results are claimed.</p>
+  <footer class="foot mono"><span>© Terrane concept</span><span>Type: Fraunces · Hanken Grotesk</span><span>Colour: OKLCH moss · leaf · sun · clay on living paper</span></footer>
+</section>
+</main>
+
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/ScrollTrigger.min.js"></script>
+<script src="../../shared/vendor/SplitText.min.js"></script>
+<script src="../../shared/vendor/DrawSVGPlugin.min.js"></script>
+<script src="../../shared/vendor/MotionPathPlugin.min.js"></script>
+<script src="../../shared/vendor/lenis.min.js"></script>
+<script src="../../shared/core.js"></script>
+<script src="../../shared/gl.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

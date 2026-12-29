@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sundial — booking systems for studios that take their time (concept sample)</title>
+<meta name="description" content="Concept sample: Sundial, a fictional studio that designs, builds and runs booking systems. Includes a working simulated booking demo.">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="loader" aria-hidden="true"><svg viewBox="0 0 200 110" class="ld-sun"><path d="M10 100a90 90 0 0 1 180 0" fill="none" stroke="currentColor" stroke-width="1.5"/><circle id="ldSun" cx="10" cy="100" r="9" fill="currentColor"/></svg><div class="loader__in"><em>Opening the doors</em><b id="ldNum">000</b></div></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="nav">
+  <a href="#top" class="logo" data-logo aria-label="Sundial home"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="13" r="2" fill="currentColor"/></svg><span>Sundial</span></a>
+  <nav aria-label="Sections"><a href="#service">What we do</a><a href="#day">A day, kept</a><a href="#demo">Try a booking</a><a href="#film">Film</a><a href="#packages">Packages</a><a href="#services">Services</a></nav>
+  <a class="btn" href="#demo" data-magnetic="0.3"><span data-magnetic-in>Book a time</span></a>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="arches" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="sun" data-secret="Morning sun" data-secret-msg="Good morning. " role="button" aria-label="Hidden detail"></i></div>
+  <div class="hero__copy">
+    <p class="eyebrow" data-hero>A booking studio for studios — concept</p>
+    <h1 class="mega"><span class="hl" data-hero>Time,</span><br><span class="hl" data-hero><em>well kept.</em></span></h1>
+    <p class="lede" data-hero>We design, build and quietly run the booking system for your studio, clinic or workshop, so clients can choose a time in four taps and you never answer “is Thursday free?” again.</p>
+    <div class="row" data-hero><a class="btn btn--solid" href="#demo" data-magnetic="0.35"><span data-magnetic-in>Try a live booking ↓</span></a><a class="btn btn--line" href="#film" data-magnetic="0.35"><span data-magnetic-in>Watch the 40-second film</span></a></div>
+  </div>
+  <div class="hero__dial" aria-hidden="true"><svg viewBox="0 0 400 400" id="dial"><circle cx="200" cy="200" r="190" class="ring"/><g id="ticks"></g><circle cx="200" cy="200" r="150" class="ring2"/><g id="gnomon"><path d="M200 200L200 70" class="hand"/><circle cx="200" cy="64" r="9" class="bead"/></g><circle cx="200" cy="200" r="8" class="hub"/><text x="200" y="285" text-anchor="middle" class="dtime" id="dtime">09:00</text><text x="200" y="312" text-anchor="middle" class="dsub">next free table</text></svg></div>
+  <p class="hero__cue" data-hero>Scroll to move the sun <i></i></p>
+</section>
+<div class="bands"><div class="band b1" aria-hidden="true"><div class="band__in"><span>Throw</span><i>✺</i><span>Glaze</span><i>✺</i><span>Fire</span><i>✺</i><span>Book a seat</span><i>✺</i><span>Slow down</span><i>✺</i><span>Make a mess</span><i>✺</i><span>Fig &amp; Fennel</span><i>✺</i><span>Time, well kept</span><i>✺</i><span>Pinch</span><i>✺</i><span>Coil</span><i>✺</i><span>Centre</span><i>✺</i><span>Throw</span><i>✺</i><span>Glaze</span><i>✺</i><span>Fire</span><i>✺</i><span>Book a seat</span><i>✺</i><span>Slow down</span><i>✺</i><span>Make a mess</span><i>✺</i><span>Fig &amp; Fennel</span><i>✺</i><span>Time, well kept</span><i>✺</i><span>Pinch</span><i>✺</i><span>Coil</span><i>✺</i><span>Centre</span><i>✺</i></div></div><div class="band b2" aria-hidden="true"><div class="band__in"><span>Centre</span><i>✺</i><span>Coil</span><i>✺</i><span>Pinch</span><i>✺</i><span>Time, well kept</span><i>✺</i><span>Fig &amp; Fennel</span><i>✺</i><span>Make a mess</span><i>✺</i><span>Slow down</span><i>✺</i><span>Book a seat</span><i>✺</i><span>Fire</span><i>✺</i><span>Glaze</span><i>✺</i><span>Throw</span><i>✺</i><span>Centre</span><i>✺</i><span>Coil</span><i>✺</i><span>Pinch</span><i>✺</i><span>Time, well kept</span><i>✺</i><span>Fig &amp; Fennel</span><i>✺</i><span>Make a mess</span><i>✺</i><span>Slow down</span><i>✺</i><span>Book a seat</span><i>✺</i><span>Fire</span><i>✺</i><span>Glaze</span><i>✺</i><span>Throw</span><i>✺</i></div></div></div>
+
+<section class="marq" aria-hidden="true"><div class="marquee"><div class="marquee__in"><span>Classes</span><i>✦</i><span>Appointments</span><i>✦</i><span>Consultations</span><i>✦</i><span>Treatments</span><i>✦</i><span>Lessons</span><i>✦</i><span>Fittings</span><i>✦</i></div></div></section>
+
+<section class="service wrap" id="service">
+  <p class="eyebrow">What we do</p>
+  <h2 class="h2" data-split="lines">A booking system is a <em>promise</em> you keep to every client.</h2>
+  <div class="trio" data-stagger>
+    <article class="pill" data-tilt="5"><b>i.</b><h3>We design it</h3><p>Services, durations, buffers, practitioners, opening hours: we sit with you and write the rules down, in plain words, before we build anything.</p></article>
+    <article class="pill alt" data-tilt="5"><b>ii.</b><h3>We build it</h3><p>A calm, fast booking page in your own colours. Clients choose a service, a time and leave a note. It works on a phone, offline-friendly, with no app to download.</p></article>
+    <article class="pill dark" data-tilt="5"><b>iii.</b><h3>We run it</h3><p>Reminders go out, cancellations free the slot, and a short weekly note tells you what filled, what didn't, and why. You get your evenings back.</p></article>
+  </div>
+</section>
+
+<section class="day" id="day">
+  <div class="day__pin">
+    <div class="day__left wrap">
+      <p class="eyebrow">A day, kept</p>
+      <h2 class="h2">Follow the sun <em>across one booking.</em></h2>
+      <ol class="moments">
+        <li class="m is-on"><time>09:00</time><h3>A client finds a gap</h3><p>She opens your link at the bus stop. Only real, open times are shown, nothing to guess.</p></li>
+        <li class="m"><time>09:03</time><h3>Four taps later, it's done</h3><p>Service, time, name, confirm. An email and a calendar file arrive before the bus does.</p></li>
+        <li class="m"><time>17:30</time><h3>The day before, a nudge</h3><p>A friendly reminder with a one-tap reschedule link. No-shows quietly shrink.</p></li>
+        <li class="m"><time>08:15</time><h3>You open one clear page</h3><p>Today at a glance: who, what, how long, any notes. The rest of the week is a calm grid.</p></li>
+      </ol>
+    </div>
+    <div class="day__art" aria-hidden="true"><div class="bigdial"><svg viewBox="0 0 500 500"><circle cx="250" cy="250" r="240" class="ring"/><g id="bigTicks"></g><g id="bigHand"><path d="M250 250L250 60" class="hand"/><circle cx="250" cy="54" r="12" class="bead"/></g><circle cx="250" cy="250" r="10" class="hub"/></svg><div class="chip-float c1">Thursday · 10:30</div><div class="chip-float c2">Reminder sent ✓</div><div class="chip-float c3">Slot freed ↺</div></div></div>
+  </div>
+</section>
+
+<section class="demo" id="demo" data-reward="Doors open" data-reward-sub="This is the real booking flow. Book a time, then peek at the studio's side.">
+  <div class="wrap">
+    <p class="eyebrow">Live demo · simulated studio · saved in your browser</p>
+    <h2 class="h2" data-split="lines">Book a time at <em>Fig &amp; Fennel,</em> a studio that doesn't exist.</h2>
+    <p class="lede sm" data-fade>It is a working booking flow with a client view and a studio view. The availability is generated; the logic is real: conflicts, buffers, cancellations, a calendar file and a reminder preview.</p>
+  </div>
+  <div class="booker wrap" id="booker">
+    <div class="booker__tabs"><div class="seg" role="tablist"><button class="on" data-v="client" role="tab">Client view</button><button data-v="studio" role="tab">Studio view</button><button data-v="mine" role="tab">My bookings <i id="mineN">0</i></button></div><button class="ghostbtn" id="resetB">Reset demo</button></div>
+    <div class="view on" id="v-client">
+      <ol class="stepbar" id="stepbar"><li class="on"><i>1</i>Service</li><li><i>2</i>Time</li><li><i>3</i>You</li><li><i>4</i>Done</li></ol>
+      <div class="stage" id="stage"></div>
+      <aside class="summary" id="summary" aria-live="polite"></aside>
+    </div>
+    <div class="view" id="v-studio"><div class="sbar"><button class="nbtn" id="sPrev" aria-label="Previous day">←</button><b id="sDate"></b><button class="nbtn" id="sNext" aria-label="Next day">→</button><span class="occ" id="occ"></span></div><div class="sched" id="sched"></div><p class="hint">Tap an empty slot to block it (e.g. a long lunch). Tap your own booking to see details.</p></div>
+    <div class="view" id="v-mine"><ul id="mineList"></ul></div>
+  </div>
+</section>
+
+<section class="filmsec wrap" id="film">
+  <p class="eyebrow">The walkthrough · about 40 seconds</p>
+  <h2 class="h2" data-split="lines">See it, <em>with a voice.</em></h2>
+  <div class="film" data-tilt="3" data-cursor="Play">
+    <video preload="metadata" playsinline poster="video/poster.jpg" aria-label="Sundial walkthrough"><source src="video/sundial-explainer.mp4" type="video/mp4"></video>
+    <button class="film__play" aria-label="Play film"><span class="pbtn"><svg width="26" height="26" viewBox="0 0 28 28"><path d="M8 4l16 10L8 24z" fill="currentColor"/></svg></span><span class="pcap">Play with sound</span></button>
+  </div>
+  <p class="fnote">A narrated walkthrough recorded from this page's real booking demo. Fictional studio, concept sample.</p>
+</section>
+
+<section class="numbers wrap">
+  <h2 class="h2" data-split="lines">Small things, <em>counted lovingly.</em></h2>
+  <div class="ngrid" data-stagger>
+    <div><b data-count="4">0</b><span>taps from link to booked</span></div>
+    <div><b data-count="2">0</b><span>views: client and studio</span></div>
+    <div><b data-count="15">0</b><span>minute buffers, set per service</span></div>
+    <div data-secret="Zero apps" data-secret-msg="Zero apps." role="button"><b data-count="0">0</b><span>apps for your clients to install</span></div>
+  </div>
+  <p class="fnote">Facts about this concept demo, not performance claims.</p>
+</section>
+
+<section class="packages wrap" id="packages">
+  <h2 class="h2" data-split="lines">Three ways <em>to work together.</em></h2>
+  <div class="plans" data-stagger>
+    <article class="plan" data-tilt="4"><span>Open the doors</span><b>One-time setup</b><p>Your booking page, rules and reminders designed, built and handed over, with a recorded walkthrough for your team.</p><a class="btn btn--line" href="#demo">See the flow</a></article>
+    <article class="plan hot" data-tilt="4"><span>Most chosen</span><b>Built and run</b><p>Everything above, plus we watch the calendar: reminders, small changes, weekly note, a human to email.</p><a class="btn btn--solid" href="#cta">Start the conversation</a></article>
+    <article class="plan" data-tilt="4"><span>For several rooms</span><b>House</b><p>Many locations or practitioners, shared client records, custom payments and reports.</p><a class="btn btn--line" href="#cta">Talk it through</a></article>
+  </div>
+  <p class="fnote">No prices on this concept page. A real quote would follow a short call.</p>
+</section>
+
+<section class="faq wrap" id="faq">
+  <h2 class="h2" data-split="lines">Gentle <em>questions.</em></h2>
+  <div class="acc" data-stagger>
+    <details><summary>Is the demo connected to a real calendar?<i></i></summary><p>No. Availability is generated in your browser and your bookings are stored locally. Nothing is sent anywhere. The calendar file you can download is a real .ics you could open in any calendar app.</p></details>
+    <details><summary>What happens if two people want the same slot?<i></i></summary><p>The first to confirm wins, and the other sees the slot disappear. In the demo you can see this by booking a time and checking the studio view.</p></details>
+    <details><summary>Can clients cancel or move a booking?<i></i></summary><p>Yes. In “My bookings” a client can cancel or reschedule, and the studio's slot opens up again immediately.</p></details>
+    <details><summary>Do you take payments?<i></i></summary><p>The House package does. This concept demo doesn't collect or simulate card details at all.</p></details>
+  </div>
+</section>
+
+<section class="svc" id="services" data-reward="All eighteen seen" data-reward-sub="That is the whole menu. Hover any line, they react.">
+  <div class="svc__head wrap"><p class="svc__kick" data-fade>Services</p><h2 class="h2 svc__h" data-split="lines">What we can build<br><em>for you.</em></h2><p class="svc__sub" data-fade>Sundial is one thing the studio behind this concept sample makes. This is the full list.</p></div>
+  <ol class="svc__l wrap" id="svc">
+<li class="svc__i" data-sfx><span class="svc__n">01</span><p><b>Lead research and outreach:</b> <span>finding relevant prospects and drafting personalised messages for review</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">02</span><p><b>Inbox and calendar management:</b> <span>triaging email, drafting replies and handling scheduling</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">03</span><p><b>Reminders and follow-ups, so nothing slips</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">04</span><p><b>Recurring reports and monitoring:</b> <span>regular summaries of metrics, competitors or news</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">05</span><p><b>Research and content writing:</b> <span>briefs, blog posts, newsletters and social copy</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">06</span><p><b>Workflow automation:</b> <span>connecting the tools a company already uses to cut repetitive manual steps</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">07</span><p><b>Custom business dashboards and internal tools</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">08</span><p><b>Full websites and web apps, including booking systems, customer portals and e-commerce</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">09</span><p><b>Automated lead pipelines with scheduled follow-ups</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">10</span><p><b>Customer support automation:</b> <span>chatbots and inbox triage from the company's own knowledge base</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">11</span><p><b>Market and competitor intelligence reports</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">12</span><p><b>Content engines:</b> <span>monthly calendars of posts, blogs, newsletters, graphics and short videos</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">13</span><p><b>Data work:</b> <span>cleaning, organizing and analysing records, and bulk document or invoice processing</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">14</span><p><b>Brand packages:</b> <span>logo, identity, pitch decks and social templates</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">15</span><p><b>Process documentation and workflow setup</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">16</span><p><b>Software development:</b> <span>web apps, dashboards, internal tools, automation scripts, APIs and MVPs</span></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">17</span><p><b>Custom problem-solving software built around the specific problems your company is facing</b></p></li>
+<li class="svc__i" data-sfx><span class="svc__n">18</span><p><b>Video production:</b> <span>brand films, event coverage and social video</span></p></li>
+  </ol>
+</section>
+
+<section class="cta" id="cta" data-reward="You made it to the end" data-reward-sub="Tap the logo five times for a small celebration.">
+  <p class="eyebrow">Whenever you're ready</p>
+  <h2 class="mega2"><span class="hl">Let your calendar</span><br><span class="hl"><em>breathe.</em></span></h2>
+  <a class="btn btn--solid big" href="#demo" data-magnetic="0.4"><span data-magnetic-in>Book the demo again</span></a>
+</section>
+</main>
+<footer class="foot wrap"><div class="logo"><span>Sundial</span></div><p>A concept sample for a fictional studio. Every client, time and name is invented. <span class="hid" data-secret="Footer sun" data-secret-msg="A small sun in the footer.">✦</span></p><a href="#top">Back to the morning ↑</a></footer>
+<script src="assets/vendor/gsap.min.js"></script><script src="assets/vendor/ScrollTrigger.min.js"></script><script src="assets/vendor/SplitText.min.js"></script><script src="assets/vendor/ScrambleTextPlugin.min.js"></script><script src="assets/vendor/DrawSVGPlugin.min.js"></script><script src="assets/vendor/CustomEase.min.js"></script><script src="assets/vendor/Flip.min.js"></script><script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/common.js"></script><script src="demo.js"></script><script src="main.js"></script>
+</body>
+</html>

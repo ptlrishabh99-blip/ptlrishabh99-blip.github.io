@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A support chatbot that knows when to stop — LYCAN Journal</title><meta name="description" content="The best support bot is not the one that answers everything. It is the one that answers what it knows, shows where the answer came from and hands over gracefully when it does not.">
+<link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../blog/blog.css"></head>
+<body data-kind="blog" data-title="Journal"><div class="progress" id="prog"></div>
+<main>
+<article class="wrap post">
+  <header class="post-h">
+    <div class="row"><a class="chip" href="../index.html#Support">Support</a><span class="note">October 9, 2026 · 5 min read</span></div>
+    <h1 class="display">A support chatbot that knows when to stop</h1>
+    <p class="lead">The best support bot is not the one that answers everything. It is the one that answers what it knows, shows where the answer came from and hands over gracefully when it does not.</p>
+  </header>
+  <div class="prose"><p>Nobody enjoys a chatbot that confidently invents an answer. It is one of the quickest ways to lose a customer's trust, because a wrong reply from a machine feels worse than no reply at all. The goal of a good support assistant is not to answer every question. It is to answer the questions it can answer well, and to be honest about the rest.</p>
+<h2>Begin with the questions you already get</h2>
+<p>Before building anything, read your last few months of customer messages. You will almost certainly find that a small number of topics account for most of them: delivery times, returns, how to look after a product, where an order is. Those are the ones to teach first.</p>
+<p>Write each answer as a short article in plain language. Include the actual policy, the actual numbers where you have them, and the next step the customer should take. A knowledge base of a dozen well-written entries will outperform a hundred vague ones.</p>
+<h2>Answer only from what you wrote</h2>
+<p>There are two broad ways to build a support assistant. One uses a large language model to generate replies freely. The other matches the customer's question to articles you have written and returns them. Both have a place, but for many small businesses the second is the safer starting point, because every answer is something you wrote and approved.</p>
+<p>A matching approach is simple in concept. Break the question into meaningful words, ignore filler such as "the" and "how", and compare what is left with keywords attached to each article. The article with the best overlap wins. It is not magic, and it will occasionally misread an unusual phrasing, but it is predictable. When it makes a mistake, you can see why and fix the keywords.</p>
+<p>If you do use a generative model, constrain it. Give it only your knowledge base to draw on, instruct it to say when the answer is not there, and test it against the awkward questions customers actually ask.</p>
+<h2>Show your working</h2>
+<p>Trust grows when people can see where an answer came from. Each reply can carry a small note naming the article it used, and perhaps how confident the match is. This helps in two ways. The customer can judge the answer for themselves, and you can review conversations and spot articles that need improving.</p>
+<p>Showing confidence also makes the next point possible, which is the most important one.</p>
+<h2>Decide in advance what "not sure" looks like</h2>
+<p>Pick a confidence threshold below which the assistant does not answer. In that case it should say so plainly, offer the two or three closest topics and offer a person. The wording matters. Something like: "I am not confident I have that, so rather than guess, I would suggest asking the team," is honest and useful.</p>
+<p>It should also hand over without being asked in a few situations: an angry message, a damaged or missing item, a payment problem, anything involving a safety concern. A damaged-item report deserves a human reading the photo and deciding on the remedy.</p>
+<p>When the assistant passes a conversation to a person, it should pass the context too, so the customer does not have to repeat themselves. Nothing irritates people more than being asked the same questions twice.</p>
+<h2>Handle lookups separately</h2>
+<p>Some questions are not about policy but about a specific record: "Where is my order?" That is a lookup, and it needs a connection to your order system, with sensible checks on who is asking. It is a different kind of feature from answering from articles, and it is worth building only when the basics work.</p>
+<p>In a demonstration it is fine to generate a plausible status. In a real deployment, a wrong status is worse than none, so connect it to the real source or leave it out.</p>
+<h2>Keep the tone of the house</h2>
+<p>A support assistant speaks for your business. Write its replies in the voice you would want from a thoughtful member of your team: warm, direct, no needless apology, no exclamation marks to cover for a lack of substance. Give it a name only if it suits your brand, and never pretend it is a person. Customers do not mind a bot that is clearly a bot and clearly helpful.</p>
+<h2>Review, then improve</h2>
+<p>A support assistant is never finished. Set aside a few minutes each week to read the conversations where the assistant declined to answer. They are a list of what customers want and you have not yet written. Add the article, adjust the keywords and move on. After a few cycles, the share of questions it handles well rises, and you will know the reason, because you can see every change you made.</p>
+<p>Also review the opposite case: answers that were given confidently but received a negative reaction. Those usually indicate an article that is out of date or too broad.</p>
+<h2>What to promise, and what not to</h2>
+<p>Be modest about what the assistant will do for the business. It will handle repetitive questions at any hour and give your team time for the conversations that need a person. It will not eliminate support work, and it should not be sold as a replacement for people. We would be sceptical of any claim of a precise reduction in tickets before the assistant has been tested on your real questions.</p>
+<p>The support concierge sample in this collection works this way. It answers from a small fictional knowledge base, names the article it used and its confidence, shows the three closest candidates, and hands the conversation over when nothing clears the bar. Ask it something outside its knowledge and watch it decline gracefully. That is the behaviour we think a customer should be able to rely on.</p></div>
+  <aside class="try card"><span class="eyebrow">See it working</span><h3 class="sub" style="margin:10px 0 8px">Support concierge</h3><p class="muted" style="font-size:14px;margin-bottom:16px">A working concept sample of the ideas in this article, with fictional demo data.</p><a class="btn solid sm" href="../../samples/05-support-chatbot/index.html">Open the sample →</a></aside>
+  <p class="note disc">Concept sample · This article is original editorial for the LYCAN collection. It contains no client names, testimonials or invented statistics.</p>
+</article>
+</main>
+<footer class="pager"><a href="02-lead-pipeline-that-never-goes-quiet.html"><small>← Previous</small><span class="t">What a lead pipeline should actually do</span></a><a href="04-dashboards-people-open-on-purpose.html" style="text-align:right"><small>Next →</small><span class="t">Dashboards people open on purpose</span></a></footer>
+<script src="../../assets/js/common.js"></script><script src="../blog.js"></script>
+</body></html>

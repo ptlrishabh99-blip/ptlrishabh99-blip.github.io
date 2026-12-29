@@ -1,0 +1,27 @@
+.inputs{grid-template-columns:1fr 1.25fr;align-items:start}
+.two-c{grid-template-columns:1.2fr 1fr}
+.sums{grid-template-columns:repeat(4,1fr)}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:26px;flex:1;min-width:280px}
+.tbl input,.tbl select{padding:7px 9px;font-size:13px;min-width:56px}
+.tbl input[type=number]{width:72px}
+.tbl td{padding:9px 12px}
+.sk{display:flex;gap:5px;flex-wrap:wrap}
+.sk button{font:400 10px/1 var(--mono);letter-spacing:.06em;padding:6px 8px;border-radius:99px;border:1px solid var(--line);color:var(--faint);transition:.3s}
+.sk button.on{color:var(--gold-1);border-color:var(--gold-3);background:rgba(242,209,46,.1)}
+.xbtn{color:var(--faint);padding:4px 8px}.xbtn:hover{color:var(--bad)}
+.gantt{display:grid;gap:10px;overflow-x:auto;padding-bottom:6px}
+.grow{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;min-width:620px}
+.grow .nm{font-size:13px}.grow .nm small{display:block;color:var(--faint);font:400 10px/1.6 var(--mono)}
+.lane{position:relative;height:50px;border:1px solid var(--line-soft);border-radius:8px;background:rgba(244,244,242,.015)}
+.dl2{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.dl2 span{position:absolute;top:3px;left:4px;pointer-events:none;font:400 9px/1 var(--mono);color:var(--faint);letter-spacing:.1em}
+.blk{position:absolute;top:15px;bottom:4px;border-radius:6px;padding:0 8px;display:flex;align-items:center;font:500 11px/1 var(--sans);color:#14100a;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:left 1s var(--ease),width 1s var(--ease),opacity .6s;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.blk.late{outline:1.5px solid var(--bad);outline-offset:1px}
+.why{list-style:none;display:grid;gap:14px}
+.why li{padding-left:20px;position:relative;font-size:14px;color:var(--ivory-2)}
+.why li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1px;background:var(--gold-2)}
+.why b{color:var(--gold-1);font-weight:500}
+.wi{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft);font-size:13px}
+.wi b{font-family:var(--mono);font-weight:400;color:var(--gold-1)}
+.vs{font:400 11px/1 var(--mono);color:var(--muted);letter-spacing:.06em;margin-top:6px;display:block}
+@media(max-width:1000px){.inputs,.two-c{grid-template-columns:1fr}.sums{grid-template-columns:repeat(2,1fr)}}

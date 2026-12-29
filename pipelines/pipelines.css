@@ -1,0 +1,24 @@
+.pbar{padding:22px 24px;border-bottom:1px solid var(--line);gap:18px}
+.board-wrap{overflow-x:auto;padding:24px 20px 30px}
+.board{position:relative;min-width:820px}
+.bcols{display:grid;gap:10px}
+.bcol{border:1px solid var(--line-soft);border-radius:12px;padding:12px 12px 0;cursor:pointer;transition:.4s var(--ease);background:rgba(244,244,242,.012);position:relative}
+.bcol:hover{border-color:var(--line-2)}.bcol.sel{border-color:var(--gold-2);background:rgba(242,209,46,.05)}
+.bcol.jam{border-color:rgba(201,128,107,.6);background:rgba(201,128,107,.05)}
+.bcol .n{font:400 10px/1 var(--mono);letter-spacing:.18em;color:var(--faint)}
+.bcol .t{font:400 1.1rem/1.15 var(--serif);margin:8px 0 6px;min-height:2.3em}
+.bcol .c{font:400 10.5px/1 var(--mono);color:var(--gold-2);letter-spacing:.06em;padding-bottom:12px;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between}
+.bcol.jam .c{color:var(--bad)}
+.chips{position:absolute;left:0;right:0;top:0;pointer-events:none}
+.ch{position:absolute;height:22px;border-radius:99px;font:400 10px/20px var(--mono);letter-spacing:.06em;text-align:center;border:1px solid var(--gold-3);background:rgba(242,209,46,.12);color:var(--gold-1);transition:transform 1s var(--ease),opacity .8s,background .5s;white-space:nowrap}
+.ch.ready{background:rgba(242,209,46,.3)}.ch.done{border-color:var(--ok);color:var(--ok);background:rgba(155,184,138,.1)}
+.ch.out{border-color:rgba(201,128,107,.6);color:var(--bad);background:rgba(201,128,107,.08);opacity:0}
+.ch.new{opacity:0}
+.lay{grid-template-columns:1.1fr 1fr;align-items:start}
+.sums{grid-template-columns:repeat(2,1fr);gap:12px}
+.stg h3{font:400 1.8rem/1.1 var(--serif);margin:12px 0 6px}
+.stg dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;margin:16px 0;font-size:13.5px}.stg dt{font:400 10.5px/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}.stg dd{color:var(--ivory-2)}
+.ctl{display:grid;gap:14px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line-soft)}
+.ctl>div{display:grid;grid-template-columns:130px 1fr 36px;gap:12px;align-items:center;font-size:13px;color:var(--ivory-2)}.ctl b{font:400 12px var(--mono);color:var(--gold-1);text-align:right}
+@media(max-width:960px){.lay{grid-template-columns:1fr}}
+@media(max-width:560px){.pbar{padding:18px 16px}.ctl>div{grid-template-columns:100px 1fr 30px}.stg dl{grid-template-columns:1fr;gap:2px}.stg dd{margin-bottom:8px}}

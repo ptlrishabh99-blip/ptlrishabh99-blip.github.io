@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pro concept portfolio — 8 website concepts</title>
+<meta name="description" content="Eight original, fictional website concepts with bespoke colour systems, WebGL/canvas heroes and scroll-driven storytelling.">
+<link rel="stylesheet" href="shared/fonts.css">
+<style>
+:root{--bg:oklch(12% .012 270);--tx:oklch(95% .008 270);--mut:oklch(66% .02 270);--line:oklch(100% 0 0/.12);--f:"Inter Tight",system-ui,sans-serif;--m:"DM Mono",ui-monospace,monospace;--pad:clamp(18px,3.4vw,56px)}
+*{box-sizing:border-box}html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--f);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.mono{font:500 11px/1.4 var(--m);letter-spacing:.08em;text-transform:uppercase}
+.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(40% 30% at 12% 8%,oklch(45% .2 285/.35),transparent),radial-gradient(35% 30% at 90% 20%,oklch(70% .17 175/.22),transparent),radial-gradient(40% 35% at 70% 95%,oklch(65% .2 40/.22),transparent);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.15) translate(2%,2%)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+header,main,footer{position:relative;z-index:2}
+header{padding:clamp(60px,10vw,150px) var(--pad) clamp(30px,5vw,70px);max-width:1700px;margin:auto}
+h1{font:500 clamp(48px,9.4vw,170px)/.9 var(--f);letter-spacing:-.055em;margin:18px 0 28px;max-width:11em}
+h1 em{font-style:normal;background:linear-gradient(95deg,oklch(86% .17 175),oklch(68% .22 305) 50%,oklch(76% .19 40));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:40em;color:var(--mut);font-size:clamp(16px,1.4vw,20px)}
+.pill{display:inline-flex;gap:10px;align-items:center;padding:7px 14px;border:1px solid var(--line);border-radius:99px;color:var(--mut)}.pill i{width:7px;height:7px;border-radius:50%;background:oklch(86% .17 175);box-shadow:0 0 10px oklch(86% .17 175)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,2vw,32px);padding:0 var(--pad) 80px;max-width:1700px;margin:auto}
+.card{position:relative;display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:26px;background:oklch(100% 0 0/.035);overflow:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1),border-color .4s;opacity:0;transform:translateY(40px);animation:in .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*70ms + 150ms)}
+@keyframes in{to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-6px);border-color:oklch(100% 0 0/.35)}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.card:hover .shot img,.card:hover .shot video{transform:scale(1.03)}
+.shot video{opacity:0;transition:opacity .5s}.shot.play video{opacity:1}
+.num{position:absolute;left:16px;top:14px;z-index:3;padding:6px 10px;border-radius:99px;background:oklch(10% 0 0/.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line)}
+.open{position:absolute;right:16px;bottom:16px;z-index:3;padding:10px 16px;border-radius:99px;background:var(--tx);color:#000;font:600 13px var(--f);display:inline-flex;gap:8px;align-items:center;transform:translateY(8px);opacity:0;transition:.4s}
+.card:hover .open,.card:focus-within .open{opacity:1;transform:none}
+.meta{padding:22px 24px 26px;display:grid;gap:14px;align-content:start}
+.meta h2{font:500 clamp(28px,2.8vw,44px)/1 var(--f);letter-spacing:-.04em;margin:0;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.meta h2 small{font:500 12px var(--m);color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.meta p{margin:0;color:var(--mut);font-size:15.5px}
+.sw{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.sw i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--c);flex:none}.sw span{margin-left:8px;color:var(--mut)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{padding:5px 10px;border:1px solid var(--line);border-radius:99px;font:500 11px var(--m);color:oklch(80% .02 270)}
+.row{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:baseline;color:var(--mut);font-size:14px}.row b{font:500 11px var(--m);text-transform:uppercase;letter-spacing:.08em;color:oklch(78% .02 270)}
+.stretch{position:absolute;inset:0;z-index:2}
+.notes{max-width:1700px;margin:auto;padding:0 var(--pad) 70px;display:grid;grid-template-columns:1fr 1fr;gap:30px;color:var(--mut);font-size:15px}.notes h3{font:500 12px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--tx);margin:0 0 10px}.notes ul{margin:0;padding-left:18px}.notes li{margin:4px 0}
+footer{border-top:1px solid var(--line);padding:26px var(--pad) 40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut)}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.notes{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.bg{animation:none}.card{animation:none;opacity:1;transform:none}.shot video{display:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<header>
+  <span class="pill mono"><i></i>8 concept samples · fictional brands · placeholder content</span>
+  <h1>Eight websites, <em>eight languages</em> of motion.</h1>
+  <p class="sub">A pro-tier concept portfolio: each site has its own colour system, typography, hero shader or canvas, scroll-driven storytelling and micro-interactions. Hover a card to play a scroll-through preview, then open the live concept.</p>
+</header>
+<main>
+<div class="grid" id="grid">
+
+<article class="card" style="--i:0"><div class="shot"><img src="previews/01.jpg" alt="Tessel concept preview" loading="lazy"><video muted loop playsinline preload="none" data-src="previews/01.mp4"></video><span class="num mono">01 · Fintech infrastructure</span><span class="open">Open concept →</span></div>
+ <div class="meta"><h2>Tessel <small>payments infra</small></h2><p>A mosaic of tiles as the metaphor for money movement: a calm, light, “paper &amp; ink” system with an OKLCH lime→teal→cobalt ribbon.</p>
+ <div class="sw"><i style="--c:oklch(97.6% .009 95)"></i><i style="--c:oklch(17% .025 268)"></i><i style="--c:oklch(80% .19 135)"></i><i style="--c:oklch(72% .14 200)"></i><i style="--c:oklch(55% .22 268)"></i><i style="--c:oklch(72% .2 28)"></i><span class="mono">light · OKLCH ribbon</span></div>
+ <div class="row"><b>Type</b><span>Inter Tight (variable) · DM Mono</span></div>
+ <div class="tags"><span>WebGL tile-field shader</span><span>Pinned flow diagram</span><span>MotionPath + DrawSVG</span><span>Spotlight bento</span><span>3D tilt card</span><span>Scroll-filled text</span><span>Tile loader</span></div></div><a class="stretch" href="sites/01/index.html" aria-label="Open Tessel concept"></a></article>
+
+<article class="card" style="--i:1"><div class="shot"><img src="previews/02.jpg" alt="Oneiric Labs concept preview" loading="lazy"><video muted loop playsinline preload="none" data-src="previews/02.mp4"></video><span class="num mono">02 · AI research lab</span><span class="open">Open concept →</span></div>
+ <div class="meta"><h2>Oneiric Labs <small>frontier AI</small></h2><p>A dark “void” with an aurora of mint, violet and rose. One Three.js point-cloud follows you the whole page, morphing as the story advances.</p>
+ <div class="sw"><i style="--c:oklch(13.5% .028 285)"></i><i style="--c:oklch(86% .17 175)"></i><i style="--c:oklch(68% .22 305)"></i><i style="--c:oklch(76% .19 355)"></i><span class="mono">dark · aurora gradient · grain</span></div>
+ <div class="row"><b>Type</b><span>Geist (variable) · Geist Mono</span></div>
+ <div class="tags"><span>Three.js 25k-point morph</span><span>Cursor repulsion</span><span>Horizontal pinned track</span><span>Word-wash scrub</span><span>Simulated console</span><span>Counter loader</span></div></div><a class="stretch" href="sites/02/index.html" aria-label="Open Oneiric Labs concept"></a></article>
+
+<article class="card" style="--i:2"><div class="shot"><img src="previews/03.jpg" alt="Aethon concept preview" loading="lazy"><video muted loop playsinline preload="none" data-src="previews/03.mp4"></video><span class="num mono">03 · Luxury automotive</span><span class="open">Open concept →</span></div>
+ <div class="meta"><h2>Aethon <small>grand touring</small></h2><p>Cinematic restraint: warm black, champagne gold and oxblood. The car is drawn in light, then re-painted as you scroll.</p>
+ <div class="sw"><i style="--c:oklch(10.5% .008 55)"></i><i style="--c:oklch(82% .085 85)"></i><i style="--c:oklch(33% .12 20)"></i><i style="--c:oklch(94% .025 85)"></i><span class="mono">dark · gold duotone · film grain</span></div>
+ <div class="row"><b>Type</b><span>Bodoni Moda (opsz) · Host Grotesk</span></div>
+ <div class="tags"><span>Horizon + light-streak shader</span><span>DrawSVG car reveal</span><span>Scroll-spun wheels</span><span>Pinned paint configurator</span><span>Curtain loader</span><span>Ghost-type parallax</span></div></div><a class="stretch" href="sites/03/index.html" aria-label="Open Aethon concept"></a></article>
+
+<article class="card" style="--i:3"><div class="shot"><img src="previews/04.jpg" alt="Ardent Orbital concept preview" loading="lazy"><video muted loop playsinline preload="none" data-src="previews/04.mp4"></video><span class="num mono">04 · Space &amp; aerospace</span><span class="open">Open concept →</span></div>
+ <div class="meta"><h2>Ardent Orbital <small>launch systems</small></h2><p>Mission-control HUD over a procedural planet. Scroll is altitude: the planet shrinks from horizon to sphere while the headline stretches.</p>
+ <div class="sw"><i style="--c:oklch(9.5% .03 268)"></i><i style="--c:oklch(78% .19 55)"></i><i style="--c:oklch(90% .08 215)"></i><i style="--c:oklch(40% .09 250)"></i><span class="mono">dark · solar orange / ice duotone</span></div>
+ <div class="row"><b>Type</b><span>Anybody (width axis 60→150%) · Space Mono</span></div>
+ <div class="tags"><span>fbm planet fragment shader</span><span>Pinned ascent</span><span>Variable-width headline</span><span>MotionPath orbit</span><span>Telemetry + wireframe globe</span><span>T-minus loader</span></div></div><a class="stretch" href="sites/04/index.html" aria-label="Open Ardent Orbital concept"></a></article>
+
+<article class="card" style="--i:4"><div class="shot"><img src="previews/05.jpg" alt="Terrane concept preview" loading="lazy"><video muted loop playsinline preload="none" data-src="previews/05.mp4"></video><span class="num mono">05 · Climate tech</span><span class="open">Open concept →</span></div>
+ <div class="meta"><h2>Terrane <small>land &amp; carbon</small></h2><p>The page itself heals: its background colour is scroll-tweened from smog-grey to living green as a landscape regrows.</p>
+ <div class="sw"><i style="--c:oklch(96% .022 118)"></i><i style="--c:oklch(36% .08 152)"></i><i style="--c:oklch(74% .18 140)"></i><i style="--c:oklch(84% .16 82)"></i><i style="--c:oklch(60% .13 45)"></i><span class="mono">light · animated OKLCH variables</span></div>
+ <div class="row"><b>Type</b><span>Fraunces (SOFT · WONK · opsz) · Hanken Grotesk</span></div>
+ <div class="tags"><span>Topographic contour shader</span><span>Cursor raises terrain</span><span>Per-letter variable-font reaction</span><span>Scrubbed SVG landscape</span><span>Morphing blobs</span><span>Circle-wipe loader</span></div></div><a class="stretch" href="sites/05/index.html" aria-label="Open Terrane concept"></a></article>
+
+<article class="card" style="--i:5"><div class="shot"><img src="previews/06.jpg" alt="Maison Calla concept preview" loading="lazy"><video muted loop playsinline preload="none" data-src="previews/06.mp4"></video><span class="num mono">06 · Premium fashion</span><span class="open">Open concept →</span></div>
+ <div class="meta"><h2>Maison Calla <small>SS27 editorial</small></h2><p>Photography-free luxury: every image is generated satin, lit by your cursor. Oversized serif, asymmetric grids, theatre-curtain intro.</p>
+ <div class="sw"><i style="--c:oklch(95.5% .014 85)"></i><i style="--c:oklch(14% .01 60)"></i><i style="--c:oklch(58% .22 30)"></i><i style="--c:oklch(86% .06 20)"></i><span class="mono">bone · ink · vermilion · blush</span></div>
+ <div class="row"><b>Type</b><span>Instrument Serif · Syne</span></div>
+ <div class="tags"><span>Satin silk shader (cursor light)</span><span>Pinned horizontal lookbook</span><span>Cursor-following preview list</span><span>Accordion cloth</span><span>Inline image chips</span><span>Curtain loader</span></div></div><a class="stretch" href="sites/06/index.html" aria-label="Open Maison Calla concept"></a></article>
+
+<article class="card" style="--i:6"><div class="shot"><img src="previews/07.jpg" alt="Kiln concept preview" loading="lazy"><video muted loop playsinline preload="none" data-src="previews/07.mp4"></video><span class="num mono">07 · Developer platform</span><span class="open">Open concept →</span></div>
+ <div class="meta"><h2>Kiln <small>deploy platform</small></h2><p>Brutalist-technical: flat ultraviolet blocks, chartreuse signals, hard grid lines. Includes a working ⌘/Ctrl-K command palette.</p>
+ <div class="sw"><i style="--c:oklch(11.5% .012 285)"></i><i style="--c:oklch(56% .27 285)"></i><i style="--c:oklch(93% .23 122)"></i><i style="--c:oklch(96% .005 285)"></i><span class="mono">dark · flat UV + chartreuse</span></div>
+ <div class="row"><b>Type</b><span>JetBrains Mono · Hubot Sans (width axis)</span></div>
+ <div class="tags"><span>Canvas ripple dot-grid</span><span>⌘K palette</span><span>Live build terminal</span><span>Pinned pipeline</span><span>Rollback slider</span><span>Edge-region toggles</span><span>Boot-log loader</span></div></div><a class="stretch" href="sites/07/index.html" aria-label="Open Kiln concept"></a></article>
+
+<article class="card" style="--i:7"><div class="shot"><img src="previews/08.jpg" alt="Alveo concept preview" loading="lazy"><video muted loop playsinline preload="none" data-src="previews/08.mp4"></video><span class="num mono">08 · Health &amp; biotech</span><span class="open">Open concept →</span></div>
+ <div class="meta"><h2>Alveo <small>cellular medicine</small></h2><p>Pearl-white glass and thin-film iridescence. Living metaball cells react to the cursor; a DNA helix turns with the scroll.</p>
+ <div class="sw"><i style="--c:oklch(97.5% .01 300)"></i><i style="--c:oklch(84% .1 300)"></i><i style="--c:oklch(91% .08 170)"></i><i style="--c:oklch(89% .08 50)"></i><i style="--c:oklch(45% .18 295)"></i><span class="mono">light · pearlescent pastels</span></div>
+ <div class="row"><b>Type</b><span>Funnel Display · Manrope</span></div>
+ <div class="tags"><span>Metaball iridescence shader</span><span>Goo-filter mitosis loader</span><span>Scroll-driven DNA helix</span><span>Draggable molecule</span><span>Cell-culture simulation</span><span>Glass bento</span></div></div><a class="stretch" href="sites/08/index.html" aria-label="Open Alveo concept"></a></article>
+
+</div>
+<section class="notes">
+  <div><h3>What every concept shares</h3><ul><li>Original fictional brands — no real logos, names or trade dress</li><li>Placeholder copy; no fake statistics, testimonials or client claims</li><li>Lenis smooth scroll + GSAP ScrollTrigger / SplitText (vendored locally)</li><li>Magnetic buttons, custom cursor, spotlight cards, page-load sequence</li><li>Responsive to 390 px; <code>prefers-reduced-motion</code> turns off smooth scroll, pins, shaders loops and reveals</li></ul></div>
+  <div><h3>Honest notes</h3><ul><li>All concepts are static front-ends: forms are inert, no backend</li><li>Shaders adapt resolution to frame time; heaviest pages are 02 (25k points) and 04 (planet)</li><li>OKLCH colours need a 2023+ browser (Chrome 111, Safari 15.4, Firefox 113)</li><li>Open files directly or serve the folder; everything is relative-path</li></ul></div>
+</section>
+</main>
+<footer class="mono"><span>Concept portfolio · placeholder content</span><span>GSAP · ScrollTrigger · SplitText · Lenis · Three.js</span></footer>
+<script>
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('.shot video'));
+  function load(v){ if(!v.src&&v.dataset.src) v.src=v.dataset.src; }
+  vids.forEach(function(v){var s=v.parentElement,c=v.closest('.card');
+    function play(){ load(v); var p=v.play(); if(p&&p.then) p.then(function(){s.classList.add('play')}).catch(function(){}); }
+    function stop(){ s.classList.remove('play'); v.pause(); }
+    c.addEventListener('pointerenter',play); c.addEventListener('pointerleave',stop); c.addEventListener('focusin',play); c.addEventListener('focusout',stop);
+  });
+  if(matchMedia('(hover:none)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target.querySelector('video'),s=e.target;if(e.isIntersecting){v.src||(v.src=v.dataset.src);v.play().then(function(){s.classList.add('play')}).catch(function(){});}else{v.pause();s.classList.remove('play');}})},{threshold:.6});
+    document.querySelectorAll('.shot').forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>

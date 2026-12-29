@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zingle — the content engine that never runs dry (concept sample)</title>
+<meta name="description" content="Concept sample: Zingle, a fictional content engine. Includes a working simulated monthly content calendar generator.">
+<link rel="stylesheet" href="lib/fonts.css">
+<link rel="stylesheet" href="lib/core.css">
+<link rel="stylesheet" href="lib/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading" data-track="assets/music" data-vol=".45">
+<div class="pop" aria-hidden="true"><div class="pop__c"></div><div class="pop__t"><span id="pt">0</span>%</div></div>
+
+<header class="nav">
+  <a href="#top" class="logo" id="logo" aria-label="Zingle"><span class="logo__z">Z</span>ingle<i class="logo__d"></i></a>
+  <nav><a href="#engine">How it works</a><a href="#calendar">Try it</a><a href="#film">Film</a><a href="#plans">Plans</a><a href="#services">Services</a></nav>
+  <a href="#calendar" class="nav__cta" data-magnetic="0.35"><span data-magnetic-in>Plan my month</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="shapes" id="shapes" aria-hidden="true"></div>
+  <div class="hero__in">
+    <p class="tag" data-hero>Concept · the content engine</p>
+    <h1 class="mega" id="h1" aria-label="Make content that slaps.">
+      <span class="r"><span class="b b1">Make</span></span>
+      <span class="r"><span class="b b2">content</span></span>
+      <span class="r"><span class="b b3">that</span><span class="b b4">slaps.</span></span>
+    </h1>
+    <p class="hero__p" data-hero>One idea goes in. A whole month of posts, blogs, newsletters, graphics and short videos comes out — scheduled, captioned and ready to tweak.</p>
+    <div class="hero__cta" data-hero>
+      <a class="btn btn--pink" href="#calendar" data-magnetic="0.35"><span data-magnetic-in>Generate my calendar →</span></a>
+      <a class="btn btn--ghost" href="#film" data-magnetic="0.35"><span data-magnetic-in>Watch 40s</span></a>
+    </div>
+  </div>
+  <div class="hero__card" id="hcard" data-hero aria-hidden="true">
+    <div class="hc__top"><i></i><i></i><i></i><span>Nov · planned</span></div>
+    <div class="hc__grid" id="hcg"></div>
+    <div class="hc__foot"><b data-count="30">0</b><span>posts · 5 channels · 1 click</span></div>
+  </div>
+</section>
+
+<section class="ribbons" aria-hidden="true">
+  <div class="rib rib--a"><div class="marquee"><div class="marquee__in"><span>Posts</span><i>✶</i><span>Blogs</span><i>✶</i><span>Newsletters</span><i>✶</i><span>Graphics</span><i>✶</i><span>Short videos</span><i>✶</i></div></div></div>
+  <div class="rib rib--b"><div class="marquee"><div class="marquee__in"><span>Never stare at a blank page again</span><i>●</i><span>Plan the month in a minute</span><i>●</i><span>Edit anything</span><i>●</i></div></div></div>
+</section>
+
+<section class="engine" id="engine">
+  <div class="engine__pin">
+    <div class="engine__txt">
+      <p class="tag">How it works</p>
+      <h2 class="h2" id="eh">One idea.<br><span class="hl">Twelve ways.</span></h2>
+      <p class="engine__p">Drop in a topic. Zingle spins it into every format your audience actually reads and watches — then lays it out on the calendar.</p>
+      <ol class="engine__steps" id="esteps"><li class="on"><b>01</b>You bring the idea</li><li><b>02</b>It splits into formats</li><li><b>03</b>Each gets a voice and a day</li></ol>
+    </div>
+    <div class="engine__stage" id="stage">
+      <div class="idea" id="idea"><span>Idea</span><b>“Why fresh beats cheap.”</b></div>
+      <div class="chip c1" data-c="#ff3d8b"><i>IG</i>Carousel</div>
+      <div class="chip c2" data-c="#ffd400"><i>Aa</i>Blog post</div>
+      <div class="chip c3" data-c="#2b3cff"><i>in</i>LinkedIn take</div>
+      <div class="chip c4" data-c="#2fe0b0"><i>✉</i>Newsletter</div>
+      <div class="chip c5" data-c="#ff7a29"><i>▶</i>Short video</div>
+      <div class="chip c6" data-c="#ff3d8b"><i>#</i>Quote graphic</div>
+      <svg class="rays" viewBox="0 0 600 600" aria-hidden="true"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="cal" id="calendar">
+  <div class="cal__head">
+    <p class="tag">Live demo · simulated AI</p>
+    <h2 class="h2" data-split="lines">Plan the month.<br><span class="hl hl--y">Right here.</span></h2>
+    <p class="cal__sub" data-fade>Tell Zingle about the business, pick a vibe, hit the big button. Then drag posts around, click one to edit, and export the plan. Placeholder brand, simulated generation — nothing is sent anywhere.</p>
+  </div>
+  <div class="zc" id="zc">
+    <aside class="zc__side">
+      <label class="f"><span>Business</span><input id="biz" value="Ember &amp; Oak Coffee" maxlength="28"></label>
+      <label class="f"><span>Industry</span><select id="ind"></select></label>
+      <div class="f"><span>Tone</span><div class="chips" id="tone"></div></div>
+      <div class="f"><span>Channels</span><div class="chips" id="chn"></div></div>
+      <label class="f"><span>Posts / week <b id="ppwv">5</b></span><input id="ppw" type="range" min="2" max="10" value="5"></label>
+      <label class="f"><span>Month</span><select id="mon"></select></label>
+      <button class="go" id="go" data-magnetic="0.2"><span data-magnetic-in>Generate the month ✶</span></button>
+      <p class="fine">Simulated · fictional brand · nothing is posted anywhere.</p>
+    </aside>
+    <div class="zc__main">
+      <div class="zc__bar"><div class="stats" id="stats"></div><div class="acts"><button class="mini" id="shuf">Shuffle</button><button class="mini" id="exp">Export CSV ↓</button></div></div>
+      <div class="grid" id="grid" role="grid" aria-label="Content calendar"></div>
+      <p class="hintline">Tip: drag a post onto another day · click a post to edit · double-click a day to add one</p>
+    </div>
+    <div class="drawer" id="drawer" aria-hidden="true">
+      <button class="x" id="dx" aria-label="Close editor">×</button>
+      <div class="pv" id="pv"></div>
+      <label class="f"><span>Title</span><input id="et"></label>
+      <label class="f"><span>Caption</span><textarea id="ec" rows="6"></textarea></label>
+      <div class="two"><label class="f"><span>Format</span><select id="ef"></select></label><label class="f"><span>Day</span><select id="ed"></select></label></div>
+      <p class="vis" id="evis"></p>
+      <div class="acts"><button class="mini" id="eregen">↻ Rewrite</button><button class="mini" id="ecopy">Copy</button><button class="mini mini--del" id="edel">Delete</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <div class="film__head"><p class="tag">Film · 40 seconds</p><h2 class="h2" data-split="lines">See it <span class="hl hl--p">move.</span></h2></div>
+  <div class="vidwrap" id="vw" style="--vp-bg:#ffd400;--vp-fg:#111;--vp-font:'Space Mono',monospace">
+    <video id="vid" preload="none" playsinline poster="video/poster.jpg"><source src="video/zingle-explainer.mp4" type="video/mp4"></video>
+    <div class="vp"><span class="vp__pulse"></span><button class="vp__btn" aria-label="Play the explainer with sound"><i></i>Play with sound</button></div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <p class="tag" data-fade>Why it's addictive</p>
+  <div class="how__g">
+    <article class="tile t1"><b class="big" data-count="1">0</b><h3>Idea in.</h3><p>Name the topic or let Zingle suggest twelve from your industry.</p></article>
+    <article class="tile t2"><b class="big" data-count="5">0</b><h3>Channels out.</h3><p>Social, blog, newsletter, graphic and short-video briefs in one plan.</p></article>
+    <article class="tile t3"><b class="big" data-count="30">0</b><h3>Days covered.</h3><p>A month on one screen. Drag to reshuffle. Nothing gets forgotten.</p></article>
+    <article class="tile t4"><b class="big">∞</b><h3>Rewrites.</h3><p>Don't like a caption? One tap, a new angle.</p></article>
+  </div>
+</section>
+
+<section class="plans" id="plans">
+  <div class="plans__head"><p class="tag">Plans · concept pricing</p><h2 class="h2" data-split="lines">Pick your <span class="hl hl--g">speed.</span></h2></div>
+  <div class="plans__g" data-stagger>
+    <article class="plan p1"><p class="tag">Sprint</p><h3>One month, done.</h3><p class="amt">$ —</p><ul><li>One calendar</li><li>All five formats</li><li>Editable captions</li></ul><a class="btn btn--ink" href="#calendar" data-magnetic="0.3"><span data-magnetic-in>Try the demo</span></a></article>
+    <article class="plan p2"><p class="tag">Engine · popular</p><h3>Every month. Auto.</h3><p class="amt">$ —</p><ul><li>Fresh calendar monthly</li><li>Brand voice memory</li><li>Reports on what worked</li></ul><a class="btn btn--ink" href="#services" data-magnetic="0.3"><span data-magnetic-in>See all services</span></a></article>
+    <article class="plan p3"><p class="tag">Studio</p><h3>We make the assets.</h3><p class="amt">$ —</p><ul><li>Graphics &amp; short videos</li><li>Blog &amp; newsletter writing</li><li>A named producer</li></ul><a class="btn btn--ink" href="#services" data-magnetic="0.3"><span data-magnetic-in>Talk scope</span></a></article>
+  </div>
+  <p class="fine fine--c">Placeholder pricing — concept sample, no real offer.</p>
+</section>
+
+<section class="svc" id="services">
+  <div class="svc__head"><p class="tag">Services</p><h2 class="h2" data-split="lines">What we can build <span class="hl hl--y">for you.</span></h2><p class="svc__p" data-fade>Content is one of the things the studio behind this concept sample makes. The full list:</p></div>
+  <ol class="svcl" id="svc">
+<li class="svc__i" data-tick><span class="svc__n">01</span><p><b>Lead research and outreach:</b> <span>finding relevant prospects and drafting personalised messages for review</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">02</span><p><b>Inbox and calendar management:</b> <span>triaging email, drafting replies and handling scheduling</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">03</span><p><b>Reminders and follow-ups, so nothing slips</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">04</span><p><b>Recurring reports and monitoring:</b> <span>regular summaries of metrics, competitors or news</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">05</span><p><b>Research and content writing:</b> <span>briefs, blog posts, newsletters and social copy</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">06</span><p><b>Workflow automation:</b> <span>connecting the tools a company already uses to cut repetitive manual steps</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">07</span><p><b>Custom business dashboards and internal tools</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">08</span><p><b>Full websites and web apps, including booking systems, customer portals and e-commerce</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">09</span><p><b>Automated lead pipelines with scheduled follow-ups</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">10</span><p><b>Customer support automation:</b> <span>chatbots and inbox triage from the company's own knowledge base</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">11</span><p><b>Market and competitor intelligence reports</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">12</span><p><b>Content engines:</b> <span>monthly calendars of posts, blogs, newsletters, graphics and short videos</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">13</span><p><b>Data work:</b> <span>cleaning, organizing and analysing records, and bulk document or invoice processing</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">14</span><p><b>Brand packages:</b> <span>logo, identity, pitch decks and social templates</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">15</span><p><b>Process documentation and workflow setup</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">16</span><p><b>Software development:</b> <span>web apps, dashboards, internal tools, automation scripts, APIs and MVPs</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">17</span><p><b>Custom problem-solving software built around the specific problems your company is facing</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">18</span><p><b>Video production:</b> <span>brand films, event coverage and social video</span></p></li>
+  </ol>
+</section>
+
+<section class="cta">
+  <h2 class="mega2" id="cta"><span>Go on.</span> <span class="hl hl--p">Hit the button.</span></h2>
+  <a class="btn btn--yellow big" href="#calendar" data-magnetic="0.3"><span data-magnetic-in>Generate my calendar ✶</span></a>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-line"><span>© Zingle — fictional brand · concept sample · placeholder content</span><span>Psst: click the logo three times.</span><a href="../../index.html">Made by the studio — back to all samples →</a></div>
+</footer>
+
+<script src="lib/vendor/gsap.min.js"></script>
+<script src="lib/vendor/ScrollTrigger.min.js"></script>
+<script src="lib/vendor/SplitText.min.js"></script>
+<script src="lib/vendor/ScrambleTextPlugin.min.js"></script>
+<script src="lib/vendor/DrawSVGPlugin.min.js"></script>
+<script src="lib/vendor/CustomEase.min.js"></script>
+<script src="lib/vendor/Flip.min.js"></script>
+<script src="lib/vendor/MotionPathPlugin.min.js"></script>
+<script src="lib/vendor/lenis.min.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/snd.js"></script>
+<script src="lib/kit.js"></script>
+<script src="demo.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

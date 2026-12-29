@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10 · Custom problem-solving software — LYCAN</title><meta name="description" content="Concept sample: a working schedule and resource optimiser that computes an assignment and explains it.">
+<link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="app.css"></head>
+<body data-num="10" data-title="Problem solver">
+<main class="wrap">
+  <section class="s-hero">
+    <span class="eyebrow">Sample 10 · Custom problem-solving software</span>
+    <h1 class="display">Your constraint, <span class="gold italic">solved.</span></h1>
+    <p class="lead">Every business has one puzzle that eats hours: who does what, and when. This is a working solver for a fictional studio, Fieldwork. Edit the people, tasks and priorities, then solve. It searches thousands of possible plans and shows the best it found against a naive baseline.</p>
+  </section>
+
+  <section class="grid inputs">
+    <div class="card rv">
+      <div class="card-h"><span class="t">Team</span><span class="note">hours per day · rate · skills</span></div>
+      <div class="tbl-wrap" style="border:0"><table class="tbl" id="wt"></table></div>
+    </div>
+    <div class="card rv" style="--d:.1s">
+      <div class="card-h"><span class="t">Tasks</span><button class="btn sm" id="addt">+ Task</button></div>
+      <div class="tbl-wrap" style="border:0;max-height:360px;overflow:auto"><table class="tbl" id="tt"></table></div>
+    </div>
+  </section>
+
+  <section class="card rv" style="margin-top:18px">
+    <div class="spread">
+      <div class="goals">
+        <div><label class="f" for="wS">Speed · meet deadlines</label><input type="range" id="wS" min="0" max="10" value="8"></div>
+        <div><label class="f" for="wC">Cost · cheaper hours</label><input type="range" id="wC" min="0" max="10" value="4"></div>
+        <div><label class="f" for="wB">Balance · even workload</label><input type="range" id="wB" min="0" max="10" value="4"></div>
+      </div>
+      <div class="row"><button class="btn" id="whatif">What if we add capacity?</button><button class="btn solid" id="solve">Solve</button></div>
+    </div>
+  </section>
+
+  <section class="grid sums" id="sums" style="margin-top:18px"></section>
+
+  <section class="card rv" style="margin-top:18px">
+    <div class="card-h"><span class="t">Optimised schedule</span><div class="legend" id="skl"></div></div>
+    <div class="gantt" id="gantt"></div>
+    <p class="note" style="margin-top:12px">Each bar is one task, in working hours, left to right. Vertical lines are day boundaries; a red outline means the task finishes after its deadline.</p>
+  </section>
+
+  <section class="grid two-c" style="margin-top:18px">
+    <div class="card rv"><div class="card-h"><span class="t">Search progress</span><span class="note" id="iters"></span></div><div id="conv" style="height:220px"></div></div>
+    <div class="card rv" style="--d:.1s"><div class="card-h"><span class="t">What the solver found</span></div><ul class="why" id="why"></ul><div id="wi"></div></div>
+  </section>
+  <p class="note" style="margin:22px 0 0">Concept sample · Fictional team and tasks. The solver is a real simulated-annealing search over assignments with earliest-deadline ordering per person; it is deterministic, so the same inputs give the same plan.</p>
+</main>
+<script src="../../assets/js/common.js"></script><script src="../../assets/js/charts.js"></script><script src="app.js"></script>
+</body></html>

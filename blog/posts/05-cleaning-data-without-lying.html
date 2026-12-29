@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cleaning data without lying about it — LYCAN Journal</title><meta name="description" content="Tidying messy records is one of the best uses of automation, and one of the easiest to get quietly wrong. The rule is simple: fix what is certain, flag what is not, and keep a record of every change.">
+<link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../blog/blog.css"></head>
+<body data-kind="blog" data-title="Journal"><div class="progress" id="prog"></div>
+<main>
+<article class="wrap post">
+  <header class="post-h">
+    <div class="row"><a class="chip" href="../index.html#Data">Data</a><span class="note">October 16, 2026 · 5 min read</span></div>
+    <h1 class="display">Cleaning data without lying about it</h1>
+    <p class="lead">Tidying messy records is one of the best uses of automation, and one of the easiest to get quietly wrong. The rule is simple: fix what is certain, flag what is not, and keep a record of every change.</p>
+  </header>
+  <div class="prose"><p>Every business accumulates messy data. Invoices arrive from different suppliers in different formats. The same company appears under three spellings. Dates are written day-first by one person and month-first by another. A spreadsheet that began as a tidy list becomes, after a couple of years, a document nobody quite trusts.</p>
+<p>Cleaning it by hand is slow and dull, which makes it an ideal job for automation. But there is a trap. A cleaning script that is too eager will make the data look tidy while making it less true. The aim is not tidiness. The aim is correctness you can defend.</p>
+<h2>Three kinds of fix</h2>
+<p>It helps to sort every change into one of three groups before you automate anything.</p>
+<p><strong>Certain.</strong> Removing leading and trailing spaces. Turning "PAID", "paid" and "Paid" into one label. Converting "$1,200.50" into the number 1200.50. These changes lose no meaning, and a program can make them every time.</p>
+<p><strong>Probable.</strong> Deciding that "Northwind Supplies Ltd." and "northwind supplies ltd" are the same vendor. Treating "03/10/2026" as the third of October because your records are day-first. These are sensible, but they rest on an assumption. Make the assumption explicit, and let the user change it.</p>
+<p><strong>Unknowable.</strong> A date that says "tomorrow". An amount that is blank. A status nobody recognises. No rule can recover information that is not there. The right response is to leave the field alone, mark the row and ask a person.</p>
+<p>The most damaging cleaning errors come from treating the third group as if it were the first, by filling blanks with zero, guessing a date or silently dropping rows that did not parse.</p>
+<h2>Dates deserve special suspicion</h2>
+<p>Dates are the classic source of quiet errors. "04/05/2026" is the fourth of May to one reader and the fifth of April to another, and nothing in the text tells you which. A tool that picks one without telling you is gambling with your records.</p>
+<p>A better design asks. Provide a setting for the assumed order, apply it consistently and say so in the summary. Reject impossible dates, such as the thirty-first of September, instead of rolling them forward to the first of October. And when a value cannot be read at all, flag it.</p>
+<h2>Money is not just a number</h2>
+<p>Amounts arrive in surprising shapes: with currency symbols and codes, with brackets to indicate a credit, with spaces as thousands separators, with a comma as the decimal mark. "1.280,00" means one thousand two hundred and eighty in much of Europe and is nonsense in a parser that expects a dot.</p>
+<p>Parse these cases deliberately, and record the currency alongside the amount. Totals should only add amounts in the same currency. If a file mixes currencies, show them separately or convert with a stated rate and date, never by pretending the symbols do not matter.</p>
+<h2>Duplicates: define what "the same" means</h2>
+<p>Removing duplicates sounds easy until you decide what a duplicate is. Two rows with identical content are obviously the same. Two rows with the same invoice number but different amounts are not, and may signal an error worth investigating. A sensible rule combines several fields, for example invoice number, vendor and amount, and removes only exact matches under that rule.</p>
+<p>Keep the first occurrence, say how many you removed and, if the data matters, keep the removed rows somewhere you can inspect them.</p>
+<h2>Leave a trail</h2>
+<p>This is the principle that separates trustworthy cleaning from the other kind. For every run, produce a plain list of what changed: how many rows were empty, how many duplicates were removed, how many dates were converted, how many fields could not be read. Highlight changed cells and let the user see the original value. The log is the evidence that nothing was altered behind their back.</p>
+<p>It also builds confidence over time. When people see that the tool reports "two fields flagged for review" rather than quietly guessing, they learn to rely on it.</p>
+<h2>Totals come last</h2>
+<p>Only after the data is clean should you add it up, and the totals should carry the caveats. If three rows were flagged and excluded, say so beside the figure. A total that quietly omits rows is a polite way of lying. Group totals by vendor and by status are useful, but each should state what it includes.</p>
+<p>If you calculate tax, label it as illustrative unless the rules are set by someone qualified to set them. A rate field you can edit is better than a figure hard-coded by a developer who does not know your jurisdiction.</p>
+<h2>Where a person still belongs</h2>
+<p>Automation should reduce the pile of work to the exceptions, not remove the person who understands them. A good outcome is a clean table and a short list: "These four rows need a human decision." Someone who knows the supplier can resolve each in a minute, whereas the same four rows buried in a thousand would never have been noticed.</p>
+<h2>A practical checklist</h2>
+<ul><li>List the fields and the formats you expect.</li><li>Sort the proposed fixes into certain, probable and unknowable.</li><li>Make assumptions, such as date order, visible settings.</li><li>Never fill in missing values by guessing.</li><li>Count and report every change.</li><li>Flag what could not be trusted.</li><li>Show the original beside the cleaned value.</li><li>Add totals last, with their caveats.</li></ul>
+<p>The data and invoices sample in this collection works this way. Paste a messy file of fictional invoices and you get a cleaned table, an audit log, flagged rows and totals you can export. Try changing the date setting and watch which rows move. That is the point: a cleaner is only as good as its honesty.</p></div>
+  <aside class="try card"><span class="eyebrow">See it working</span><h3 class="sub" style="margin:10px 0 8px">Data cleaning & invoices</h3><p class="muted" style="font-size:14px;margin-bottom:16px">A working concept sample of the ideas in this article, with fictional demo data.</p><a class="btn solid sm" href="../../samples/08-data-and-invoices/index.html">Open the sample →</a></aside>
+  <p class="note disc">Concept sample · This article is original editorial for the LYCAN collection. It contains no client names, testimonials or invented statistics.</p>
+</article>
+</main>
+<footer class="pager"><a href="04-dashboards-people-open-on-purpose.html"><small>← Previous</small><span class="t">Dashboards people open on purpose</span></a><a href="06-a-calendar-is-not-a-strategy.html" style="text-align:right"><small>Next →</small><span class="t">A content calendar is not a strategy</span></a></footer>
+<script src="../../assets/js/common.js"></script><script src="../blog.js"></script>
+</body></html>

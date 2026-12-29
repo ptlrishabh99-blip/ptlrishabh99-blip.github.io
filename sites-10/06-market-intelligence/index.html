@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corvid &amp; Vale — competitor intelligence, filed overnight (concept sample)</title>
+<meta name="description" content="Concept sample: Corvid &amp; Vale, a fictional competitive-intelligence house. Includes a working simulated brief generator.">
+<link rel="stylesheet" href="lib/fonts.css">
+<link rel="stylesheet" href="lib/core.css">
+<link rel="stylesheet" href="lib/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading" data-track="assets/music" data-vol=".5">
+
+<div class="shutters" aria-hidden="true">
+  <div class="shutters__blinds" id="blinds"></div>
+  <div class="shutters__txt"><p class="mono" id="fileno">CASE FILE 0000</p><p class="serif">Corvid <i>&amp;</i> Vale</p><p class="mono sub">Opening the file…</p></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="prog" aria-hidden="true"><i></i></div>
+
+<header class="nav mono">
+  <a href="#top" class="mark" id="mark" aria-label="Corvid and Vale">C<i>&amp;</i>V</a>
+  <nav><a href="#field">The field</a><a href="#brief">Run a brief</a><a href="#film">Film</a><a href="#plans">Retainers</a><a href="#services">Services</a></nav>
+  <a href="#brief" class="nav__cta" data-magnetic="0.3"><span data-magnetic-in>Open a case →</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas id="blinds-gl" class="gl" aria-hidden="true"></canvas>
+  <div class="hero__in">
+    <p class="mono kick" data-hero><span class="rec"></span> Competitive intelligence · filed overnight</p>
+    <h1 class="mega" id="h1" aria-label="They moved. You'll know first.">
+      <span class="l"><span class="w">They</span></span>
+      <span class="l"><span class="w stroke">moved.</span></span>
+      <span class="l"><span class="w">You'll <em>know</em></span></span>
+      <span class="l"><span class="w red">first.</span></span>
+    </h1>
+  </div>
+  <div class="hero__bot mono" data-hero>
+    <p class="hero__p serif">A fictional house that reads your market while you sleep — and leaves a one-page brief on the desk by morning.</p>
+    <div class="ticker" aria-hidden="true"><span class="ticker__lbl">Signal feed · simulated</span><span class="ticker__t" id="tick">Waiting for signal…</span></div>
+    <a class="scroll" href="#manifesto">Scroll <i></i></a>
+  </div>
+  <div class="hero__stats mono" data-hero>
+    <div><b data-count="3">0</b><span>demo markets</span></div>
+    <div><b data-count="18">0</b><span>rival profiles</span></div>
+    <div><b data-count="12">0</b><span>months of signals</span></div>
+    <div><b data-count="1">0</b><span>page. that's the brief.</span></div>
+  </div>
+</section>
+
+<section class="belt"><div class="marquee"><div class="marquee__in"><span>Pricing moves</span><b>●</b><span>Product drops</span><b>●</b><span>Hiring signals</span><b>●</b><span>Share of voice</span><b>●</b><span>Review swings</span><b>●</b><span>Positioning gaps</span><b>●</b></div></div></section>
+
+<section class="manif" id="manifesto">
+  <p class="mono kick" data-fade>Our method</p>
+  <p class="manif__t" id="manif">Every market has a <em>quiet</em> story. A rival lowers a price on a Tuesday. A job post appears for something that does not exist yet. A review score slips by a tenth of a point. <em>Alone</em>, nothing. Read together, a plan. We read together.</p>
+</section>
+
+<section class="field" id="field">
+  <div class="field__pin">
+    <canvas id="fld" class="gl" aria-hidden="true"></canvas>
+    <div class="field__labels" id="fl" aria-hidden="true"></div>
+    <div class="field__ui">
+      <p class="mono kick">The field — a 3D read of one market</p>
+      <div class="steps" id="steps">
+        <article class="step on"><span class="mono">01</span><h2>Map the field.</h2><p>Every rival becomes a point in space: price, performance and momentum. Drag the page and the market turns.</p></article>
+        <article class="step"><span class="mono">02</span><h2>Find the gap.</h2><p>Empty space is not empty. It is a position nobody is defending — the cheapest place to win.</p></article>
+        <article class="step"><span class="mono">03</span><h2>Watch the movers.</h2><p>The fastest-rising rival is flagged in red. We track it every night, not every quarter.</p></article>
+        <article class="step"><span class="mono">04</span><h2>Write the brief.</h2><p>One page. What changed, what it means, what to do on Monday. Try it below — the demo is live.</p></article>
+      </div>
+      <p class="mono hint">Concept visual · illustrative data</p>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="how__head"><p class="mono kick" data-fade>How a case runs</p><h2 class="h2" data-split="lines">Three nights.<br>One answer.</h2></div>
+  <div class="how__grid">
+    <article class="card" data-spot><span class="mono n">NIGHT 01</span><h3>Intake</h3><p>You name six rivals and three questions. We build the watch-list and the scoring grid — nothing else to set up.</p><i class="card__line"></i></article>
+    <article class="card" data-spot><span class="mono n">NIGHT 02</span><h3>Read</h3><p>Prices, pages, reviews, job posts and ad voice are collected, de-duplicated and scored against the grid.</p><i class="card__line"></i></article>
+    <article class="card" data-spot><span class="mono n">NIGHT 03</span><h3>Brief</h3><p>An executive summary with signals and recommended moves lands before your first coffee. Export it, forward it, act on it.</p><i class="card__line"></i></article>
+  </div>
+</section>
+
+<section class="demo" id="brief">
+  <div class="demo__head">
+    <p class="mono kick" data-fade>Live demo · simulated data &amp; simulated AI</p>
+    <h2 class="h2" data-split="lines">Run a brief.<br><em>Right now.</em></h2>
+    <p class="demo__sub serif" data-fade>Pick a market, set your own price, and watch the dossier rewrite itself. Everything below is illustrative — no real companies, no real numbers.</p>
+  </div>
+  <div class="dz" id="dz">
+    <div class="dz__bar">
+      <div class="seg" id="mk" role="tablist" aria-label="Market"></div>
+      <label class="you mono"><span>Your price</span><input id="yp" type="range" min="-40" max="40" value="0" aria-label="Adjust your price"><output id="ypo">base</output></label>
+      <button class="run" id="run" data-magnetic="0.25"><span data-magnetic-in>▶ Run the brief</span></button>
+    </div>
+    <div class="dz__grid">
+      <div class="pane map">
+        <div class="pane__h mono"><span>Positioning map</span><span class="sel"><select id="ax" aria-label="X axis"></select> × <select id="ay" aria-label="Y axis"></select></span></div>
+        <div class="map__c" id="map"></div>
+        <p class="note mono" id="mapnote"></p>
+      </div>
+      <div class="pane sov">
+        <div class="pane__h mono"><span>Share of voice · 12 months</span></div>
+        <div class="sov__c" id="sov"></div>
+        <div class="legend mono" id="leg"></div>
+      </div>
+      <div class="pane cmp">
+        <div class="pane__h mono"><span>Side by side</span><span id="rank"></span></div>
+        <div class="tbl" id="cmp"></div>
+      </div>
+      <div class="pane brief" id="briefp">
+        <div class="pane__h mono"><span>The brief <i class="tagsim">simulated</i></span><button id="exp" class="mini mono">Export .md ↓</button></div>
+        <div class="brief__body" id="bb"><p class="serif idle">Press <b>Run the brief</b>. The model reads the current map and writes what it sees.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <div class="film__head"><p class="mono kick" data-fade>Film · 40 seconds</p><h2 class="h2" data-split="lines">See it work.</h2></div>
+  <div class="vidwrap" id="vw" style="--vp-bg:#e9e6df;--vp-fg:#0a0a0a;--vp-font:'DM Mono',monospace">
+    <video id="vid" preload="none" playsinline poster="video/poster.jpg"><source src="video/corvid-vale-explainer.mp4" type="video/mp4"></video>
+    <div class="vp"><span class="vp__pulse"></span><button class="vp__btn" aria-label="Play the explainer with sound"><i></i>Play with sound</button></div>
+  </div>
+</section>
+
+<section class="plans" id="plans">
+  <div class="plans__head"><p class="mono kick" data-fade>Retainers · concept pricing</p><h2 class="h2" data-split="lines">Choose how closely<br>we watch.</h2></div>
+  <div class="plans__g" data-stagger>
+    <article class="plan" data-spot><p class="mono">Single case</p><h3>One question.<br>One answer.</h3><p class="amt"><span>$</span>—</p><ul><li>Six rivals, one market</li><li>Positioning map &amp; brief</li><li>Delivered in 3 nights</li></ul><a class="btn" href="#brief" data-magnetic="0.3"><span data-magnetic-in>Try the demo</span></a></article>
+    <article class="plan hot" data-spot><p class="mono">Watchtower · most chosen</p><h3>Every night.<br>Every rival.</h3><p class="amt"><span>$</span>—</p><ul><li>Nightly signal scan</li><li>Weekly brief, monthly deep-dive</li><li>Alerts when a rival moves</li></ul><a class="btn" href="#services" data-magnetic="0.3"><span data-magnetic-in>See what else we build</span></a></article>
+    <article class="plan" data-spot><p class="mono">Embedded</p><h3>Your analyst,<br>our desk.</h3><p class="amt"><span>$</span>—</p><ul><li>Custom dashboards</li><li>Board-ready packs</li><li>A named lead</li></ul><a class="btn" href="#services" data-magnetic="0.3"><span data-magnetic-in>Talk scope</span></a></article>
+  </div>
+  <p class="mono fine">Placeholder pricing — concept sample, no real offer.</p>
+</section>
+
+<section class="svc" id="services">
+  <div class="svc__head"><p class="mono kick" data-fade>Services</p><h2 class="h2" data-split="lines">What we can build<br><em>for you.</em></h2><p class="serif" data-fade>Intelligence is one thing the studio behind this concept sample makes. This is the full list.</p></div>
+  <ol class="svcl" id="svc">
+<li class="svc__i" data-tick><span class="svc__n">01</span><p><b>Lead research and outreach:</b> <span>finding relevant prospects and drafting personalised messages for review</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">02</span><p><b>Inbox and calendar management:</b> <span>triaging email, drafting replies and handling scheduling</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">03</span><p><b>Reminders and follow-ups, so nothing slips</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">04</span><p><b>Recurring reports and monitoring:</b> <span>regular summaries of metrics, competitors or news</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">05</span><p><b>Research and content writing:</b> <span>briefs, blog posts, newsletters and social copy</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">06</span><p><b>Workflow automation:</b> <span>connecting the tools a company already uses to cut repetitive manual steps</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">07</span><p><b>Custom business dashboards and internal tools</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">08</span><p><b>Full websites and web apps, including booking systems, customer portals and e-commerce</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">09</span><p><b>Automated lead pipelines with scheduled follow-ups</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">10</span><p><b>Customer support automation:</b> <span>chatbots and inbox triage from the company's own knowledge base</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">11</span><p><b>Market and competitor intelligence reports</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">12</span><p><b>Content engines:</b> <span>monthly calendars of posts, blogs, newsletters, graphics and short videos</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">13</span><p><b>Data work:</b> <span>cleaning, organizing and analysing records, and bulk document or invoice processing</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">14</span><p><b>Brand packages:</b> <span>logo, identity, pitch decks and social templates</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">15</span><p><b>Process documentation and workflow setup</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">16</span><p><b>Software development:</b> <span>web apps, dashboards, internal tools, automation scripts, APIs and MVPs</span></p></li>
+<li class="svc__i" data-tick><span class="svc__n">17</span><p><b>Custom problem-solving software built around the specific problems your company is facing</b></p></li>
+<li class="svc__i" data-tick><span class="svc__n">18</span><p><b>Video production:</b> <span>brand films, event coverage and social video</span></p></li>
+  </ol>
+</section>
+
+<section class="cta">
+  <p class="mono kick">Case closed?</p>
+  <h2 class="mega2" id="cta">Never be the last<br>to <em>know.</em></h2>
+  <a class="btn big" href="#brief" data-magnetic="0.3"><span data-magnetic-in>Run another brief</span></a>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-line"><span>© Corvid &amp; Vale — fictional brand · concept sample · placeholder content</span><span>Press <kbd>C</kbd> for coffee</span><a href="../../index.html">Made by the studio — back to all samples →</a></div>
+</footer>
+
+<script src="lib/vendor/gsap.min.js"></script>
+<script src="lib/vendor/ScrollTrigger.min.js"></script>
+<script src="lib/vendor/SplitText.min.js"></script>
+<script src="lib/vendor/ScrambleTextPlugin.min.js"></script>
+<script src="lib/vendor/DrawSVGPlugin.min.js"></script>
+<script src="lib/vendor/CustomEase.min.js"></script>
+<script src="lib/vendor/Flip.min.js"></script>
+<script src="lib/vendor/MotionPathPlugin.min.js"></script>
+<script src="lib/vendor/lenis.min.js"></script>
+<script src="lib/vendor/three.min.js"></script>
+<script src="lib/core.js"></script>
+<script src="lib/gl.js"></script>
+<script src="lib/snd.js"></script>
+<script src="lib/kit.js"></script>
+<script src="demo.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

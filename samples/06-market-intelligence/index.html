@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 · Market & competitor intelligence — LYCAN</title><meta name="description" content="Concept sample: an interactive competitor report with positioning map, comparison, signals and recommendations.">
+<link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="app.css"></head>
+<body data-num="06" data-title="Market intelligence">
+<main class="wrap">
+  <section class="s-hero">
+    <span class="eyebrow">Sample 06 · Market &amp; competitor intelligence</span>
+    <h1 class="display">The field, <span class="gold italic">read for you.</span></h1>
+    <p class="lead">A recurring brief on a fictional category, premium urban e-bikes, for a fictional brand, Meridian Cycle. Switch the axes of the positioning map, select who to compare and export the written brief.</p>
+    <div class="meta"><span class="chip">Edition · Q4 2026</span><span class="chip">6 competitors tracked</span><span class="chip">Illustrative data</span></div>
+  </section>
+
+  <section class="card rv summary">
+    <span class="eyebrow">Executive summary</span>
+    <p class="serif-p" id="exec"></p>
+  </section>
+
+  <section class="grid two-c" style="margin-top:18px">
+    <div class="card rv">
+      <div class="card-h"><span class="t">Positioning map</span>
+        <div class="row"><select id="ax" aria-label="X axis" style="width:auto"></select><span class="faint">×</span><select id="ay" aria-label="Y axis" style="width:auto"></select></div></div>
+      <div id="map" class="map"></div>
+      <p class="note" id="mapnote" style="margin-top:8px"></p>
+    </div>
+    <div class="card rv" style="--d:.1s">
+      <div class="card-h"><span class="t">Share of voice · 12 months</span></div>
+      <div id="sov" style="height:260px"></div>
+      <div class="legend" id="sovl" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section class="card rv" style="margin-top:18px;padding:0">
+    <div class="card-h" style="padding:22px 22px 0"><span class="t">Head to head</span><span class="note">tap a name to include / exclude</span></div>
+    <div class="row" id="pick" style="padding:0 22px 16px"></div>
+    <div class="tbl-wrap" style="border:0;border-top:1px solid var(--line)"><table class="tbl" id="cmp"></table></div>
+  </section>
+
+  <section class="grid two-c" style="margin-top:18px">
+    <div class="card rv"><div class="card-h"><span class="t">Signals this quarter</span></div><ol class="sig" id="sig"></ol></div>
+    <div class="card rv" style="--d:.1s"><div class="card-h"><span class="t">Recommendations</span><button class="btn sm" id="exp">Export brief (.md)</button></div><ol class="rec" id="rec"></ol></div>
+  </section>
+  <p class="note" style="margin:22px 0 0">Concept sample · Every brand, product, price and figure here is invented for demonstration. A live brief would cite its sources beside each claim.</p>
+</main>
+<script src="../../assets/js/common.js"></script><script src="../../assets/js/charts.js"></script><script src="app.js"></script>
+</body></html>

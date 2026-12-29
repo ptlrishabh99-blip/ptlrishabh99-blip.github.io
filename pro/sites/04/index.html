@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ardent Orbital — launch systems (concept sample)</title>
+<meta name="description" content="Concept sample: Ardent Orbital, a fictional orbital launch company. Placeholder content.">
+<link rel="stylesheet" href="../../shared/fonts.css">
+<link rel="stylesheet" href="../../shared/core.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+<div class="loader" aria-hidden="true">
+  <div class="loader__in mono">
+    <ul id="chk"><li>Guidance <b>—</b></li><li>Propulsion <b>—</b></li><li>Telemetry <b>—</b></li><li>Range <b>—</b></li></ul>
+    <div class="cd"><span id="cdn">T-10</span></div>
+    <div class="loader__bar"><i id="ldb"></i></div>
+  </div>
+</div>
+
+<header class="nav mono">
+  <a href="#top" class="logo"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="11" cy="11" rx="9" ry="3.6" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-24 11 11)"/><circle cx="18.6" cy="6.6" r="1.8" fill="var(--sun)"/></svg>ARDENT ORBITAL</a>
+  <nav class="nav__c"><a href="#ascent">Ascent</a><a href="#mission">Mission</a><a href="#fleet">Fleet</a></nav>
+  <div class="nav__r"><span class="clock" id="clock">UTC --:--:--</span><a class="btn" href="#fly" data-magnetic="0.3"><span data-magnetic-in>Book a seat*</span></a></div>
+</header>
+
+<canvas class="gl" id="space" aria-hidden="true"></canvas>
+
+<main id="top">
+<section class="ascent" id="ascent">
+  <div class="ascent__pin">
+    <div class="hud hud--l mono"><span>Altitude (sim.)</span><b id="alt">000.0</b><span>km</span><i class="bar"><u id="altb"></u></i></div>
+    <div class="hud hud--r mono"><span>Stage</span><b id="stg">01</b><span id="stgn">Ignition</span></div>
+    <div class="hero">
+      <p class="mono cap" data-hero>Concept · Orbital launch & transport</p>
+      <h1 class="display" id="disp"><span class="dl">REACH</span><span class="dl o">BEYOND</span></h1>
+      <p class="lede" data-hero>A fictional launch company designing reusable vehicles to make orbit routine. Scroll to fly.</p>
+    </div>
+    <div class="stages" aria-hidden="true">
+      <p class="st" data-s="1"><span class="mono">01 · Ignition</span>Nine engines, one decision. Everything starts with a long exhale of fire.</p>
+      <p class="st" data-s="2"><span class="mono">02 · Max-Q</span>The loudest, most stressful minute — where good design earns its keep.</p>
+      <p class="st" data-s="3"><span class="mono">03 · Orbit</span>Silence, and a horizon curving like a promise.</p>
+    </div>
+    <div class="cue mono" data-hero>Scroll <i></i></div>
+  </div>
+</section>
+
+<section class="ticker"><div class="marquee"><div class="marquee__in"><span>Launch</span><b>✕</b><span>Orbit</span><b>✕</b><span>Transfer</span><b>✕</b><span>Return</span><b>✕</b><span>Repeat</span><b>✕</b></div></div></section>
+
+<section class="mission" id="mission">
+  <div class="mission__pin">
+    <div class="mission__txt"><p class="mono cap">/ Mission profile</p><h2 class="h2" data-split="lines">A flight,<br>in four moves.</h2>
+      <ol class="legs">
+        <li data-l="0"><span class="mono">01</span><div><h3>Launch</h3><p>Leave the atmosphere on a pillar of controlled fire.</p></div></li>
+        <li data-l="1"><span class="mono">02</span><div><h3>Transfer</h3><p>Climb the ellipse; trade speed for altitude.</p></div></li>
+        <li data-l="2"><span class="mono">03</span><div><h3>Orbit</h3><p>Circularise and settle into the long fall around the world.</p></div></li>
+        <li data-l="3"><span class="mono">04</span><div><h3>Return</h3><p>Come home gently, ready to fly again.</p></div></li>
+      </ol></div>
+    <svg class="orbit" viewBox="0 0 640 640" role="img" aria-label="Diagram of an orbital mission profile">
+      <defs><radialGradient id="pl" cx=".35" cy=".3"><stop offset="0" stop-color="oklch(80% .1 215)"/><stop offset=".6" stop-color="oklch(40% .09 250)"/><stop offset="1" stop-color="oklch(18% .05 265)"/></radialGradient>
+      <linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="oklch(78% .19 55)"/><stop offset="1" stop-color="oklch(90% .08 215)"/></linearGradient></defs>
+      <circle cx="320" cy="320" r="86" fill="url(#pl)"/><circle cx="320" cy="320" r="92" fill="none" stroke="oklch(88% .08 215/.4)" stroke-width="1"/>
+      <g fill="none" stroke="oklch(100% 0 0/.12)" stroke-dasharray="2 6"><circle cx="320" cy="320" r="150"/><circle cx="320" cy="320" r="220"/><circle cx="320" cy="320" r="290"/></g>
+      <path id="trajA" d="M320 406 C 330 330 340 250 340 180" fill="none" stroke="url(#og)" stroke-width="2.5"/>
+      <path id="trajB" d="M340 180 A 140 140 0 0 1 460 320" fill="none" stroke="url(#og)" stroke-width="2.5"/>
+      <path id="trajC" d="M460 320 A 140 140 0 1 1 180 320 A 140 140 0 1 1 460 320" fill="none" stroke="url(#og)" stroke-width="2.5"/>
+      <path id="trajD" d="M180 320 C 190 380 260 420 320 406" fill="none" stroke="url(#og)" stroke-width="2.5" stroke-dasharray="1 7"/>
+      <g class="pts mono"><circle cx="320" cy="406" r="5"/><text x="332" y="426">LAUNCH</text><circle cx="340" cy="180" r="5"/><text x="352" y="170">TRANSFER</text><circle cx="460" cy="320" r="5"/><text x="472" y="324">ORBIT</text><circle cx="180" cy="320" r="5"/><text x="60" y="324">RETURN</text></g>
+      <g id="sat"><circle r="7" fill="oklch(78% .19 55)"/><circle r="16" fill="oklch(78% .19 55/.25)"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="fleet" id="fleet">
+  <div class="fleet__head"><p class="mono cap" data-fade>/ Fleet · placeholder vehicles</p><h2 class="h2" data-split="lines">Built to<br>come back.</h2></div>
+  <div class="bento" data-stagger>
+    <article class="t t-a" data-spot data-cursor="txt:Hover"><span class="mono">Vehicle A · heavy lift</span>
+      <svg viewBox="0 0 80 240" class="rocket"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path class="rk" d="M40 6C52 30 54 56 54 90V188H26V90C26 56 28 30 40 6Z"/><path class="rk" d="M26 160L10 196V210L26 198M54 160L70 196V210L54 198"/><path class="rk" d="M30 188L26 214H54L50 188"/><circle class="rk" cx="40" cy="80" r="7"/><path class="rk" d="M26 120H54M26 150H54"/></g><path class="flame" d="M34 216C34 240 40 252 40 252C40 252 46 240 46 216Z"/></svg>
+      <p>Reusable first stage. Placeholder specs.</p></article>
+    <article class="t t-b" data-spot><span class="mono">Telemetry · simulated</span><canvas id="tele" width="600" height="220"></canvas><p class="mono small">Synthetic signal — for illustration only</p></article>
+    <article class="t t-c" data-spot><span class="mono">Orbital habitat</span><canvas id="globe" width="400" height="400"></canvas></article>
+    <article class="t t-d" data-spot><span class="mono">Vehicle B · crew</span><div class="windows"><i></i><i></i><i></i></div><p>Three windows. One very good view.</p></article>
+    <article class="t t-e" data-spot><span class="mono">Landing legs</span><svg viewBox="0 0 200 100" class="legs-svg"><g fill="none" stroke="currentColor" stroke-width="1.6"><path class="lg" d="M100 10V50M100 50L40 92M100 50L160 92M20 94H60M140 94H180"/></g></svg><p>Deploy, settle, repeat.</p></article>
+  </div>
+</section>
+
+<section class="fly" id="fly">
+  <h2 class="mega" data-split="chars">AD ASTRA.</h2>
+  <p class="lede c" data-fade>Register interest in a future that doesn't exist yet. This is a design concept for a fictional company.</p>
+  <a class="btn big" href="#top" data-magnetic="0.4" data-cursor="big"><span data-magnetic-in>Notify me (placeholder)</span></a>
+  <footer class="foot mono"><span>© Ardent Orbital concept · *no tickets are sold</span><span>Type: Anybody (variable width) · Space Mono</span><span>Colour: void navy · solar orange · ice cyan</span></footer>
+</section>
+</main>
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/ScrollTrigger.min.js"></script>
+<script src="../../shared/vendor/SplitText.min.js"></script>
+<script src="../../shared/vendor/ScrambleTextPlugin.min.js"></script>
+<script src="../../shared/vendor/DrawSVGPlugin.min.js"></script>
+<script src="../../shared/vendor/MotionPathPlugin.min.js"></script>
+<script src="../../shared/vendor/lenis.min.js"></script>
+<script src="../../shared/core.js"></script>
+<script src="../../shared/gl.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

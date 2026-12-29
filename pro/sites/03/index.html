@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aethon — grand touring (concept sample)</title>
+<meta name="description" content="Concept sample: Aethon, a fictional luxury grand-touring car marque. Placeholder content.">
+<link rel="stylesheet" href="../../shared/fonts.css">
+<link rel="stylesheet" href="../../shared/core.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+<div class="loader" aria-hidden="true"><svg viewBox="0 0 120 120" class="loader__mark"><path id="mk" d="M10 104 L60 14 L110 104 M32 70 H88" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="loader__word" id="lw">AETHON</div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <nav class="nav__l"><a href="#story">Models</a><a href="#line">Collection</a><a href="#atelier">Atelier</a></nav>
+  <a href="#top" class="wordmark" aria-label="Aethon">AETHON</a>
+  <nav class="nav__r"><a href="#reserve" data-magnetic="0.3"><span data-magnetic-in>Book a private viewing</span></a></nav>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <canvas class="gl" id="sky" aria-hidden="true"></canvas>
+  <div class="hero__ghost" aria-hidden="true">AETHON</div>
+  <div class="hero__top">
+    <p class="cap" data-hero>Concept · Grand touring marque</p>
+    <h1 class="display"><span class="hl">Quiet</span> <span class="hl"><em>velocity.</em></span></h1>
+  </div>
+  <svg class="car carsvg" id="heroCarSvg" viewBox="0 0 1200 400" role="img" aria-label="Line drawing of a grand-touring coupe (concept illustration)">
+    <defs>
+      <linearGradient id="paintG" x1="0" y1="0" x2="1" y2="1"><stop id="s1" offset="0" style="stop-color:oklch(30% .09 20)"/><stop id="s2" offset=".6" style="stop-color:oklch(14% .03 20)"/><stop id="s3" offset="1" style="stop-color:oklch(8% .01 60)"/></linearGradient>
+      <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="oklch(40% .02 250/.55)"/><stop offset="1" stop-color="oklch(12% .01 250/.9)"/></linearGradient>
+      <radialGradient id="beam"><stop offset="0" stop-color="oklch(95% .1 90)"/><stop offset="1" stop-color="oklch(95% .1 90/0)"/></radialGradient>
+      <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+    </defs>
+    <ellipse cx="600" cy="378" rx="540" ry="14" fill="#000" opacity=".7" filter="url(#blur8)"/>
+    <g id="carG">
+      <path class="fillb" d="M96 296C84 270 84 244 110 228C150 218 200 208 262 192C340 172 400 128 500 108C590 92 700 92 790 112C850 126 900 160 960 178C1030 198 1100 206 1136 232C1150 246 1150 270 1140 296L988 296A88 88 0 0 0 812 296L388 296A88 88 0 0 0 212 296Z"/>
+      <path class="glass" d="M440 176C490 134 540 116 610 112C690 108 760 112 800 124C840 140 868 156 892 174Z" fill="url(#glassG)"/>
+      <path class="line main" d="M96 296C84 270 84 244 110 228C150 218 200 208 262 192C340 172 400 128 500 108C590 92 700 92 790 112C850 126 900 160 960 178C1030 198 1100 206 1136 232C1150 246 1150 270 1140 296L988 296A88 88 0 0 0 812 296L388 296A88 88 0 0 0 212 296Z"/>
+      <path class="line" d="M440 176C490 134 540 116 610 112C690 108 760 112 800 124C840 140 868 156 892 174Z"/>
+      <path class="line" d="M648 112L640 176"/>
+      <path class="line fine" d="M130 252C400 236 700 232 1090 252"/>
+      <path class="line fine" d="M960 210C1010 218 1050 226 1100 236"/>
+      <path class="lamp" d="M1096 226L1134 238" />
+      <path class="lamp r" d="M100 236L126 232" />
+      <g class="wheel" id="w1"><circle class="line" cx="300" cy="296" r="76"/><circle class="line fine" cx="300" cy="296" r="50"/><g class="spokes"></g></g>
+      <g class="wheel" id="w2"><circle class="line" cx="900" cy="296" r="76"/><circle class="line fine" cx="900" cy="296" r="50"/><g class="spokes"></g></g>
+    </g>
+    <circle class="beam" cx="1150" cy="238" r="70" fill="url(#beam)" opacity="0"/>
+  </svg>
+  <div class="hero__foot"><p class="lede" data-hero>A fictional house of coachbuilt grand tourers — drawn in light, built in patience.</p><a class="more" href="#story" data-hero data-cursor="big">Scroll to explore <i></i></a></div>
+</section>
+
+<section class="marq"><div class="marquee"><div class="marquee__in"><span>Coachbuilt</span><b>✦</b><span>Hand-finished</span><b>✦</b><span>Grand touring</span><b>✦</b><span>One at a time</span><b>✦</b></div></div></section>
+
+<section class="story" id="story">
+  <div class="story__pin">
+    <div class="story__txt">
+      <p class="cap">/ The Aethon GT — concept</p>
+      <div class="names"><h2 class="paintname is-on" data-i="0">Oxblood</h2><h2 class="paintname" data-i="1">Nocturne</h2><h2 class="paintname" data-i="2">Verdigris</h2><h2 class="paintname" data-i="3">Ivory Dust</h2><h2 class="paintname" data-i="4">Tungsten</h2></div>
+      <p class="blurb">Five placeholder finishes, each layered by hand. Scroll to change the paint — or choose one.</p>
+      <div class="swatches" role="group" aria-label="Paint finish"><button class="sw on" data-i="0" aria-label="Oxblood"></button><button class="sw" data-i="1" aria-label="Nocturne"></button><button class="sw" data-i="2" aria-label="Verdigris"></button><button class="sw" data-i="3" aria-label="Ivory Dust"></button><button class="sw" data-i="4" aria-label="Tungsten"></button></div>
+    </div>
+    <div class="story__car">
+      <svg viewBox="0 0 1200 400" id="storySvg" class="carsvg" aria-hidden="true">
+        <defs><filter id="blur12"><feGaussianBlur stdDeviation="12"/></filter><linearGradient id="paint2" x1="0" y1="0" x2="1" y2="1"><stop id="t1" offset="0" style="stop-color:oklch(48% .15 20)"/><stop id="t2" offset=".55" style="stop-color:oklch(22% .08 20)"/><stop id="t3" offset="1" style="stop-color:oklch(9% .02 20)"/></linearGradient></defs>
+        <ellipse cx="600" cy="382" rx="520" ry="16" fill="#000" opacity=".75" filter="url(#blur12)"/>
+      </svg>
+      <div class="callouts mono"><span class="co c1"><i></i>Hand-laid paint, 00 layers</span><span class="co c2"><i></i>Placeholder: aero detail</span><span class="co c3"><i></i>Placeholder: wheel design</span></div>
+    </div>
+    <div class="story__num mono"><span id="pn">01</span> / 05</div>
+  </div>
+</section>
+
+<section class="collection" id="line">
+  <div class="coll__head"><p class="cap" data-fade>/ The collection</p><h2 class="h2" data-split="lines">Three ways<br>to arrive.</h2></div>
+  <div class="models">
+    <article class="model" data-cursor="txt:View">
+      <div class="art a1" data-clip><span class="no">I</span></div><div class="meta"><h3>GT</h3><p>Closed coupe. Long hood, longer horizon.</p><span class="mono">Placeholder · 00 units</span></div>
+    </article>
+    <article class="model" data-cursor="txt:View">
+      <div class="art a2" data-clip><span class="no">II</span></div><div class="meta"><h3>Spider</h3><p>Open roof, open road. A single fold of fabric.</p><span class="mono">Placeholder · 00 units</span></div>
+    </article>
+    <article class="model" data-cursor="txt:View">
+      <div class="art a3" data-clip><span class="no">III</span></div><div class="meta"><h3>Corsa</h3><p>The track-day dialect of the same language.</p><span class="mono">Placeholder · 00 units</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="atelier" id="atelier">
+  <div class="atelier__in">
+    <p class="cap" data-fade>/ The atelier</p>
+    <p class="quote" id="quote">Every surface is drawn by hand before it is cut by machine. We would rather arrive late than arrive average.</p>
+    <p class="cite mono" data-fade>— Placeholder statement from the fictional house</p>
+  </div>
+  <div class="stats" data-stagger>
+    <div><b>00</b><span class="mono">Placeholder — craft hours</span></div>
+    <div><b>00</b><span class="mono">Placeholder — paint layers</span></div>
+    <div><b>00</b><span class="mono">Placeholder — cars per year</span></div>
+  </div>
+</section>
+
+<section class="reserve" id="reserve">
+  <h2 class="mega" data-split="lines">By appointment,<br><em>only.</em></h2>
+  <a class="cta" href="#top" data-magnetic="0.4" data-cursor="big"><span data-magnetic-in>Request a private viewing</span></a>
+  <p class="cap fine">Concept sample. Aethon is a fictional marque: no vehicles, prices, specifications or locations are offered or implied.</p>
+  <footer class="foot mono"><span>© Aethon concept</span><span>Type: Bodoni Moda · Host Grotesk</span><span>Colour: oxblood + champagne on warm black</span></footer>
+</section>
+</main>
+
+<script src="../../shared/vendor/gsap.min.js"></script>
+<script src="../../shared/vendor/ScrollTrigger.min.js"></script>
+<script src="../../shared/vendor/SplitText.min.js"></script>
+<script src="../../shared/vendor/DrawSVGPlugin.min.js"></script>
+<script src="../../shared/vendor/lenis.min.js"></script>
+<script src="../../shared/core.js"></script>
+<script src="../../shared/gl.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
