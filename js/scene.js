@@ -54,10 +54,10 @@ if(renderer&&window.LYCAN_LOGO){
   look(pickLook);hero.dataset.look=pickLook;
 
   let comp=null;
-  {comp=new T.EffectComposer(renderer);comp.renderTarget1.samples=comp.renderTarget2.samples=small?2:4;comp.addPass(new T.RenderPass(scene,cam));comp.addPass(new T.UnrealBloomPass(new T.Vector2(innerWidth/2,innerHeight/2),.75,.5,.3));comp.addPass(new T.OutputPass())}
+  {comp=new T.EffectComposer(renderer);comp.renderTarget1.samples=comp.renderTarget2.samples=4;comp.addPass(new T.RenderPass(scene,cam));comp.addPass(new T.UnrealBloomPass(new T.Vector2(innerWidth/2,innerHeight/2),.75,.5,.3));comp.addPass(new T.OutputPass())}
 
-  let W=0,H=0,shift=0,rise=0,dist=0;
-  const size=()=>{W=canvas.clientWidth;H=canvas.clientHeight;const d=Math.min(devicePixelRatio,small?1.25:1.6);renderer.setPixelRatio(d);renderer.setSize(W,H,false);if(comp){comp.setPixelRatio(d);comp.setSize(W,H)}
+  let ease=1,slow=0,count=0,W=0,H=0,shift=0,rise=0,dist=0;
+  const size=()=>{W=canvas.clientWidth;H=canvas.clientHeight;const d=Math.min(devicePixelRatio,small?2:1.75)*ease;renderer.setPixelRatio(d);renderer.setSize(W,H,false);if(comp){comp.setPixelRatio(d);comp.setSize(W,H)}
     cam.aspect=W/H;const wide=W>=900;dist=wide?Math.max(1640,2760/cam.aspect):1290/cam.aspect;const vw=2*dist*Math.tan(.3316)*cam.aspect,vh=vw/cam.aspect;shift=wide?-vw*.225:0;rise=wide?0:-vh*.25;cam.updateProjectionMatrix()};
   size();addEventListener('resize',size);
 
@@ -69,6 +69,8 @@ if(renderer&&window.LYCAN_LOGO){
   let queued=false;
   function frame(now){queued=false;
     const dt=Math.min(.05,(now-prev)/1000);prev=now;const t=(now-t0)/1000;
+    /* slower device: step the resolution down instead of dropping frames */
+    if(++count>40){slow+=dt>.026?1:-.5;if(slow<0)slow=0;if(slow>24&&ease>.55){ease*=.78;slow=0;count=0;size()}}
     const p=clamp(scrollY/Math.max(1,hero.offsetHeight-innerHeight)),v=Math.abs(scrollY-last);last=scrollY;vel+=(v-vel)*.12;
     mx+=(tx-mx)*.06;my+=(ty-my)*.06;
     /* speed ramp: hold, then rush through the eye */
