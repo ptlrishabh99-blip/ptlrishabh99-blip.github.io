@@ -16,7 +16,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav"><div class="wrap">
   <a href="#top" aria-label="LYCAN, back to top"><img src="img/lycan-logo.png" alt="LYCAN" width="1800" height="1485"></a>
-  <nav aria-label="Primary"><a href="#films">Films</a><a href="#websites">Websites</a><a href="#services">Services</a><a href="#about">About</a></nav>
+  <nav aria-label="Primary"><a href="#films">Films</a><a href="#websites">Websites</a><a href="#tools">AI tools</a><a href="#services">Services</a><a href="#about">About</a></nav>
   <a class="btn" href="#contact">Start a project</a>
 </div></header>
 
@@ -94,6 +94,40 @@
   </ul>
 </div></section>
 
+<section class="sites tools" id="tools"><div class="wrap">
+  <div class="head"><h2>AI tools that do the work.</h2><p id="thint">Move over a name to watch it run. Click to open the demo.</p></div>
+  <div class="pick">
+    <div class="names">
+      <p class="group">AI automations</p>
+      <ul class="list">
+<li><a class="row" href="#contact" data-demo="email" data-about="Reads incoming email, labels it, drafts the reply and handles scheduling. You approve what goes out." data-cta="Ask about this"><b>Email and inbox assistant</b><span>Sorts and drafts</span></a></li>
+<li><a class="row" href="samples/03-booking-app/index.html" data-demo="booking" data-about="Clients book themselves in. Confirmations, reminders and follow-ups go out on schedule."><b>Booking and reminders</b><span>Runs itself</span></a></li>
+<li><a class="row" href="samples/04-lead-pipeline/index.html" data-demo="leads" data-about="Finds relevant prospects and drafts a personal message for each one, ready for your review."><b>Lead research and outreach</b><span>Finds and writes</span></a></li>
+<li><a class="row" href="pipelines/index.html#sales" data-demo="follow" data-about="Every lead gets a reply and a follow-up at the right time, without anyone having to remember."><b>Follow-up pipeline</b><span>Nothing slips</span></a></li>
+<li><a class="row" href="samples/05-support-chatbot/index.html" data-demo="chat" data-about="Answers from your own knowledge base, shows its source, and hands over to a person when unsure."><b>Support chatbot</b><span>Knows when to stop</span></a></li>
+<li><a class="row" href="samples/01-analytics-dashboard/index.html" data-demo="reports" data-about="Regular summaries of your numbers, competitors or news, written in plain language."><b>Reports and monitoring</b><span>On schedule</span></a></li>
+<li><a class="row" href="samples/06-market-intelligence/index.html" data-demo="market" data-about="Follows your competitors and explains what changed and what it means for you."><b>Market intelligence</b><span>Watches rivals</span></a></li>
+<li><a class="row" href="samples/07-content-engine/index.html" data-demo="content" data-about="Plans a month of posts, blogs and newsletters, then drafts them for approval."><b>Content engine</b><span>A month at a time</span></a></li>
+<li><a class="row" href="samples/08-data-and-invoices/index.html" data-demo="invoice" data-about="Reads records and invoices in bulk, fixes the format and flags what it cannot trust."><b>Invoice and data processing</b><span>Messy in, clean out</span></a></li>
+<li><a class="row" href="samples/09-process-map/index.html" data-demo="workflow" data-about="Links the tools you already use, so the repetitive steps run themselves."><b>Workflow automation</b><span>Connects your tools</span></a></li>
+<li><a class="row" href="samples/02-internal-tool/index.html" data-demo="stock" data-about="One place for stock and customers, with a warning before something runs out."><b>Inventory and customer tracker</b><span>Internal tool</span></a></li>
+<li><a class="row" href="samples/10-problem-solver/index.html" data-demo="custom" data-about="Software shaped around the specific constraint your company is facing."><b>Custom problem solver</b><span>Built for one problem</span></a></li>
+      </ul>
+      <p class="group">Company pipelines</p>
+      <ul class="list">
+<li><a class="row" href="pipelines/index.html#hiring" data-demo="hiring" data-about="Every candidate moves through clear stages, with the bottleneck in plain sight." data-cta="Run it"><b>Hiring</b><span>From applied to hired</span></a></li>
+<li><a class="row" href="pipelines/index.html#delivery" data-demo="delivery" data-about="See where each project is, and what is holding it up." data-cta="Run it"><b>Project delivery</b><span>From kick-off to handover</span></a></li>
+<li><a class="row" href="pipelines/index.html#invoice" data-demo="payment" data-about="Invoices go out, get chased politely and get marked as paid." data-cta="Run it"><b>Invoice to payment</b><span>From sent to paid</span></a></li>
+      </ul>
+      <p class="note">Shown with fictional companies and demo data. The AI in the demos is simulated; in a real build it connects to your own tools.</p>
+    </div>
+    <div class="stage">
+      <div class="screen live-ui" id="tstage" aria-hidden="true"><div class="pane"><ol id="tflow"></ol><div id="tui"></div></div></div>
+      <div class="info"><h3 id="tname">Email and inbox assistant</h3><div class="acts"><a class="btn main" id="topen" href="#contact">Ask about this</a></div><p id="tblurb">Reads incoming email, labels it, drafts the reply and handles scheduling. You approve what goes out.</p></div>
+    </div>
+  </div>
+</div></section>
+
 <section class="about" id="about"><div class="wrap">
   <div>
     <h2>Rishabh Patel, called lycan.</h2>
@@ -124,6 +158,7 @@
 <dialog id="player" aria-labelledby="ptitle"><div><span id="ptitle"></span><button class="btn" type="button" id="close">Close</button></div><video id="full" controls playsinline></video></dialog>
 <script src="js/config.js"></script>
 <script src="js/home.js"></script>
+<script src="js/tools.js"></script>
 <script src="vendor/three.min.js"></script>
 <script src="js/logo-shape.js"></script>
 <script src="js/neon.js"></script>

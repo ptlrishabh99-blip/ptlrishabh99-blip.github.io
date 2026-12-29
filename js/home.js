@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const narrow=matchMedia('(max-width:900px)');
-const rows=[...document.querySelectorAll('.row')],screen_=$('screen'),shot=$('shot'),clip=$('clip');
+const rows=[...document.querySelectorAll('#websites .row')],screen_=$('screen'),shot=$('shot'),clip=$('clip');
 let current=null,seen=false;
 
 /* Contact address comes from js/config.js */
@@ -42,7 +42,7 @@ if(!mouse)$('hint').textContent='Scroll the names to see each one. Tap to open t
 let tick=0;
 function follow(){tick=0;
   if(mouse&&!narrow.matches)return;
-  const line=document.querySelector('.stage').getBoundingClientRect().bottom+70;
+  const line=document.querySelector('#websites .stage').getBoundingClientRect().bottom+70;
   let best=rows[0],d=1e9;
   for(const r of rows){const b=r.getBoundingClientRect(),x=Math.abs(b.top+b.height/2-line);if(x<d){d=x;best=r}}
   show(best)}
@@ -109,6 +109,6 @@ fill();
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;const m=cards[at].querySelector('video');if(seen)m?m.play().catch(()=>{}):run();else if(m)m.pause()},{threshold:.2}).observe(ring);
 
 /* The website preview tilts in 3D toward the pointer */
-const st=document.querySelector('.pick'),sc=$('screen');
+const st=document.querySelector('#websites .pick'),sc=$('screen');
 if(!calm)st.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=st.getBoundingClientRect();sc.style.setProperty('--rx',(((e.clientX-r.left)/r.width-.5)*-11).toFixed(1));sc.style.setProperty('--ry',((e.clientY/innerHeight-.5)*9).toFixed(1))});
 }
