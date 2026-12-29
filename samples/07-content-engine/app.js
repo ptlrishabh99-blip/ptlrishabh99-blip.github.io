@@ -1,5 +1,5 @@
 (function(){
-  const CH={Instagram:'#f2d12e',LinkedIn:'#8fa7b8',Newsletter:'#9bb88a',Blog:'#b8a5d0'},PILLARS=['Education','Craft','Community','Offers'];
+  const CH={Instagram:'#15e6ff',LinkedIn:'#8d97b5',Newsletter:'#4df0a8',Blog:'#9a7bff'},PILLARS=['Education','Craft','Community','Offers'];
   const BR='Tidewell';
   const T={
    Education:[t=>[`How to taste ${t}`,`A short guide to tasting ${t}: slow down, smell first, then look for sweetness, acidity and finish. Tell us what you notice.`],t=>[`Three mistakes with ${t}`,`Water that is too hot, a grind that is too fine, and rushing the bloom. Fix these three and ${t} opens up.`],t=>[`${t[0].toUpperCase()+t.slice(1)}, explained simply`,`No jargon. What ${t} means, why it matters in the cup, and how to choose what suits you.`]],
@@ -37,7 +37,7 @@
     $('#pvm').textContent=p.ch;const w=h('div',{class:'pvw'});
     if(p.ch==='Instagram')w.innerHTML=`<div class="ig"><div class="hd"><span class="av"></span><b>${BR.toLowerCase()}</b></div><div class="sq"><div><b>${esc(p.title)}</b><small>${BR} · ${esc(p.pillar)}</small></div></div><div class="cp"><b>${BR.toLowerCase()}</b> ${esc(p.caption)}</div></div>`;
     if(p.ch==='LinkedIn')w.innerHTML=`<div class="li"><div class="hd"><span class="av"></span><div><b>${BR}</b><div class="faint" style="font-size:11px">Specialty coffee roaster · Concept sample</div></div></div><div class="hl">${esc(p.title)}</div><div style="color:var(--ivory-2)">${esc(p.caption)}</div></div>`;
-    if(p.ch==='Newsletter')w.innerHTML=`<div class="nl"><div class="m">${BR} · The monthly letter</div><h4>${esc(p.title)}</h4><p>${esc(p.caption)}</p><p style="margin-top:14px;color:#6e5f0c;text-decoration:underline">Read more →</p></div>`;
+    if(p.ch==='Newsletter')w.innerHTML=`<div class="nl"><div class="m">${BR} · The monthly letter</div><h4>${esc(p.title)}</h4><p>${esc(p.caption)}</p><p style="margin-top:14px;color:#0d4d5c;text-decoration:underline">Read more →</p></div>`;
     if(p.ch==='Blog')w.innerHTML=`<div class="bl"><div class="m">${esc(p.pillar)} · 4 min read</div><h4>${esc(p.title)}</h4><p>${esc(p.caption)}</p></div>`;
     el.append(w)}
   function pillars(){const el=$('#pil');el.innerHTML='';const m=posts.filter(p=>p.date.startsWith(view.getFullYear()+'-'+String(view.getMonth()+1).padStart(2,'0')));

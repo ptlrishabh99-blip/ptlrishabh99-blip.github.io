@@ -1,13 +1,13 @@
 (function(){
   const US='Meridian (you)';
   const C=[
-   {n:US,us:1,price:2490,range:85,weight:19.8,rating:4.3,warranty:3,service:62,color:'#fff3b0'},
-   {n:'Halden Cycles',price:3190,range:110,weight:21.5,rating:4.5,warranty:5,service:78,color:'#8fa7b8'},
-   {n:'Orla Mobility',price:1890,range:70,weight:23.4,rating:3.9,warranty:2,service:55,color:'#9bb88a'},
-   {n:'Veyra',price:4290,range:120,weight:17.9,rating:4.6,warranty:5,service:84,color:'#c9806b'},
-   {n:'Tarn & Co',price:2790,range:90,weight:20.6,rating:4.1,warranty:3,service:70,color:'#b8a5d0'},
-   {n:'Sable Electric',price:1590,range:60,weight:24.8,rating:3.6,warranty:2,service:48,color:'#9b9b98'},
-   {n:'Northline',price:3590,range:95,weight:19.2,rating:4.4,warranty:4,service:72,color:'#e6a850'}];
+   {n:US,us:1,price:2490,range:85,weight:19.8,rating:4.3,warranty:3,service:62,color:'#9df5ff'},
+   {n:'Halden Cycles',price:3190,range:110,weight:21.5,rating:4.5,warranty:5,service:78,color:'#8d97b5'},
+   {n:'Orla Mobility',price:1890,range:70,weight:23.4,rating:3.9,warranty:2,service:55,color:'#4df0a8'},
+   {n:'Veyra',price:4290,range:120,weight:17.9,rating:4.6,warranty:5,service:84,color:'#ff5c7a'},
+   {n:'Tarn & Co',price:2790,range:90,weight:20.6,rating:4.1,warranty:3,service:70,color:'#9a7bff'},
+   {n:'Sable Electric',price:1590,range:60,weight:24.8,rating:3.6,warranty:2,service:48,color:'#b0b7c8'},
+   {n:'Northline',price:3590,range:95,weight:19.2,rating:4.4,warranty:4,service:72,color:'#ffb02e'}];
   const M={price:{l:'Price ($)',f:v=>'$'+fmt.num(v),low:1},range:{l:'Range (km)',f:v=>v+' km'},weight:{l:'Weight (kg)',f:v=>v+' kg',low:1},rating:{l:'Owner rating',f:v=>v.toFixed(1)+' / 5'},warranty:{l:'Warranty (yrs)',f:v=>v+' yrs'},service:{l:'Service reach',f:v=>v+' / 100'}};
   const R=rng(7),months=['Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'];
   C.forEach((c,i)=>{let v=[12,18,10,16,14,8,13][i];c.sov=months.map((m,k)=>(v=Math.max(3,v+(R()-.46)*2.4+(i===3?.25:0)+(i===0?.1:0)),+v.toFixed(1)))});

@@ -39,7 +39,7 @@
     const kp=$('#kpis');kp.innerHTML='';
     K.forEach(([l,v,f,d],i)=>{const vEl=h('div',{class:'v'},f(0));kp.append(h('div',{class:'card kpi rv in'},h('span',{class:'eyebrow'},l),vEl,h('div',{class:'d '+(d>=0?'up':'down')},(d>=0?'▲ ':'▼ ')+Math.abs(d).toFixed(1)+'% vs previous '+period+' days')));countUp(vEl,v,{fmtFn:f,dur:1200})});
     const labels=Array.from({length:period},(_,i)=>{const d=new Date(end);d.setDate(end.getDate()-(period-1-i));return fmt.date(d)});
-    Charts.line($('#rev'),{labels,series:[{name:'This period',data:daily(period,0)},{name:'Previous',data:daily(period,1),color:'#8fa7b8',dash:'3 4'}],fmtY:v=>'$'+fmt.compact(v),height:290});
+    Charts.line($('#rev'),{labels,series:[{name:'This period',data:daily(period,0)},{name:'Previous',data:daily(period,1),color:'#8d97b5',dash:'3 4'}],fmtY:v=>'$'+fmt.compact(v),height:290});
     const by=(arr,key,keys)=>keys.map(k=>sum(arr.filter(r=>r[key]===k),'rev'));
     const chRev=by(cur,'ch',CHANNELS);Charts.bars($('#bych'),{labels:CHANNELS,data:chRev,fmtY:v=>'$'+fmt.compact(v),horizontal:true,height:210});
     const coRev=by(cur,'co',COLL),tot=sum(coRev.map(v=>({v})),'v');

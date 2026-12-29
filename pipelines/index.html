@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Company pipelines — LYCAN</title><meta name="description" content="Concept samples: five interactive company pipelines (sales, hiring, content production, project delivery, invoice to payment) with a live flow simulation.">
-<link rel="stylesheet" href="../assets/css/base.css"><link rel="stylesheet" href="pipelines.css"></head>
+<link rel="stylesheet" href="../assets/css/base.css?v=6"><link rel="stylesheet" href="pipelines.css?v=6"></head>
 <body data-kind="pipelines" data-title="Company pipelines">
 <main class="wrap">
   <section class="s-hero">
     <span class="eyebrow">Company pipelines · 5 interactive models</span>
-    <h1 class="display">Work, in <span class="gold italic">motion.</span></h1>
+    <h1 class="display">Work, in <span class="gold">motion.</span></h1>
     <p class="lead">Five pipelines every company runs, modelled as living flows. Press play and items travel through the stages; select a stage and change its capacity to watch a bottleneck form and clear. The parameters are invented for demonstration, so the shape of the behaviour is real while the numbers are not.</p>
   </section>
   <section class="card rv" style="padding:0">
@@ -15,7 +15,7 @@
       <div class="row">
         <button class="btn solid sm" id="play">▶ Play</button><button class="btn sm" id="step">Step</button>
         <button class="btn sm" id="add">+ 5 items</button><button class="btn sm ghost" id="reset">Reset</button>
-        <label class="row" style="gap:8px;font:400 10.5px var(--mono);letter-spacing:.12em;color:var(--muted)">SPEED<input type="range" id="spd" min="1" max="5" value="3" style="width:90px"></label>
+        <label class="row" style="gap:8px;font:400 13px var(--mono);color:var(--muted)">Speed<input type="range" id="spd" min="1" max="5" value="3" style="width:90px"></label>
       </div>
     </div>
     <div class="board-wrap"><div class="board" id="board"></div></div>
@@ -26,5 +26,5 @@
   </section>
   <p class="note" style="margin:22px 0 0">Concept sample · One tick represents one working day. Stage durations, capacities and drop rates are invented parameters; the simulation is random but seeded, so a reset replays the same story.</p>
 </main>
-<script src="../assets/js/common.js"></script><script src="pipelines.js"></script>
+<script src="../assets/js/common.js?v=6"></script><script src="pipelines.js?v=6"></script>
 </body></html>

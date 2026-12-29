@@ -1,5 +1,5 @@
 (function(){
-  const SK=['Design','Build','Copy','Data','Review'],COL={Design:'#f2d12e',Build:'#8fa7b8',Copy:'#b8a5d0',Data:'#9bb88a',Review:'#e6a850'},DAYS=5;
+  const SK=['Design','Build','Copy','Data','Review'],COL={Design:'#15e6ff',Build:'#8d97b5',Copy:'#9a7bff',Data:'#4df0a8',Review:'#ffb02e'},DAYS=5;
   const DEF={workers:[
     {n:'Ines',cap:4,rate:70,sk:['Design','Review']},{n:'Mateo',cap:5,rate:95,sk:['Build','Data']},{n:'Zara',cap:4,rate:60,sk:['Copy','Design']},
     {n:'Oskar',cap:6,rate:110,sk:['Build','Data','Review']},{n:'Lena',cap:5,rate:55,sk:['Copy','Review','Data']}],
@@ -60,7 +60,7 @@
       for(let d=1;d<=DAYS;d++){const x=(d-1)*w.cap/maxH*100;lane.append(h('div',{class:'dl2',style:{left:x+'%'}},h('span',{},'D'+d)))}
       o.sched.filter(s=>s.w===wi).forEach(s=>{const t=S.tasks[s.task];lane.append(h('div',{class:'blk'+(s.late?' late':''),title:`${t.n} · ${t.h}h · due day ${t.d} · finishes day ${s.fd}`,style:{left:s.start/maxH*100+'%',width:t.h/maxH*100+'%',background:COL[t.sk]}},t.n))});
       g.append(h('div',{class:'grow'},h('div',{class:'nm'},w.n,h('small',{},w.cap+'h/day · '+(o.loads[wi]*w.cap).toFixed(0)+'h planned')),lane))});
-    Charts.line($('#conv'),{labels:r.hist.map((_,i)=>String(Math.round(i*150))),series:[{name:'Best score so far',data:r.hist,color:'#f2d12e'}],fmtY:v=>fmt.compact(v),height:220});
+    Charts.line($('#conv'),{labels:r.hist.map((_,i)=>String(Math.round(i*150))),series:[{name:'Best score so far',data:r.hist,color:'#15e6ff'}],fmtY:v=>fmt.compact(v),height:220});
     $('#iters').textContent=r.iters.toLocaleString()+' candidate plans tried';
     // explanation
     const moved=S.tasks.filter((t,i)=>r.assign[i]!==r.baseAssign[i]).length,lateNames=o.sched.filter(s=>s.late).map(s=>S.tasks[s.task].n);
