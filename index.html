@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
+<canvas id="world" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav"><div class="wrap">
   <a href="#top" aria-label="LYCAN, back to top"><img src="img/lycan-logo.png" alt="LYCAN" width="1800" height="1485"></a>
@@ -39,6 +40,7 @@
 </div></div></section>
 
 <section class="films" id="films">
+  <div class="m3 far" data-model="reel" aria-hidden="true"></div>
   <div class="wrap top"><div class="head"><h2>Commercials and edits.</h2><p>Motion graphics, kinetic type and fast cuts, for wide screens and for phones.</p></div>
     <div class="seg" role="group" aria-label="Video shape"><button type="button" data-shape="h" aria-pressed="true">Horizontal</button><button type="button" data-shape="v" aria-pressed="false">Vertical</button></div></div>
   <div class="ring" id="ring" tabindex="0" role="group" aria-label="Films. Use the left and right arrow keys."></div>
@@ -85,10 +87,10 @@
 <section class="band" id="services"><div class="wrap">
   <h2>AI is the foundation, not a feature.</h2>
   <ul class="four">
-    <li style="--k:#15e6ff"><h3>AI agents</h3><p>Assistants that triage, research, draft and follow up, with a person always approving what goes out.</p></li>
-    <li style="--k:#8f8bca"><h3>AI automation</h3><p>Your existing tools connected, with the repetitive steps handled for you.</p></li>
-    <li style="--k:#ff2f92"><h3>AI operations</h3><p>Reports, pipelines, reminders and records that run themselves, on schedule.</p></li>
-    <li style="--k:#ffd83a"><h3>AI software</h3><p>Websites, dashboards, internal tools and custom software built around the problem you actually have.</p></li>
+    <li style="--k:#15e6ff"><div class="m3" data-model="agents" aria-hidden="true"></div><h3>AI agents</h3><p>Assistants that triage, research, draft and follow up, with a person always approving what goes out.</p></li>
+    <li style="--k:#8f8bca"><div class="m3" data-model="automation" aria-hidden="true"></div><h3>AI automation</h3><p>Your existing tools connected, with the repetitive steps handled for you.</p></li>
+    <li style="--k:#ff2f92"><div class="m3" data-model="operations" aria-hidden="true"></div><h3>AI operations</h3><p>Reports, pipelines, reminders and records that run themselves, on schedule.</p></li>
+    <li style="--k:#ffd83a"><div class="m3" data-model="software" aria-hidden="true"></div><h3>AI software</h3><p>Websites, dashboards, internal tools and custom software built around the problem you actually have.</p></li>
   </ul>
 </div></section>
 
@@ -97,6 +99,7 @@
     <h2>Rishabh Patel, called lycan.</h2>
     <p>I run an AI-first studio: AI agents and automation, websites and web apps, dashboards and internal tools, data work, and the design and brand that make it all look as good as it runs.</p>
     <p>Alongside software I work as a videographer, shooting and editing under real deadlines and handling large volumes of data with care. That habit of speed, accuracy and tidy records is what I bring to every system I build.</p>
+    <div class="m3 cam" data-model="camera" aria-hidden="true"></div>
   </div>
   <ul class="facts">
     <li><h3>Cinematographer, editor and data handler</h3><p>Freelance, December 2025 to present. Corporate functions, brand summits, product launches, live sports and 360° capture for a feature film.</p></li>
@@ -108,7 +111,7 @@
   <div class="skills"><h3>What I work in</h3><ul><li>Live broadcast and highlights</li><li>Cinematography and DoP</li><li>Drone and aerial</li><li>360° and VFX capture</li><li>Post-production and colour</li><li>DIT and data management</li><li>Podcast production</li><li>Music production</li><li>Photography</li><li>AI and generative workflows</li><li>Project management</li><li>Writing and publishing</li></ul><p>English, Hindi, Gujarati and Marathi. Available for travel productions.</p></div>
 </div></section>
 
-<section class="contact" id="contact"><div class="wrap">
+<section class="contact" id="contact"><div class="m3 say" data-model="chat" aria-hidden="true"></div><div class="wrap">
   <h2>Put AI to work in your business.</h2>
   <p>Tell me what is slowing your team down, whatever your sector. I will reply with how AI could take it off your plate.</p>
   <div class="cta"><a class="btn main" id="mail" href="mailto:ptlrishabh99@gmail.com">ptlrishabh99@gmail.com</a><a class="btn" id="whatsapp" href="https://wa.me/919106018483" target="_blank" rel="noopener">Chat on WhatsApp</a><button class="btn" type="button" id="copy">Copy email</button></div>
@@ -123,6 +126,8 @@
 <script src="js/home.js"></script>
 <script src="vendor/three.min.js"></script>
 <script src="js/logo-shape.js"></script>
+<script src="js/neon.js"></script>
 <script src="js/scene.js"></script>
+<script src="js/world.js"></script>
 </body>
 </html>
